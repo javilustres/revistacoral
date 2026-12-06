@@ -1,0 +1,39 @@
+---
+// Página de autor. En WordPress: author.php.
+import Base from '../../layouts/Base.astro';
+import Listado from '../../components/Listado.astro';
+import { getArticulos } from '../../lib/articulos';
+import { AUTORES, SITIO } from '../../data/sitio';
+
+export function getStaticPaths() {
+  return AUTORES.map((autor) => ({ params: { autor: autor.slug }, props: { autor } }));
+}
+
+const { autor } = Astro.props;
+const articulos = (await getArticulos()).filter((a) => a.autor === autor.slug);
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: autor.nombre,
+    description: autor.bio || undefined,
+    url: new URL(`/autor/${autor.slug}/`, Astro.site),
+    worksFor: { '@type': 'Organization', name: SITIO.nombre },
+  },
+};
+---
+
+<Base
+  titulo={autor.nombre}
+  descripcion={`Artículos de ${autor.nombre} en CORAL, revista universitaria.`}
+  datos={datos}
+>
+  <Listado
+    titulo={autor.nombre}
+    entradilla={autor.bio || undefined}
+    articulos={articulos}
+    vacio={`${autor.nombre} todavía no ha publicado artículos.`}
+  />
+</Base>

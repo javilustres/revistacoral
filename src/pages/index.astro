@@ -1,0 +1,360 @@
+---
+import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Imagen from '../components/Imagen.astro';
+import Logo from '../components/Logo.astro';
+import { getArticulos, fechaLarga } from '../lib/articulos';
+import { SECCIONES, SITIO, tonoDe } from '../data/sitio';
+import datosEdiciones from '../data/ediciones.json';
+
+type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; portada?: string };
+const ediciones = datosEdiciones as Edicion[];
+
+const todos = await getArticulos();
+
+// 1. En portada: los artículos marcados con `portada: true` (máximo 5).
+const marcados = todos.filter((a) => a.portada);
+const enPortada = (marcados.length ? marcados : todos).slice(0, 5);
+const yaVistos = new Set(enPortada.map((a) => a.slug));
+
+// 2. Últimas: los tres más recientes que no estén ya en portada.
+const ultimas = todos.filter((a) => !yaVistos.has(a.slug)).slice(0, 3);
+
+// 3. La entrevista del mes: la entrevista más reciente.
+const entrevista = todos.find((a) => a.formato === 'entrevista');
+
+// 6. Del archivo: la pieza más antigua, cuando ya hay fondo suficiente.
+const delArchivo = todos.length > 8 ? todos[todos.length - 1] : undefined;
+
+const ultimaEdicion = ediciones[0];
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITIO.nombre,
+  description: SITIO.descripcion,
+  url: new URL('/', Astro.site),
+  inLanguage: ['es', 'ca'],
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${new URL('/buscar/', Astro.site)}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<Base esPortada datos={datos}>
+  {todos.length === 0 && <p class="ancho vacio">Todavía no hay artículos publicados.</p>}
+
+  {
+    enPortada.length > 0 && (
+      <section class="portada" aria-roledescription="carrusel" aria-label="En portada" data-carrusel data-autoplay="6000">
+        <div class="portada__pista" data-pista>
+          {enPortada.map((a, i) => (
+            <article
+              class="portada__pieza"
+              aria-roledescription="diapositiva"
+              aria-label={`${i + 1} de ${enPortada.length}`}
+            >
+              <Imagen
+                src={a.imagen}
+                alt=""
+                ratio="auto"
+                etiqueta={a.seccionInfo.nombre}
+                seccion={a.seccion}
+                foco={a.imagenFoco}
+                carga={i === 0 ? 'eager' : 'lazy'}
+              />
+              <div class="portada__texto">
+                <div class="portada__interior">
+                  <a class="portada__distintivo" href={`/${a.seccion}/`}>
+                    {a.formato === 'entrevista' ? `Entrevista · ${a.seccionInfo.nombre}` : a.seccionInfo.nombre}
+                  </a>
+                  <h2 class="portada__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
+                    <a href={a.url}>{a.titulo}</a>
+                  </h2>
+                  <p class="portada__extracto" lang={a.idioma === 'ca' ? 'ca' : undefined}>{a.extracto}</p>
+                  <span class="boton boton--blanco" aria-hidden="true">Leer más</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {enPortada.length > 1 && (
+          <div class="portada__controles">
+            <div class="portada__puntos">
+              {enPortada.map((a, i) => (
+                <button
+                  class="portada__punto"
+                  type="button"
+                  data-punto
+                  aria-label={`Historia ${i + 1} de ${enPortada.length}: ${a.titulo}`}
+                  aria-current={i === 0 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+            <button class="portada__pausa" type="button" data-pausa aria-label="Pausar el carrusel">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true">
+                <path data-icono-pausa d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+                <path data-icono-seguir d="M2 1l9 5-9 5z" hidden></path>
+              </svg>
+            </button>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  {
+    ultimas.length > 0 && (
+      <section class="ultimas ancho" aria-labelledby="ultimas-titulo">
+        <div class="rotulo-fila">
+          <h2 class="rotulo" id="ultimas-titulo">Lo último</h2>
+          <a class="rotulo rotulo--enlace" href="/archivo/">Ver todo</a>
+        </div>
+        <div class="rejilla rejilla--3">
+          {ultimas.map((a) => <Tarjeta a={a} variante="lista" ratio="4 / 3" />)}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    entrevista && (
+      <section class="entrevista" aria-labelledby="entrevista-titulo" style={`--tono:${tonoDe(entrevista.seccion)}`}>
+        <div class="entrevista__interior ancho">
+          <Imagen
+            src={entrevista.imagen}
+            alt={entrevista.imagenAlt}
+            ratio="4 / 5"
+            etiqueta="Retrato"
+            seccion={entrevista.seccion}
+          />
+          <div class="entrevista__texto">
+            <h2 class="rotulo" id="entrevista-titulo">La entrevista del mes</h2>
+            <p class="entrevista__titulo" lang={entrevista.idioma === 'ca' ? 'ca' : undefined}>
+              <a href={entrevista.url}>{entrevista.titulo}</a>
+            </p>
+            <p class="entrevista__extracto" lang={entrevista.idioma === 'ca' ? 'ca' : undefined}>{entrevista.extracto}</p>
+            <p class="entrevista__firma">
+              Por {entrevista.autorInfo.nombre} · {fechaLarga(entrevista.fecha)}
+            </p>
+            <a class="boton boton--blanco" href={entrevista.url} aria-hidden="true" tabindex="-1">
+              Leer la entrevista
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section
+    class="visor"
+    aria-labelledby="visor-titulo"
+    data-visor
+    data-seccion={SECCIONES[0].slug}
+    style={`--tono:${SECCIONES[0].tono}`}
+  >
+    <div class="ancho">
+      <div class="visor__cab">
+        <h2 class="visor__titulo" id="visor-titulo">Por secciones</h2>
+        <div class="visor__pestanas" role="tablist" aria-labelledby="visor-titulo">
+          {
+            SECCIONES.map((s, i) => (
+              <button
+                class="visor__pestana"
+                type="button"
+                role="tab"
+                id={`pestana-${s.slug}`}
+                aria-controls={`panel-${s.slug}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-seccion={s.slug}
+                data-tono={s.tono}
+              >
+                {s.nombre}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        SECCIONES.map((s, i) => {
+          const piezas = todos.filter((a) => a.seccion === s.slug).slice(0, 8);
+          return (
+            <div
+              class="visor__panel"
+              role="tabpanel"
+              id={`panel-${s.slug}`}
+              aria-labelledby={`pestana-${s.slug}`}
+              tabindex="0"
+              hidden={i !== 0}
+            >
+              {piezas.length > 0 ? (
+                <div class="visor__fila">
+                  {piezas.map((a) => <Tarjeta a={a} ratio="3 / 4" conExtracto={false} />)}
+                </div>
+              ) : (
+                <p class="vacio">Todavía no hay artículos en {s.nombre}.</p>
+              )}
+              <p class="visor__mas">
+                <a class="rotulo rotulo--enlace" href={`/${s.slug}/`}>Todo {s.nombre}</a>
+              </p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class:list={['impresa', { 'impresa--vacia': ediciones.length === 0 }]} aria-labelledby="edicion-titulo">
+    <div class="ancho rotulo-fila">
+      <h2 class="rotulo" id="edicion-titulo">La revista impresa</h2>
+      <a class="rotulo rotulo--enlace" href="/edicion/">{ediciones.length > 0 ? 'Todos los números' : 'Saber más'}</a>
+    </div>
+    <div class="impresa__cuerpo">
+    <div class="impresa__marquesina">
+      <ul class="impresa__pista">
+        {
+          ediciones.length > 0
+            ? ediciones.map((e) => (
+                <li>
+                  <a class="impresa__numero" href={e.pdf}>
+                    <Imagen src={e.portada} alt={`Portada del número ${e.numero}`} ratio="210 / 297" etiqueta={`N.º ${e.numero}`} />
+                    <span class="impresa__pie">N.º {e.numero} · {e.titulo}</span>
+                  </a>
+                </li>
+              ))
+            : [
+                <li>
+                  <div class="cubierta" style={`--tono:${SECCIONES[0].tono}`}>
+                    <span class="cubierta__cabecera"><Logo titulo={SITIO.nombre} centrado /></span>
+                    <span class="cubierta__numero">N.º 1</span>
+                    <span class="cubierta__lema">{SITIO.lema}</span>
+                  </div>
+                  <span class="impresa__pie">N.º 1 · En preparación</span>
+                </li>,
+              ]
+        }
+      </ul>
+    </div>
+    <p class="impresa__nota">
+      {ultimaEdicion
+        ? `Último número: ${ultimaEdicion.titulo}.`
+        : 'La edición impresa, para las cafeterías y los puntos de encuentro universitarios. El primer número está en preparación.'}
+    </p>
+    </div>
+  </section>
+
+  {
+    delArchivo && (
+      <section class="archivo" aria-labelledby="archivo-titulo">
+        <div class="archivo__interior">
+          <div class="archivo__imagen">
+            <Imagen src={delArchivo.imagen} alt="" ratio="auto" etiqueta={delArchivo.seccionInfo.nombre} seccion={delArchivo.seccion} foco={delArchivo.imagenFoco} />
+            <h2 class="archivo__rotulo" id="archivo-titulo">Del archivo</h2>
+          </div>
+          <div class="archivo__texto">
+            <p class="archivo__fecha">
+              <time datetime={delArchivo.fecha.toISOString()}>{fechaLarga(delArchivo.fecha)}</time>
+            </p>
+            <p class="archivo__titulo" lang={delArchivo.idioma === 'ca' ? 'ca' : undefined}>
+              <a href={delArchivo.url}>{delArchivo.titulo}</a>
+            </p>
+            <p lang={delArchivo.idioma === 'ca' ? 'ca' : undefined}>{delArchivo.extracto}</p>
+            <a class="rotulo rotulo--enlace" href="/archivo/">Ir al archivo</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  // Carrusel de portada: desplazamiento nativo con anclaje, puntos y avance automático
+  // que se detiene con el botón, con el ratón encima, con el foco dentro o si la persona
+  // ha pedido menos movimiento en su sistema.
+  const carrusel = document.querySelector<HTMLElement>('[data-carrusel]');
+  const pista = carrusel?.querySelector<HTMLElement>('[data-pista]');
+  const pausa = carrusel?.querySelector<HTMLButtonElement>('[data-pausa]');
+
+  if (carrusel && pista) {
+    const total = pista.children.length;
+    const puntos = [...carrusel.querySelectorAll<HTMLButtonElement>('[data-punto]')];
+    const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const ir = (i: number) => {
+      const destino = ((i % total) + total) % total;
+      pista.scrollTo({ left: destino * pista.clientWidth });
+    };
+
+    // El punto activo sigue a la historia visible, se llegue con el dedo, el punto o sola.
+    const marcar = () => {
+      const activo = indice();
+      puntos.forEach((p, i) => (i === activo ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+    };
+    puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
+    pista.addEventListener('scroll', marcar, { passive: true });
+
+    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const intervalo = Number(carrusel.dataset.autoplay);
+    let pausadoPorBoton = sinMovimiento;
+    let ocupado = false;
+
+    if (pausa) {
+      const pintar = () => {
+        pausa.setAttribute('aria-label', pausadoPorBoton ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+        pausa.querySelector<SVGElement>('[data-icono-pausa]')?.toggleAttribute('hidden', pausadoPorBoton);
+        pausa.querySelector<SVGElement>('[data-icono-seguir]')?.toggleAttribute('hidden', !pausadoPorBoton);
+      };
+      pintar();
+      pausa.addEventListener('click', () => {
+        pausadoPorBoton = !pausadoPorBoton;
+        pintar();
+      });
+    }
+
+    carrusel.addEventListener('pointerenter', () => (ocupado = true));
+    carrusel.addEventListener('pointerleave', () => (ocupado = false));
+    carrusel.addEventListener('focusin', () => (ocupado = true));
+    carrusel.addEventListener('focusout', () => (ocupado = false));
+
+    if (total > 1 && intervalo > 0) {
+      setInterval(() => {
+        if (!pausadoPorBoton && !ocupado && !document.hidden) ir(indice() + 1);
+      }, intervalo);
+    }
+  }
+
+  // Visor por secciones: pestañas accesibles (flechas, Inicio y Fin).
+  const visor = document.querySelector<HTMLElement>('[data-visor]');
+  if (visor) {
+    const pestanas = [...visor.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const activar = (pestana: HTMLButtonElement, conFoco = false) => {
+      for (const p of pestanas) {
+        const activa = p === pestana;
+        p.setAttribute('aria-selected', String(activa));
+        p.tabIndex = activa ? 0 : -1;
+        const panel = document.getElementById(p.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !activa;
+      }
+      // Gancho para el diseño: cada sección podrá teñir el bloque con su color.
+      visor.dataset.seccion = pestana.dataset.seccion;
+      if (pestana.dataset.tono) visor.style.setProperty('--tono', pestana.dataset.tono);
+      if (conFoco) pestana.focus();
+      pestana.scrollIntoView({ block: 'nearest', inline: 'center' });
+    };
+
+    pestanas.forEach((pestana, i) => {
+      pestana.addEventListener('click', () => activar(pestana));
+      pestana.addEventListener('keydown', (e) => {
+        const n = pestanas.length;
+        const destino = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        activar(pestanas[destino], true);
+      });
+    });
+  }
+</script>

@@ -1,0 +1,30 @@
+---
+// Firma manuscrita al final del artículo. Si existe public/firmas/<slug>.svg|png|webp
+// se muestra; si no, queda el hueco reservado con el nombre impreso debajo.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const { autor } = Astro.props;
+const carpeta = path.join(process.cwd(), 'public', 'firmas');
+const extension = ['svg', 'png', 'webp'].find((ext) =>
+  fs.existsSync(path.join(carpeta, `${autor.slug}.${ext}`)),
+);
+---
+
+<footer class="firma">
+  {
+    extension ? (
+      <img
+        class="firma__imagen"
+        src={`/firmas/${autor.slug}.${extension}`}
+        alt={`Firma manuscrita de ${autor.nombre}`}
+        loading="lazy"
+      />
+    ) : (
+      <div class="firma__hueco" aria-hidden="true" />
+    )
+  }
+  <p class="firma__nombre">
+    <a href={`/autor/${autor.slug}/`}>{autor.nombre}</a>
+  </p>
+</footer>

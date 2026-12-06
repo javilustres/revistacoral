@@ -1,0 +1,79 @@
+---
+// Buscador. En WordPress: search.php (allí la consulta será ?s=).
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Buscar" descripcion="Busca entre los artículos de CORAL." noindex>
+  <div class="listado ancho">
+    <header class="listado__cab">
+      <h1>Buscar</h1>
+      <form class="buscar" action="/buscar/" method="get" role="search">
+        <label for="q">Busca por título, tema o autor</label>
+        <div class="campo-fila">
+          <input id="q" name="q" type="search" autocomplete="off" />
+          <button class="boton boton--lleno" type="submit">Buscar</button>
+        </div>
+      </form>
+      <p role="status" aria-live="polite" data-resumen></p>
+    </header>
+
+    <ol class="resultados" data-resultados></ol>
+    <noscript><p class="vacio">El buscador necesita JavaScript. Mientras tanto, tienes todo en el <a href="/archivo/">archivo</a>.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  type Pieza = { titulo: string; extracto: string; url: string; seccion: string; autor: string; fecha: string; texto: string };
+
+  const campo = document.querySelector<HTMLInputElement>('#q')!;
+  const lista = document.querySelector<HTMLElement>('[data-resultados]')!;
+  const resumen = document.querySelector<HTMLElement>('[data-resumen]')!;
+  const consulta = (new URLSearchParams(location.search).get('q') ?? '').trim();
+
+  // Sin tildes ni mayúsculas, para que «politica» encuentre «Política».
+  const llano = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  async function buscar() {
+    campo.value = consulta;
+    if (!consulta) return;
+
+    let piezas: Pieza[];
+    try {
+      piezas = await (await fetch('/buscar.json')).json();
+    } catch {
+      resumen.textContent = 'No hemos podido cargar el buscador. Vuelve a intentarlo.';
+      return;
+    }
+
+    const palabras = llano(consulta).split(/\s+/).filter(Boolean);
+    const encontradas = piezas.filter((p) => palabras.every((palabra) => p.texto.includes(palabra)));
+
+    resumen.textContent =
+      encontradas.length === 0
+        ? `Nada con «${consulta}». Prueba con otra palabra o mira el archivo.`
+        : encontradas.length === 1
+          ? `1 resultado para «${consulta}».`
+          : `${encontradas.length} resultados para «${consulta}».`;
+
+    for (const p of encontradas) {
+      const li = document.createElement('li');
+      const meta = document.createElement('p');
+      meta.className = 'tarjeta__meta';
+      meta.textContent = `${p.seccion} · ${p.fecha}`;
+      const titulo = document.createElement('h2');
+      const enlace = document.createElement('a');
+      enlace.href = p.url;
+      enlace.textContent = p.titulo;
+      titulo.append(enlace);
+      const extracto = document.createElement('p');
+      extracto.textContent = p.extracto;
+      const autor = document.createElement('p');
+      autor.className = 'tarjeta__autor';
+      autor.textContent = `Por ${p.autor}`;
+      li.append(meta, titulo, extracto, autor);
+      lista.append(li);
+    }
+  }
+
+  buscar();
+</script>

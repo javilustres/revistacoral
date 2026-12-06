@@ -1,0 +1,28 @@
+---
+// Páginas legales. En WordPress: page.php.
+// Mientras `provisional` sea true, la página avisa de que el texto no es definitivo
+// y pide a los buscadores que no la indexen.
+import Base from './Base.astro';
+const { titulo, descripcion, provisional = true } = Astro.props;
+---
+
+<Base titulo={titulo} descripcion={descripcion} noindex={provisional}>
+  <div class="papel">
+  <div class="listado ancho">
+    <header class="listado__cab">
+      <h1>{titulo}</h1>
+      {
+        provisional && (
+          <p class="aviso">
+            Texto provisional. La entidad titular de CORAL está en vías de constitución; los datos
+            marcados como pendientes se completarán cuando quede formalizada.
+          </p>
+        )
+      }
+    </header>
+    <div class="prosa">
+      <slot />
+    </div>
+  </div>
+  </div>
+</Base>

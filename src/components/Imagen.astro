@@ -1,0 +1,20 @@
+---
+// Imagen destacada. Mientras no haya fotografía real, deja un hueco con la misma
+// proporción, teñido con el color de la sección, para que la maqueta no cambie
+// cuando llegue la foto.
+import { tonoDe } from '../data/sitio';
+
+const { src, alt = '', ratio = '4 / 3', etiqueta = 'Imagen', carga = 'lazy', seccion, foco } = Astro.props;
+const tono = tonoDe(seccion);
+const estilo = `aspect-ratio:${ratio}${tono ? `;--tono:${tono}` : ''}${foco ? `;object-position:${foco}` : ''}`;
+---
+
+{
+  src ? (
+    <img class="imagen" src={src} alt={alt} loading={carga} decoding="async" style={estilo} />
+  ) : (
+    <div class="imagen imagen--hueco" style={estilo} aria-hidden="true">
+      <span>{etiqueta}</span>
+    </div>
+  )
+}

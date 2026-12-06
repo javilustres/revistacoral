@@ -1,0 +1,12 @@
+---
+// Todos los artículos. En WordPress: la «página de entradas» (home.php).
+import Base from '../layouts/Base.astro';
+import Listado from '../components/Listado.astro';
+import { getArticulos } from '../lib/articulos';
+
+const articulos = await getArticulos();
+---
+
+<Base titulo="Archivo" descripcion="Todos los artículos publicados en CORAL, del más reciente al más antiguo.">
+  <Listado titulo="Archivo" entradilla="Todo lo publicado, del más reciente al más antiguo." articulos={articulos} />
+</Base>

@@ -1,0 +1,43 @@
+---
+import Imagen from './Imagen.astro';
+import { fechaLarga } from '../lib/articulos';
+
+// variante «lista»: a la manera de las últimas historias de Playboy. Fecha arriba,
+// titular y entradilla en un mismo párrafo y la imagen debajo.
+const { a, nivel = 'h3', conImagen = true, conExtracto = true, ratio = '4 / 3', variante } = Astro.props;
+const Titular = nivel;
+const idioma = a.idioma === 'ca' ? 'ca' : undefined;
+---
+
+{
+  variante === 'lista' ? (
+    <article class="tarjeta tarjeta--lista">
+      <p class="tarjeta__meta">
+        <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>
+        <span aria-hidden="true">·</span>
+        <time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time>
+      </p>
+      <Titular class="tarjeta__frase" lang={idioma}>
+        <a href={a.url}>{a.titulo}</a> <span class="tarjeta__cola">{a.extracto}</span>
+      </Titular>
+      <Imagen src={a.imagen} alt="" ratio={ratio} etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} />
+    </article>
+  ) : (
+    <article class="tarjeta">
+      {conImagen && <Imagen src={a.imagen} alt="" ratio={ratio} etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} />}
+      <div class="tarjeta__texto">
+        <p class="tarjeta__meta">
+          <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>
+          <span aria-hidden="true">·</span>
+          <time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time>
+          {a.idioma === 'ca' && <span class="tarjeta__idioma" lang="ca">Català</span>}
+        </p>
+        <Titular class="tarjeta__titulo" lang={idioma}>
+          <a href={a.url}>{a.titulo}</a>
+        </Titular>
+        {conExtracto && <p class="tarjeta__extracto" lang={idioma}>{a.extracto}</p>}
+        <p class="tarjeta__autor">Por {a.autorInfo.nombre}</p>
+      </div>
+    </article>
+  )
+}

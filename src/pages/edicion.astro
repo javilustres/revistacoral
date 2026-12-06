@@ -1,0 +1,42 @@
+---
+// Números en PDF. Se alimenta de src/data/ediciones.json (ver README).
+import Base from '../layouts/Base.astro';
+import Imagen from '../components/Imagen.astro';
+import { fechaLarga } from '../lib/articulos';
+import datos from '../data/ediciones.json';
+
+type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; portada?: string };
+const ediciones = datos as Edicion[];
+---
+
+<Base titulo="Edición en PDF" descripcion="Los números de CORAL maquetados y listos para descargar en PDF.">
+  <div class="listado ancho">
+    <header class="listado__cab">
+      <h1>Edición en PDF</h1>
+      <p>Cada número de CORAL, maquetado y listo para descargar.</p>
+    </header>
+
+    {
+      ediciones.length > 0 ? (
+        <ul class="ediciones">
+          {ediciones.map((e) => (
+            <li>
+              <Imagen src={e.portada} alt="" ratio="210 / 297" etiqueta={`N.º ${e.numero}`} />
+              <h2>
+                Número {e.numero}: {e.titulo}
+              </h2>
+              <p class="tarjeta__autor">
+                <time datetime={e.fecha}>{fechaLarga(new Date(e.fecha))}</time>
+              </p>
+              <a class="boton" href={e.pdf}>
+                Descargar el PDF<span class="solo-lectores"> del número {e.numero}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="vacio">El primer número en PDF está en preparación.</p>
+      )
+    }
+  </div>
+</Base>

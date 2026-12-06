@@ -1,0 +1,18 @@
+---
+// Artículos escritos en catalán. En WordPress: archivo de la etiqueta o idioma «català».
+import Base from '../layouts/Base.astro';
+import Listado from '../components/Listado.astro';
+import { getArticulos } from '../lib/articulos';
+
+const articulos = (await getArticulos()).filter((a) => a.idioma === 'ca');
+---
+
+<Base titulo="Articles en català" descripcion="Els articles de CORAL escrits en català.">
+  <Listado
+    titulo="Articles en català"
+    entradilla="Tot el que hem publicat en català."
+    idiomaTitulo="ca"
+    articulos={articulos}
+    vacio="Todavía no hay artículos en catalán."
+  />
+</Base>

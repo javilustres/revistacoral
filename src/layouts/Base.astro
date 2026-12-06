@@ -1,0 +1,67 @@
+---
+// Tipografías de la marca, servidas desde el propio sitio (sin Google Fonts).
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/sorts-mill-goudy/400.css';
+import '@fontsource/sorts-mill-goudy/400-italic.css';
+import '@fontsource-variable/literata/wght.css';
+import '@fontsource-variable/literata/wght-italic.css';
+import '@fontsource-variable/league-spartan/wght.css';
+import '../styles/global.css';
+import '../styles/manual.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { SITIO } from '../data/sitio';
+import { jsonld } from '../lib/articulos';
+
+const {
+  titulo,
+  descripcion = SITIO.descripcion,
+  tipo = 'website',
+  imagen,
+  datos,
+  noindex = false,
+  esPortada = false,
+  seccionActiva,
+} = Astro.props;
+
+const tituloCompleto = esPortada
+  ? `${SITIO.nombre} · ${SITIO.lema}`
+  : `${titulo} · ${SITIO.nombre}`;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagenAbsoluta = imagen ? new URL(imagen, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f0d0b" />
+
+    <meta property="og:site_name" content={SITIO.nombre} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo ?? tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content="es_ES" />
+    {imagenAbsoluta && <meta property="og:image" content={imagenAbsoluta} />}
+    <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
+
+    {datos && <script type="application/ld+json" set:html={jsonld(datos)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <Cabecera esPortada={esPortada} seccionActiva={seccionActiva} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

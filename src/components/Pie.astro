@@ -1,0 +1,122 @@
+---
+import { SECCIONES, SITIO } from '../data/sitio';
+import Logo from './Logo.astro';
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="ancho">
+    <section class="correo" id="correo" aria-labelledby="correo-titulo">
+      <img class="correo__sello" src="/marca/coral-sello-negro.svg" alt="" width="112" height="112" />
+      <h2 id="correo-titulo">Hagámoslo oficial</h2>
+      <p class="correo__entradilla">Te escribimos cuando salga algo que merezca la pena leer. Nada más.</p>
+
+      <form class="correo__form" action="/api/correo" method="post" data-correo>
+        <label class="solo-lectores" for="correo-email">Correo electrónico</label>
+        <div class="campo-fila">
+          <input
+            id="correo-email"
+            name="correo"
+            type="email"
+            required
+            autocomplete="email"
+            maxlength="254"
+            placeholder="Tu correo electrónico"
+          />
+          <button class="boton boton--acento" type="submit">Apuntarme</button>
+        </div>
+
+        <!-- Trampa para robots: las personas no ven ni rellenan este campo. -->
+        <div class="trampa" aria-hidden="true">
+          <label for="correo-web">No rellenes este campo</label>
+          <input id="correo-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label class="casilla">
+          <input name="acepto" type="checkbox" value="si" required />
+          <span>Acepto la <a href="/privacidad/">política de privacidad</a>.</span>
+        </label>
+
+        <p class="correo__estado" role="status" aria-live="polite" data-estado></p>
+      </form>
+    </section>
+
+    <div class="pie__columnas">
+      <div class="pie__marca">
+        <p class="pie__logo"><Logo titulo={SITIO.nombre} /></p>
+        <p>{SITIO.lema}</p>
+        <p class="pie__cita">Pensar es la mayor forma de placer.</p>
+      </div>
+
+      <nav aria-label="Secciones, pie de página">
+        <h2 class="pie__titulo">Secciones</h2>
+        <ul>
+          {SECCIONES.map((s) => <li><a href={`/${s.slug}/`}>{s.nombre}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-label="La revista">
+        <h2 class="pie__titulo">La revista</h2>
+        <ul>
+          <li><a href="/archivo/">Archivo</a></li>
+          <li><a href="/edicion/">Edición en PDF</a></li>
+          <li><a href="/catala/" lang="ca">Articles en català</a></li>
+          <li><a href="/redaccion/">Redacción</a></li>
+          <li><a href="/buscar/">Buscar</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Legal">
+        <h2 class="pie__titulo">Legal</h2>
+        <ul>
+          <li><a href="/aviso-legal/">Aviso legal</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+          <li><a href="/cookies/">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="pie__base">
+      <p>© {anio} {SITIO.nombre}</p>
+      <p>
+        Publicidad y edición: <a href={SITIO.urlAgencia} rel="noopener">{SITIO.agencia}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Sello de CORAL sobre el alta de correo, como el conejo del pie de Playboy. */
+  .correo__sello {
+    width: 7rem;
+    height: auto;
+    margin-bottom: var(--e-4);
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-correo]');
+  const estado = form?.querySelector<HTMLElement>('[data-estado]');
+  const boton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!estado || !boton) return;
+    boton.disabled = true;
+    estado.textContent = 'Enviando…';
+    try {
+      const r = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const datos = await r.json();
+      estado.textContent = datos.mensaje;
+      if (r.ok) form.reset();
+    } catch {
+      estado.textContent = 'No hemos podido guardar tu correo. Inténtalo de nuevo en un rato.';
+    } finally {
+      boton.disabled = false;
+    }
+  });
+</script>

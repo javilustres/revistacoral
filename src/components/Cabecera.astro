@@ -1,0 +1,104 @@
+---
+import { NAV_CAPSULA, NAV_IZQUIERDA, SECCIONES, SITIO } from '../data/sitio';
+import Logotipo from './Logo.astro';
+
+const { esPortada = false, seccionActiva } = Astro.props;
+// En la portada el logotipo es el <h1>; en el resto, el titular de cada página.
+const Logo = esPortada ? 'h1' : 'p';
+
+const porSlug = (slugs: readonly string[]) => slugs.map((slug) => SECCIONES.find((s) => s.slug === slug)!);
+const izquierda = porSlug(NAV_IZQUIERDA);
+const capsula = porSlug(NAV_CAPSULA);
+const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
+---
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<!-- En la portada la cabecera flota transparente sobre el carrusel y se vuelve opaca al bajar. -->
+<header class:list={['cab', { 'cab--sobre': esPortada }]} data-cab>
+  <div class="cab__barra">
+    <nav class="cab__nav" aria-label="Secciones">
+      <ul>
+        {izquierda.map((s) => <li><a class="cab__enlace" href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
+      </ul>
+    </nav>
+
+    <Logo class="cab__logo">
+      <a href="/" aria-label={`${SITIO.nombre}, portada`}><Logotipo /></a>
+    </Logo>
+
+    <div class="cab__derecha">
+      <nav class="cab__capsula" aria-label="Secciones de cultura">
+        <ul>
+          {capsula.map((s) => <li><a class="cab__enlace" href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
+        </ul>
+      </nav>
+
+      <a class="cab__cta" href="#correo">Apúntate</a>
+
+      <a class="cab__icono" href="/buscar/" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6"></circle>
+          <path d="m15 15 5 5"></path>
+        </svg>
+      </a>
+
+      <button class="cab__icono" type="button" data-abrir-menu aria-label="Abrir el menú" aria-haspopup="dialog" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menú">
+  <div class="menu__interior">
+    <form method="dialog" class="menu__cerrar">
+      <button class="boton" type="submit">Cerrar</button>
+    </form>
+
+    <form class="menu__buscar" action="/buscar/" method="get" role="search">
+      <label for="menu-q">Buscar en CORAL</label>
+      <div class="campo-fila">
+        <input id="menu-q" name="q" type="search" autocomplete="off" />
+        <button class="boton boton--lleno" type="submit">Buscar</button>
+      </div>
+    </form>
+
+    <nav aria-label="Menú principal">
+      <h2 class="menu__titulo">Secciones</h2>
+      <ul class="menu__lista">
+        {SECCIONES.map((s) => <li><a href={`/${s.slug}/`}>{s.nombre}</a></li>)}
+      </ul>
+
+      <h2 class="menu__titulo">La revista</h2>
+      <ul class="menu__lista">
+        <li><a href="/archivo/">Archivo</a></li>
+        <li><a href="/edicion/">Edición en PDF</a></li>
+        <li><a href="/catala/" lang="ca">Articles en català</a></li>
+        <li><a href="/redaccion/">Redacción</a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu');
+  const abrir = document.querySelector<HTMLButtonElement>('[data-abrir-menu]');
+  if (menu && abrir) {
+    abrir.addEventListener('click', () => menu.showModal());
+    // Un clic fuera del panel (sobre el fondo) cierra el menú.
+    menu.addEventListener('click', (e) => {
+      if (e.target === menu) menu.close();
+    });
+  }
+
+  // Portada: la cabecera es transparente sobre el carrusel y opaca en cuanto se baja.
+  const cab = document.querySelector<HTMLElement>('[data-cab]');
+  if (cab?.classList.contains('cab--sobre')) {
+    const pintar = () => cab.classList.toggle('cab--solida', window.scrollY > 24);
+    pintar();
+    window.addEventListener('scroll', pintar, { passive: true });
+  }
+</script>

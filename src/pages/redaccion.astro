@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { getArticulos } from '../lib/articulos';
+import { AUTORES } from '../data/sitio';
+
+const articulos = await getArticulos();
+const cuenta = (slug: string) => articulos.filter((a) => a.autor === slug).length;
+---
+
+<Base titulo="Redacción" descripcion="Quién escribe en CORAL, revista universitaria.">
+  <div class="listado ancho">
+    <header class="listado__cab">
+      <h1>Redacción</h1>
+      <p>Quién escribe en CORAL.</p>
+    </header>
+
+    <ul class="redaccion">
+      {
+        AUTORES.map((autor) => (
+          <li>
+            <h2>
+              <a href={`/autor/${autor.slug}/`}>{autor.nombre}</a>
+            </h2>
+            {autor.bio && <p>{autor.bio}</p>}
+            <p class="tarjeta__autor">
+              {cuenta(autor.slug) === 1 ? '1 artículo' : `${cuenta(autor.slug)} artículos`}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

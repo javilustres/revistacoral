@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Listado from '../../components/Listado.astro';
+import { getArticulos } from '../../lib/articulos';
+import { SECCIONES } from '../../data/sitio';
+
+export function getStaticPaths() {
+  return SECCIONES.map((seccion) => ({ params: { seccion: seccion.slug }, props: { seccion } }));
+}
+
+const { seccion } = Astro.props;
+const articulos = (await getArticulos()).filter((a) => a.seccion === seccion.slug);
+---
+
+<Base
+  titulo={seccion.nombre}
+  descripcion={`Artículos de ${seccion.nombre} en CORAL, revista universitaria.`}
+  seccionActiva={seccion.slug}
+>
+  <Listado
+    titulo={seccion.nombre}
+    articulos={articulos}
+    vacio={`Todavía no hay artículos en ${seccion.nombre}.`}
+  />
+</Base>

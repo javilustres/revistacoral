@@ -1,0 +1,58 @@
+/* Ajustes según el Manual Florey (apartado «Composición en la publicidad impresa»).
+   Van aparte de global.css para que se vea qué viene del manual. */
+
+/* «Jamás escribir en mayúsculas»: los titulares van en minúscula normal.
+   Las mayúsculas quedan solo en rótulos de una o dos palabras (menú, secciones, botones). */
+.portada__titulo,
+.correo h2,
+.archivo__rotulo {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.portada__titulo {
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+  line-height: 1.02;
+}
+
+.archivo__rotulo {
+  font-style: italic;
+}
+
+/* «El texto inicia con una inicial de dos puntos»: la capitular ocupa dos líneas. */
+.articulo .prosa > p:first-child::first-letter {
+  margin: 0.08em 0.08em 0 0;
+  font-size: 3.55em;
+  line-height: 0.78;
+}
+
+/* «Todas las fotografías deben contener un pie de foto». */
+.articulo__figura {
+  margin: 0 0 var(--e-12);
+}
+
+.articulo__figura .imagen {
+  margin-bottom: 0;
+}
+
+.articulo__pie-foto {
+  margin-top: var(--e-2);
+  font-family: var(--f-titular);
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--tinta-2);
+}
+
+/* «Utilizar letras negras sobre fondo blanco»: también en las páginas legales,
+   que son de lectura, como los artículos. */
+.papel .listado__cab {
+  border-bottom-color: var(--linea-papel);
+}
+
+.papel .listado__cab p {
+  color: var(--tinta-2);
+}
+
+.papel .aviso {
+  border-color: var(--linea-papel);
+}

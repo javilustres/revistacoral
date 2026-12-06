@@ -1,0 +1,24 @@
+---
+// Página de listado (sección, autor, archivo). En WordPress: archive.php.
+import Tarjeta from './Tarjeta.astro';
+
+const { titulo, entradilla, articulos, vacio = 'Todavía no hay artículos aquí.', idiomaTitulo } = Astro.props;
+---
+
+<div class="listado ancho">
+  <header class="listado__cab">
+    <h1 lang={idiomaTitulo}>{titulo}</h1>
+    {entradilla && <p lang={idiomaTitulo}>{entradilla}</p>}
+    <slot name="cab" />
+  </header>
+
+  {
+    articulos.length > 0 ? (
+      <div class="rejilla rejilla--3">
+        {articulos.map((a) => <Tarjeta a={a} nivel="h2" />)}
+      </div>
+    ) : (
+      <p class="vacio">{vacio}</p>
+    )
+  }
+</div>
