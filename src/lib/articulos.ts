@@ -6,8 +6,7 @@ export async function getArticulos() {
   return entradas
     .map((entrada) => ({
       ...entrada.data,
-      // El título se guarda con las palabras clave entre *asteriscos* (ver TextoTitular.astro).
-      // `titulo` va limpio para buscadores, pestañas y redes; `tituloMarcado` es para mostrarlo.
+      // Por si algún título trae *asteriscos*: se quitan en todas partes.
       titulo: entrada.data.titulo.replace(/\*/g, ''),
       tituloMarcado: entrada.data.titulo,
       entrada,

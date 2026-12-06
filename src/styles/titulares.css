@@ -1,6 +1,0 @@
-/* Titulares según el borrador «el titular»: las palabras con significado se resaltan
-   solo con cursiva, en el mismo color que el resto. Son artículos, no anuncios.
-   Se marcan con *asteriscos* en el título. */
-.clave {
-  font-style: italic;
-}

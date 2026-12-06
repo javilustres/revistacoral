@@ -52,15 +52,8 @@ Resumen del borrador «el titular» (en el proyecto de CORAL):
 - **Nada de titulares «ingeniosos»** sin significado ni de mayúsculas (Manual Florey).
 - **La imagen continúa el titular:** tiene que estar relacionada con él y seguir su historia.
 
-**Palabras resaltadas.** Marca entre asteriscos las palabras con significado
-(sustantivos y verbos, nunca conectores ni preposiciones). La web las pone en cursiva,
-en el mismo color que el resto (nada de colores: son artículos, no anuncios):
-
-```md
-titulo: "Cómo una *francesa* me dejó a *cuadros*"
-```
-
-En la pestaña del navegador, en Google y al compartir en redes, los asteriscos desaparecen.
+**Sin resaltes.** El titular va entero en la misma letra: sin colores, sin cursivas
+y sin mayúsculas. Son artículos, no anuncios.
 
 ## Un ladillo
 
