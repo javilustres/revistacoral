@@ -53,8 +53,8 @@ Resumen del borrador «el titular» (en el proyecto de CORAL):
 - **La imagen continúa el titular:** tiene que estar relacionada con él y seguir su historia.
 
 **Palabras resaltadas.** Marca entre asteriscos las palabras con significado
-(sustantivos y verbos, nunca conectores ni preposiciones). La web las pone en cursiva
-y en coral:
+(sustantivos y verbos, nunca conectores ni preposiciones). La web las pone en cursiva,
+en el mismo color que el resto (nada de colores: son artículos, no anuncios):
 
 ```md
 titulo: "Cómo una *francesa* me dejó a *cuadros*"

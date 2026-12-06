@@ -1,16 +1,6 @@
 /* Titulares según el borrador «el titular»: las palabras con significado se resaltan
-   en cursiva y en color coral, sin mayúsculas. Se marcan con *asteriscos* en el título. */
+   solo con cursiva, en el mismo color que el resto. Son artículos, no anuncios.
+   Se marcan con *asteriscos* en el título. */
 .clave {
   font-style: italic;
-  color: var(--acento);
-}
-
-/* Sobre fondo blanco, el coral se oscurece para que se lea bien. */
-.papel .clave {
-  color: oklch(0.55 0.15 35);
-}
-
-/* Sobre una fotografía, el resaltado va solo en cursiva: el color competiría con la imagen. */
-.portada__titulo .clave {
-  color: inherit;
 }
