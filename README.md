@@ -66,7 +66,7 @@ y sin mayúsculas. Son artículos, no anuncios.
 | `extracto` | sí | texto | Extracto |
 | `fecha` | sí | `AAAA-MM-DD` | Fecha de publicación |
 | `seccion` | sí | `literatura`, `arte`, `politica`, `psicologia`, `deportes`, `musica`, `cine` | Categoría |
-| `autor` | sí | `javi-lustres`, `toni-pons`, `agente-misterioso`, `unai-aguero`, `jorge-fernandez` | Autor (usuario) |
+| `autor` | sí | `javi-lustres`, `antoni-pons`, `cafe`, `unai-aguero`, `jorge-fernandez` | Autor (usuario) |
 | `etiquetas` | no | lista | Etiquetas |
 | `idioma` | no | `es` (por defecto) o `ca` | Idioma de la entrada |
 | `formato` | no | `articulo` (por defecto) o `entrevista` | Etiqueta o taxonomía «formato» |

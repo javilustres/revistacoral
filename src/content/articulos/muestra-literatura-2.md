@@ -3,7 +3,7 @@ titulo: "Titular de mostra per a un article de literatura en català"
 extracto: "Entradeta de mostra: dues línies que resumeixen la peça i conviden a llegir-la. Se substituirà pel text real."
 fecha: 2026-10-07
 seccion: literatura
-autor: toni-pons
+autor: antoni-pons
 etiquetas: [muestra]
 idioma: ca
 ---

@@ -3,7 +3,7 @@ titulo: "Otro titular de psicología para rellenar la sección"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-10-25
 seccion: psicologia
-autor: agente-misterioso
+autor: cafe
 etiquetas: [muestra]
 ---
 

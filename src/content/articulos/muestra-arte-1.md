@@ -3,7 +3,7 @@ titulo: "Titular de muestra sobre una exposición"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-10-10
 seccion: arte
-autor: agente-misterioso
+autor: cafe
 etiquetas: [muestra]
 portada: true
 ---

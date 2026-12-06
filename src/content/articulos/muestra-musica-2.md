@@ -3,7 +3,7 @@ titulo: "Titular de muestra sobre un disco"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-11-06
 seccion: musica
-autor: toni-pons
+autor: antoni-pons
 etiquetas: [muestra]
 ---
 

@@ -3,7 +3,7 @@ titulo: "Titular de mostra de cinema en català"
 extracto: "Entradeta de mostra: dues línies que resumeixen la peça i conviden a llegir-la. Se substituirà pel text real."
 fecha: 2026-11-09
 seccion: cine
-autor: agente-misterioso
+autor: cafe
 etiquetas: [muestra]
 idioma: ca
 ---

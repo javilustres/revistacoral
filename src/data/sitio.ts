@@ -31,8 +31,8 @@ export const NAV_CAPSULA = ['literatura', 'arte', 'musica', 'cine'] as const;
 // public/firmas/<slug>.svg (o .png / .webp) y aparece sola al final de sus artículos.
 export const AUTORES = [
   { slug: 'javi-lustres', nombre: 'Javi Lustres', bio: '' },
-  { slug: 'toni-pons', nombre: 'Toni Pons', bio: '' },
-  { slug: 'agente-misterioso', nombre: 'Agente Misterioso', bio: '' },
+  { slug: 'antoni-pons', nombre: 'Antoni Pons', bio: '' },
+  { slug: 'cafe', nombre: 'Café', bio: '' },
   { slug: 'unai-aguero', nombre: 'Unai Agüero', bio: '' },
   { slug: 'jorge-fernandez', nombre: 'Jorge Fernández', bio: '' },
 ] as const;
