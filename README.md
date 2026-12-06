@@ -154,3 +154,7 @@ secciones y cambiar la base de autor a `autor`.
 
 El script que convierte los `.md` en un archivo de importación de WordPress está
 pendiente; se escribirá cuando llegue la migración.
+
+## Publicar
+
+El proyecto de Vercel está conectado a este repositorio: cada cambio que llega a la rama `main` se publica solo en https://revistacoral.vercel.app. Las imágenes de los artículos van en `public/imagenes/`.
