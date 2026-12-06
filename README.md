@@ -38,6 +38,30 @@ etiquetas: [faulkner, novela]
 
 El texto del artículo, en Markdown.
 
+## Titulares
+
+El titular es el 80 % del artículo: lo leen cinco veces más personas que el texto.
+Resumen del borrador «el titular» (en el proyecto de CORAL):
+
+- **Personal y útil:** en segunda persona, creíble y con un beneficio para quien lee.
+  Mejor con un dato concreto que solo esté en el texto.
+- **Por orden de eficacia:** interés del lector, noticia, curiosidad, solución fácil.
+  La curiosidad sola falla casi siempre.
+- **Cómo, cuándo, quién, por qué y qué** funcionan muy bien.
+- **El protagonista dentro:** el personaje, la obra, el tema.
+- **Nada de titulares «ingeniosos»** sin significado ni de mayúsculas (Manual Florey).
+- **La imagen continúa el titular:** tiene que estar relacionada con él y seguir su historia.
+
+**Palabras resaltadas.** Marca entre asteriscos las palabras con significado
+(sustantivos y verbos, nunca conectores ni preposiciones). La web las pone en cursiva
+y en coral:
+
+```md
+titulo: "Cómo una *francesa* me dejó a *cuadros*"
+```
+
+En la pestaña del navegador, en Google y al compartir en redes, los asteriscos desaparecen.
+
 ## Un ladillo
 
 > Una cita destacada.

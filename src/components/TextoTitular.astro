@@ -1,0 +1,10 @@
+---
+// Titular con sus palabras clave resaltadas.
+// En el archivo del artículo se marcan entre asteriscos: «Cómo una *francesa* me dejó a cuadros».
+// Según el borrador «el titular»: se resaltan las palabras con significado
+// (sustantivos y verbos), nunca conectores ni preposiciones, y nunca en mayúsculas.
+const { texto = '' } = Astro.props;
+const trozos = String(texto).split(/\*([^*]+)\*/);
+---
+
+{trozos.map((t, i) => (i % 2 === 1 ? <em class="clave">{t}</em> : t))}

@@ -3,6 +3,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Imagen from '../../components/Imagen.astro';
+import TextoTitular from '../../components/TextoTitular.astro';
 import Firma from '../../components/Firma.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
 import { getArticulos, fechaLarga } from '../../lib/articulos';
@@ -74,7 +75,7 @@ const datos = {
           <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>
           {a.formato === 'entrevista' && <span> · Entrevista</span>}
         </p>
-        <h1>{a.titulo}</h1>
+        <h1><TextoTitular texto={a.tituloMarcado} /></h1>
         <p class="articulo__extracto">{a.extracto}</p>
         <p class="articulo__firma-linea" lang="es">
           <span>Por <a href={`/autor/${a.autor}/`}>{a.autorInfo.nombre}</a></span>

@@ -1,4 +1,5 @@
 ---
+import TextoTitular from '../components/TextoTitular.astro';
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import Imagen from '../components/Imagen.astro';
@@ -71,7 +72,7 @@ const datos = {
                     {a.formato === 'entrevista' ? `Entrevista · ${a.seccionInfo.nombre}` : a.seccionInfo.nombre}
                   </a>
                   <h2 class="portada__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
-                    <a href={a.url}>{a.titulo}</a>
+                    <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
                   </h2>
                   <p class="portada__extracto" lang={a.idioma === 'ca' ? 'ca' : undefined}>{a.extracto}</p>
                   <span class="boton boton--blanco" aria-hidden="true">Leer más</span>
@@ -134,7 +135,7 @@ const datos = {
           <div class="entrevista__texto">
             <h2 class="rotulo" id="entrevista-titulo">La entrevista del mes</h2>
             <p class="entrevista__titulo" lang={entrevista.idioma === 'ca' ? 'ca' : undefined}>
-              <a href={entrevista.url}>{entrevista.titulo}</a>
+              <a href={entrevista.url}><TextoTitular texto={entrevista.tituloMarcado} /></a>
             </p>
             <p class="entrevista__extracto" lang={entrevista.idioma === 'ca' ? 'ca' : undefined}>{entrevista.extracto}</p>
             <p class="entrevista__firma">
@@ -261,7 +262,7 @@ const datos = {
               <time datetime={delArchivo.fecha.toISOString()}>{fechaLarga(delArchivo.fecha)}</time>
             </p>
             <p class="archivo__titulo" lang={delArchivo.idioma === 'ca' ? 'ca' : undefined}>
-              <a href={delArchivo.url}>{delArchivo.titulo}</a>
+              <a href={delArchivo.url}><TextoTitular texto={delArchivo.tituloMarcado} /></a>
             </p>
             <p lang={delArchivo.idioma === 'ca' ? 'ca' : undefined}>{delArchivo.extracto}</p>
             <a class="rotulo rotulo--enlace" href="/archivo/">Ir al archivo</a>

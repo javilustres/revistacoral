@@ -1,5 +1,6 @@
 ---
 import Imagen from './Imagen.astro';
+import TextoTitular from './TextoTitular.astro';
 import { fechaLarga } from '../lib/articulos';
 
 // variante «lista»: a la manera de las últimas historias de Playboy. Fecha arriba,
@@ -18,7 +19,7 @@ const idioma = a.idioma === 'ca' ? 'ca' : undefined;
         <time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time>
       </p>
       <Titular class="tarjeta__frase" lang={idioma}>
-        <a href={a.url}>{a.titulo}</a> <span class="tarjeta__cola">{a.extracto}</span>
+        <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a> <span class="tarjeta__cola">{a.extracto}</span>
       </Titular>
       <Imagen src={a.imagen} alt="" ratio={ratio} etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} />
     </article>
@@ -33,7 +34,7 @@ const idioma = a.idioma === 'ca' ? 'ca' : undefined;
           {a.idioma === 'ca' && <span class="tarjeta__idioma" lang="ca">Català</span>}
         </p>
         <Titular class="tarjeta__titulo" lang={idioma}>
-          <a href={a.url}>{a.titulo}</a>
+          <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
         </Titular>
         {conExtracto && <p class="tarjeta__extracto" lang={idioma}>{a.extracto}</p>}
         <p class="tarjeta__autor">Por {a.autorInfo.nombre}</p>
