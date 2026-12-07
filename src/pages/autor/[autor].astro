@@ -19,6 +19,7 @@ const datos = {
     '@type': 'Person',
     name: autor.nombre,
     description: autor.bio || undefined,
+    jobTitle: autor.cargo || undefined,
     url: new URL(`/autor/${autor.slug}/`, Astro.site),
     worksFor: { '@type': 'Organization', name: SITIO.nombre },
   },
@@ -32,7 +33,7 @@ const datos = {
 >
   <Listado
     titulo={autor.nombre}
-    entradilla={autor.bio || undefined}
+    entradilla={[autor.cargo, autor.bio].filter(Boolean).join('. ') || undefined}
     articulos={articulos}
     vacio={`${autor.nombre} todavía no ha publicado artículos.`}
   />

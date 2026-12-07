@@ -27,4 +27,5 @@ const extension = ['svg', 'png', 'webp'].find((ext) =>
   <p class="firma__nombre">
     <a href={`/autor/${autor.slug}/`}>{autor.nombre}</a>
   </p>
+  {autor.cargo && <p class="cargo">{autor.cargo}</p>}
 </footer>

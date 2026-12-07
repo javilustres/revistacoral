@@ -6,6 +6,7 @@ seccion: literatura
 autor: antoni-pons
 etiquetas: [muestra]
 idioma: ca
+borrador: true
 ---
 
 Aquest és un article de mostra de la secció de Literatura, escrit en català. Serveix per comprovar com queden el titular, l'entradeta, la signatura i el text abans que arribi el contingut real. Es pot esborrar sense por: només cal eliminar aquest fitxer.

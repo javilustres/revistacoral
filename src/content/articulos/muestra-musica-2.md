@@ -5,6 +5,7 @@ fecha: 2026-11-06
 seccion: musica
 autor: antoni-pons
 etiquetas: [muestra]
+borrador: true
 ---
 
 Este es un artículo de muestra de la sección de Música. Sirve para comprobar cómo quedan el titular, la entradilla, la firma y el texto corrido antes de que llegue el contenido real. Se puede borrar sin miedo: basta con eliminar este archivo.

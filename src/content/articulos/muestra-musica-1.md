@@ -7,6 +7,7 @@ autor: javi-lustres
 etiquetas: [muestra]
 formato: entrevista
 portada: true
+borrador: true
 ---
 
 Esta es una entrevista de muestra. Ocupa el bloque «La entrevista del mes» de la portada porque su campo `formato` vale `entrevista`. La entradilla presenta a la persona entrevistada y explica por qué interesa ahora.

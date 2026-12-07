@@ -65,7 +65,7 @@ y sin mayúsculas. Son artículos, no anuncios.
 | `titulo` | sí | texto | Título de la entrada |
 | `extracto` | sí | texto | Extracto |
 | `fecha` | sí | `AAAA-MM-DD` | Fecha de publicación |
-| `seccion` | sí | `literatura`, `arte`, `politica`, `psicologia`, `deportes`, `musica`, `cine` | Categoría |
+| `seccion` | sí | `literatura`, `arte`, `filosofia`, `actualidad`, `politica`, `publicidad`, `psicologia`, `deportes`, `musica`, `cine` | Categoría |
 | `autor` | sí | `javi-lustres`, `antoni-pons`, `cafe`, `unai-aguero`, `jorge-fernandez` | Autor (usuario) |
 | `etiquetas` | no | lista | Etiquetas |
 | `idioma` | no | `es` (por defecto) o `ca` | Idioma de la entrada |

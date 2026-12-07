@@ -6,6 +6,7 @@ seccion: literatura
 autor: javi-lustres
 etiquetas: [muestra]
 portada: true
+borrador: true
 ---
 
 Este es un artículo de muestra de la sección de Literatura. Sirve para comprobar cómo quedan el titular, la entradilla, la firma y el texto corrido antes de que llegue el contenido real. Se puede borrar sin miedo: basta con eliminar este archivo.

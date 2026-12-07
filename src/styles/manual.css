@@ -56,3 +56,42 @@
 .papel .aviso {
   border-color: var(--linea-papel);
 }
+
+/* Cargo de cada autor (Redacción, página de autor y firma). */
+.cargo {
+  font-family: var(--f-rotulo);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--tinta-2);
+}
+
+.redaccion .cargo {
+  color: inherit;
+  opacity: 0.72;
+}
+
+/* Imágenes dentro del texto, con su pie de foto (Manual Florey). */
+.prosa__figura {
+  margin: 2.5em 0;
+}
+
+.prosa__figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prosa__figura figcaption {
+  margin-top: var(--e-2);
+  font-family: var(--f-titular);
+  font-size: 0.9375rem;
+  font-style: italic;
+  color: var(--tinta-2);
+}
+
+/* Con diez secciones, la cápsula de la derecha solo cabe a partir de 1440 px. */
+@media (min-width: 85rem) and (max-width: 89.99rem) {
+  .cab__capsula {
+    display: none;
+  }
+}

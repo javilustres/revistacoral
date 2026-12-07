@@ -5,6 +5,7 @@ fecha: 2026-10-19
 seccion: politica
 autor: javi-lustres
 etiquetas: [muestra]
+borrador: true
 ---
 
 Este es un artículo de muestra de la sección de Política. Sirve para comprobar cómo quedan el titular, la entradilla, la firma y el texto corrido antes de que llegue el contenido real. Se puede borrar sin miedo: basta con eliminar este archivo.
