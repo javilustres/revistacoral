@@ -5,7 +5,6 @@ fecha: 2026-11-24
 seccion: musica
 autor: unai-aguero
 etiquetas: [trap argentino, duki, ysy a]
-portada: true
 imagen: /imagenes/duki-ysy-a-portadas.webp
 imagenAlt: "Las portadas de los dos discos, una junto a otra."
 imagenPie: "Portadas de A Veces Solo Me Divierto, de Duki, y EL TRAP DE TU PAÍS, de Ysy A."

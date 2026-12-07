@@ -5,11 +5,10 @@ fecha: 2026-11-25
 seccion: psicologia
 autor: cafe
 etiquetas: [escritura, vulnerabilidad]
-portada: true
 imagen: /imagenes/vermeer-carta-criada.webp
 imagenAlt: "Cuadro de Vermeer: una mujer escribe una carta sentada a una mesa mientras su criada, de pie detrás de ella, mira por la ventana. En el suelo hay una carta arrugada."
 imagenPie: "Johannes Vermeer, Señora escribiendo una carta con su criada (h. 1670). National Gallery of Ireland, Dublín."
-imagenFoco: "50% 40%"
+imagenFoco: "60% 45%"
 ---
 
 Esto no es un artículo decente, ni pretende serlo. Es, más bien, una aglomeración de pensamientos que han terminado encontrando su sitio sobre el papel. De todas esas cosas que escribimos porque no nos atrevemos a decir. Aunque, siendo sinceros, ni siquiera esto refleja fielmente lo que pienso. Es una versión corregida, editada y, en cierto modo, censurada. Porque de todo aquello que no encuentro la valentía de pronunciar y, por tanto, escribo, también elimino las palabras que solo me atrevería a decir en persona.

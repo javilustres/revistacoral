@@ -5,7 +5,6 @@ fecha: 2026-11-26
 seccion: cine
 autor: jorge-fernandez
 etiquetas: [jesse eisenberg, kieran culkin, depresión]
-portada: true
 imagen: /imagenes/a-real-pain.webp
 imagenAlt: "Kieran Culkin y Jesse Eisenberg en A Real Pain."
 imagenPie: "Kieran Culkin y Jesse Eisenberg en A Real Pain (2024). Foto: cortesía de Searchlight Pictures."
@@ -20,8 +19,8 @@ La palabra *viaje* procede del latín *viaticum* («provisiones o bienes que deb
 En el desenlace del filme, una vez concluida la aventura, los primos Dave y Benji regresan al aeropuerto en el que todo empezó. El viaje que pensaban que cambiaría algo en sus vidas nunca llegó a cumplir sus expectativas. De alguna manera, habían vuelto al punto de partida. En ese instante, antes de abandonar el edificio, Benji se detiene y expresa a su primo su intención de quedarse un tiempo más en el aeropuerto. Sin entender del todo su decisión, Dave la acepta y regresa junto a su familia, dejando a Benji completamente solo, contemplando la infinitud de aquel aeródromo.
 
 <figure class="prosa__figura">
-  <img src="/imagenes/a-real-pain-1.webp" alt="Fotograma de A Real Pain." loading="lazy" />
-  <figcaption>A Real Pain (Jesse Eisenberg, 2024). Searchlight Pictures.</figcaption>
+  <img src="/imagenes/a-real-pain-1.webp" alt="Dave y Benji se abrazan en la terminal del aeropuerto." loading="lazy" />
+  <figcaption>Dave y Benji se despiden en el aeropuerto. A Real Pain (Jesse Eisenberg, 2024). Searchlight Pictures.</figcaption>
 </figure>
 
 ## ¿Qué ha ocurrido? ¿Cómo debo sentirme como espectador?
@@ -41,8 +40,8 @@ Benji se siente solo y únicamente busca conectar con los demás. De hecho, es m
 La película adopta el punto de vista de Dave. Nosotros, como espectadores, solo conocemos con certeza los pensamientos de este y, ante la ausencia de una introspección directa en la mente de Benji, únicamente podemos especular sobre el origen de su verdadero dolor. Quizás provenga de un estancamiento vital, de su distanciamiento familiar o del fallecimiento de su abuela.
 
 <figure class="prosa__figura">
-  <img src="/imagenes/a-real-pain-2.webp" alt="Fotograma de A Real Pain." loading="lazy" />
-  <figcaption>A Real Pain (Jesse Eisenberg, 2024). Searchlight Pictures.</figcaption>
+  <img src="/imagenes/a-real-pain-2.webp" alt="Benji y Dave, con sus mochilas, miran hacia arriba en una calle de Polonia." loading="lazy" />
+  <figcaption>Benji y Dave, de viaje por Polonia. A Real Pain (Jesse Eisenberg, 2024). Searchlight Pictures.</figcaption>
 </figure>
 
 ## Under Pressure

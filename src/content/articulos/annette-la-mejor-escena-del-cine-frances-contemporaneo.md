@@ -7,7 +7,7 @@ autor: jorge-fernandez
 etiquetas: [leos carax, musical, plano secuencia]
 portada: true
 imagen: /imagenes/annette-1.webp
-imagenAlt: "Fotograma de Annette, de Leos Carax."
+imagenAlt: "Fotograma de Annette: el reparto, de rodillas en una calle de noche."
 imagenPie: "Annette (Leos Carax, 2021)."
 ---
 
@@ -38,8 +38,8 @@ Lo fascinante reside en cómo la forma de hacerlo asemeja al teatro, romper la c
 La narración simultánea es quizá el elemento más evidente y, por ello, el más visual. El personaje está dirigiendo una orquesta y, al mismo tiempo, nos proporciona información fundamental para la trama a través de su desmedida verborrea.
 
 <figure class="prosa__figura">
-  <img src="/imagenes/annette-2.webp" alt="Fotograma de Annette: el director de orquesta durante la escena." loading="lazy" />
-  <figcaption>Annette (Leos Carax, 2021).</figcaption>
+  <img src="/imagenes/annette-2.webp" alt="Simon Helberg, de director de orquesta, con los brazos en alto ante el patio de butacas." loading="lazy" />
+  <figcaption>Simon Helberg dirige la orquesta en la escena. Annette (Leos Carax, 2021).</figcaption>
 </figure>
 
 ## Cuando la imagen se adapta al sonido
