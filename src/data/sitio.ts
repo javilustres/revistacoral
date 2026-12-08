@@ -39,6 +39,7 @@ export const AUTORES = [
   { slug: 'antoni-pons', nombre: 'Antoni Pons', cargo: 'Jefe de sección · Actualidad y Política', bio: '' },
   { slug: 'unai-aguero', nombre: 'Unai Agüero', cargo: 'Jefe de sección · Deportes y Música', bio: '' },
   { slug: 'jorge-fernandez', nombre: 'Jorge Fernández', cargo: 'Jefe de sección · Cine', bio: '' },
+  { slug: 'dennis', nombre: 'Dennis', cargo: 'Redactor · Filosofía', bio: '' },
   { slug: 'cafe', nombre: 'Café', cargo: 'Escritora independiente', bio: '' },
 ] as const;
 
