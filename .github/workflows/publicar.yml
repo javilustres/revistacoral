@@ -1,0 +1,41 @@
+# Publica a su hora los artículos programados (los que tienen una fecha futura).
+# Se ejecuta cada día a las 9:05 de Madrid, en invierno y en verano (GitHub usa la hora
+# UTC y a veces se retrasa unos minutos). Si algún artículo ya debería estar fuera y no
+# lo está, hace un commit vacío en main y Vercel vuelve a publicar la web.
+name: Publicar artículos programados
+
+on:
+  schedule:
+    - cron: '5 7,8 * * *'
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: 'Volver a publicar la web aunque no haya nada pendiente'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: revisar
+        run: node .github/scripts/publicar.mjs
+        env:
+          FORZAR: ${{ inputs.forzar }}
+      - if: steps.revisar.outputs.publicar == 'true'
+        run: |
+          git config user.name "Publicación programada de CORAL"
+          git config user.email "javiernavarrolustres@gmail.com"
+          git commit --allow-empty -m "${{ steps.revisar.outputs.mensaje }}"
+          git push

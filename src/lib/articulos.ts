@@ -1,7 +1,21 @@
 import { getCollection } from 'astro:content';
 import { AUTORES, SECCIONES } from '../data/sitio';
 
+// Un artículo con `fecha` futura está programado: no se publica hasta que llega su
+// hora. La web es estática, así que lo saca la siguiente compilación (ver
+// .github/workflows/publicar.yml, que la lanza a la hora de salida).
+const yaSalio = (fecha: Date) => fecha.valueOf() <= Date.now();
+
 export async function getArticulos() {
+  return (await todosLosArticulos()).filter((a) => yaSalio(a.fecha));
+}
+
+// Los programados, del más cercano al más lejano: para la cuenta atrás de portada.
+export async function getProgramados() {
+  return (await todosLosArticulos()).filter((a) => !yaSalio(a.fecha)).reverse();
+}
+
+async function todosLosArticulos() {
   const entradas = await getCollection('articulos', ({ data }) => !data.borrador);
   return entradas
     .map((entrada) => ({

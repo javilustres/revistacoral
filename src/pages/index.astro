@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import Imagen from '../components/Imagen.astro';
 import Logo from '../components/Logo.astro';
-import { getArticulos, fechaLarga } from '../lib/articulos';
+import Proximamente from '../components/Proximamente.astro';
+import { getArticulos, getProgramados, fechaLarga } from '../lib/articulos';
 import { SECCIONES, SITIO, tonoDe } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
 
@@ -12,6 +13,7 @@ type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; por
 const ediciones = datosEdiciones as Edicion[];
 
 const todos = await getArticulos();
+const programados = await getProgramados();
 
 // 1. En portada: los artículos marcados con `portada: true` (máximo 5).
 const marcados = todos.filter((a) => a.portada);
@@ -120,6 +122,8 @@ const datos = {
       </section>
     )
   }
+
+  <Proximamente programados={programados} />
 
   {
     entrevista && (
