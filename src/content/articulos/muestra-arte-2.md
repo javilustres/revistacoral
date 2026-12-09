@@ -2,7 +2,7 @@
 titulo: "Un segundo titular de arte, bastante más largo, para comprobar cómo se parte en dos o tres líneas"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-10-13
-seccion: arte
+seccion: diseno
 autor: unai-aguero
 etiquetas: [muestra]
 borrador: true
