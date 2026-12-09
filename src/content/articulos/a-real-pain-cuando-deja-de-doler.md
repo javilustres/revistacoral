@@ -1,7 +1,7 @@
 ---
 titulo: "A Real Pain: ¿cuándo deja de doler?"
 extracto: "Una lectura del desenlace de A Real Pain y las conclusiones de no saber madurar."
-fecha: 2026-11-26
+fecha: 2026-12-16T09:00:00+01:00
 seccion: cine
 autor: jorge-fernandez
 etiquetas: [jesse eisenberg, kieran culkin, depresión]

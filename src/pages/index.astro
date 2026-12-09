@@ -14,6 +14,10 @@ const ediciones = datosEdiciones as Edicion[];
 
 const todos = await getArticulos();
 const programados = await getProgramados();
+const madrid = (o: Intl.DateTimeFormatOptions) => (d: Date) => new Intl.DateTimeFormat('es-ES', { ...o, timeZone: 'Europe/Madrid' }).format(d);
+const estreno = programados[0]
+  ? `${madrid({ weekday: 'long', day: 'numeric', month: 'long' })(programados[0].fecha).replace(',', '')} a las ${madrid({ hour: 'numeric', minute: '2-digit' })(programados[0].fecha)}`
+  : '';
 
 // 1. En portada: los artículos marcados con `portada: true` (máximo 5).
 const marcados = todos.filter((a) => a.portada);
@@ -47,7 +51,19 @@ const datos = {
 ---
 
 <Base esPortada datos={datos}>
-  {todos.length === 0 && <p class="ancho vacio">Todavía no hay artículos publicados.</p>}
+  {todos.length === 0 && programados.length === 0 && <p class="ancho vacio">Todavía no hay artículos publicados.</p>}
+  {
+    todos.length === 0 && programados.length > 0 && (
+      <>
+        <section class="estreno ancho">
+          <p class="rotulo">Estreno</p>
+          <h1 class="estreno__titulo">CORAL se estrena el {estreno}.</h1>
+          <p class="estreno__lema">Pensar es la mayor forma de placer.</p>
+        </section>
+        <Proximamente programados={programados} />
+      </>
+    )
+  }
 
   {
     enPortada.length > 0 && (
@@ -123,7 +139,7 @@ const datos = {
     )
   }
 
-  <Proximamente programados={programados} />
+  {todos.length > 0 && <Proximamente programados={programados} />}
 
   {
     entrevista && (

@@ -194,6 +194,24 @@ main:focus {
   color: var(--texto-2);
 }
 
+/* Portada antes del estreno: deja sitio a la cabecera flotante. */
+.estreno {
+  padding-block: calc(4.5rem + var(--e-16)) var(--e-12);
+}
+
+.estreno__titulo {
+  margin: var(--e-4) 0 0;
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.estreno__lema {
+  margin: var(--e-6) 0 0;
+  color: var(--texto-2);
+  font-style: italic;
+}
+
 /* Rótulo: la etiqueta pequeña, en mayúsculas y espaciada, que encabeza cada bloque. */
 .rotulo {
   font-family: var(--f-rotulo);

@@ -1,7 +1,7 @@
 ---
 titulo: "Annette: la mejor escena del cine francés contemporáneo"
 extracto: "La escena que hizo estallar todas las convenciones narrativas."
-fecha: 2026-12-07
+fecha: 2026-12-23T09:00:00+01:00
 seccion: cine
 autor: jorge-fernandez
 etiquetas: [leos carax, musical, plano secuencia]

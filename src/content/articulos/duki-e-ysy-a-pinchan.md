@@ -1,7 +1,7 @@
 ---
 titulo: "Duki e Ysy A pinchan: ¿el peor momento del mainstream argentino?"
 extracto: "Noviembre parecía ser un buen mes para el trap argentino. Sus dos leyendas vivas tenían proyectos en camino."
-fecha: 2026-11-24
+fecha: 2026-12-17T09:00:00+01:00
 seccion: musica
 autor: unai-aguero
 etiquetas: [trap argentino, duki, ysy a]

@@ -1,7 +1,7 @@
 ---
 titulo: "¿Hay que estar loco para ser un genio?"
 extracto: "Woolf, Tesla, Newton, Van Gogh y Beethoven se colaron en mi casa para responderte."
-fecha: 2026-12-07
+fecha: 2026-12-25T09:00:00+01:00
 seccion: psicologia
 autor: cafe
 etiquetas: [relato, genio, locura]
