@@ -35,11 +35,11 @@ export const NAV_CAPSULA = ['literatura', 'diseno', 'filosofia', 'musica', 'cine
 // `cargo` sale bajo el nombre en Redacción, en la página de autor y en la firma.
 // Cargos según el Acta Fundacional (nov 2026).
 export const AUTORES = [
-  { slug: 'javi-lustres', nombre: 'Javi Lustres', cargo: 'Director · Literatura, Diseño y Filosofía', bio: '' },
+  { slug: 'javi-lustres', nombre: 'Javi Lustres', cargo: 'Director · Literatura y Diseño', bio: '' },
   { slug: 'antoni-pons', nombre: 'Antoni Pons', cargo: 'Jefe de sección · Política y Economía', bio: '' },
   { slug: 'unai-aguero', nombre: 'Unai Agüero', cargo: 'Jefe de sección · Deportes y Música', bio: '' },
   { slug: 'jorge-fernandez', nombre: 'Jorge Fernández', cargo: 'Jefe de sección · Cine', bio: '' },
-  { slug: 'dennis-garcia', nombre: 'Dennis García', cargo: 'Redactor · Filosofía', bio: '' },
+  { slug: 'dennis-garcia', nombre: 'Dennis García', cargo: 'Jefe de sección · Filosofía', bio: '' },
   { slug: 'cafe', nombre: 'Café', cargo: 'Escritora independiente', bio: '' },
 ] as const;
 
