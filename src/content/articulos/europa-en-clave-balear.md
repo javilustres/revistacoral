@@ -1,7 +1,7 @@
 ---
 titulo: "¿Quieres entrar en política? Esto respondieron un diputado del PP y otro del PSIB en «Europa en clave balear»"
 extracto: "Rafael Nadal (PP) y Carles Bona (PSIB) compartieron mesa en el Club de Mar. Hablaron de Europa, de cómo se compagina la política con un trabajo y de qué le dirían a un joven que quiere empezar."
-fecha: 2026-12-15T09:00:00+01:00
+fecha: 2026-12-10T08:58:00+01:00
 seccion: politica
 autor: antoni-pons
 etiquetas: [europa, política balear, equipo europa]
