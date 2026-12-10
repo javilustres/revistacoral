@@ -4,7 +4,7 @@ extracto: "Rafael Nadal (PP) y Carles Bona (PSIB) compartieron mesa en el Club d
 fecha: 2026-12-10T08:58:00+01:00
 seccion: politica
 autor: antoni-pons
-imagen: /imagenes/bandera-illes-balears.svg
+imagen: /imagenes/bandera-illes-balears.webp
 imagenAlt: "Bandera de las Illes Balears."
 imagenPie: "Bandera de las Illes Balears. Dibujo de Xavier Conde Rueda, dominio público (Wikimedia Commons)."
 imagenFoco: "0% 0%"
