@@ -1,6 +1,6 @@
 ---
-titulo: "Así te afecta la deuda de España"
-extracto: "El país debe el 100 % de lo que produce en un año, muy por encima del 60 % que fijó Maastricht. Antoni Pons explica cuándo la deuda arregla un país y cuándo lo machaca."
+titulo: "Así usan la deuda pública"
+extracto: "El arma de la política monetaria."
 fecha: 2026-12-16T21:09:00+01:00
 seccion: economia
 autor: antoni-pons

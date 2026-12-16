@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/economia/asi-te-afecta-la-deuda-de-espana",
+      "destination": "/economia/asi-usan-la-deuda-publica/",
+      "permanent": true
+    },
+    {
+      "source": "/economia/asi-te-afecta-la-deuda-de-espana/",
+      "destination": "/economia/asi-usan-la-deuda-publica/",
+      "permanent": true
+    }
+  ]
+}
