@@ -27,6 +27,18 @@ const yaVistos = new Set(enPortada.map((a) => a.slug));
 // 2. Últimas: los tres más recientes que no estén ya en portada.
 const ultimas = todos.filter((a) => !yaVistos.has(a.slug)).slice(0, 3);
 
+// 5. Por secciones: un bloque por sección con artículos, sin pestañas. Cada bloque abre con una
+// pieza que no esté ya en «Lo último» (si la hay) y deja debajo hasta tres más. Los bloques cuya
+// pieza principal no se ha visto arriba van primero, para no repetir imágenes seguidas.
+const enUltimas = new Set(ultimas.map((a) => a.slug));
+const bloques = SECCIONES.map((s) => {
+  const piezas = todos.filter((a) => a.seccion === s.slug);
+  const principal = piezas.find((a) => !enUltimas.has(a.slug)) ?? piezas[0];
+  return { seccion: s, principal, resto: piezas.filter((a) => a !== principal).slice(0, 3) };
+})
+  .filter((b) => b.principal)
+  .sort((a, b) => Number(enUltimas.has(a.principal.slug)) - Number(enUltimas.has(b.principal.slug)));
+
 // 3. La entrevista del mes: la entrevista más reciente.
 const entrevista = todos.find((a) => a.formato === 'entrevista');
 
@@ -170,65 +182,45 @@ const datos = {
     )
   }
 
-  <section
-    class="visor"
-    aria-labelledby="visor-titulo"
-    data-visor
-    data-seccion={SECCIONES[0].slug}
-    style={`--tono:${SECCIONES[0].tono}`}
-  >
-    <div class="ancho">
-      <div class="visor__cab">
-        <h2 class="visor__titulo" id="visor-titulo">Por secciones</h2>
-        <div class="visor__pestanas" role="tablist" aria-labelledby="visor-titulo">
-          {
-            SECCIONES.map((s, i) => (
-              <button
-                class="visor__pestana"
-                type="button"
-                role="tab"
-                id={`pestana-${s.slug}`}
-                aria-controls={`panel-${s.slug}`}
-                aria-selected={i === 0 ? 'true' : 'false'}
-                tabindex={i === 0 ? 0 : -1}
-                data-seccion={s.slug}
-                data-tono={s.tono}
-              >
-                {s.nombre}
-              </button>
-            ))
-          }
+  {
+    bloques.length > 0 && (
+      <section class="secciones" aria-labelledby="secciones-titulo">
+        <div class="ancho">
+          <h2 class="secciones__titulo" id="secciones-titulo">Por secciones</h2>
+          <div class="rejilla rejilla--3">
+            {bloques.map(({ seccion, principal, resto }) => (
+              <section class="bloque-seccion" aria-labelledby={`seccion-${seccion.slug}`}>
+                <h3 class="bloque-seccion__nombre" id={`seccion-${seccion.slug}`}>
+                  <a href={`/${seccion.slug}/`}>{seccion.nombre}</a>
+                </h3>
+                <article class="tarjeta">
+                  <Imagen src={principal.imagen} alt="" ratio="3 / 2" etiqueta={seccion.nombre} seccion={seccion.slug} foco={principal.imagenFoco} />
+                  <div class="tarjeta__texto">
+                    <h4 class="tarjeta__titulo" lang={principal.idioma === 'ca' ? 'ca' : undefined}>
+                      <a href={principal.url}><TextoTitular texto={principal.tituloMarcado} /></a>
+                    </h4>
+                    <p class="tarjeta__extracto" lang={principal.idioma === 'ca' ? 'ca' : undefined}>{principal.extracto}</p>
+                  </div>
+                </article>
+                {resto.length > 0 && (
+                  <ul class="bloque-seccion__resto">
+                    {resto.map((a) => (
+                      <li class="tarjeta">
+                        <Imagen src={a.imagen} alt="" ratio="3 / 2" etiqueta="" seccion={a.seccion} foco={a.imagenFoco} />
+                        <h4 class="tarjeta__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
+                          <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
+                        </h4>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
-
-      {
-        SECCIONES.map((s, i) => {
-          const piezas = todos.filter((a) => a.seccion === s.slug).slice(0, 8);
-          return (
-            <div
-              class="visor__panel"
-              role="tabpanel"
-              id={`panel-${s.slug}`}
-              aria-labelledby={`pestana-${s.slug}`}
-              tabindex="0"
-              hidden={i !== 0}
-            >
-              {piezas.length > 0 ? (
-                <div class="visor__fila">
-                  {piezas.map((a) => <Tarjeta a={a} ratio="3 / 4" conExtracto={false} />)}
-                </div>
-              ) : (
-                <p class="vacio">Todavía no hay artículos en {s.nombre}.</p>
-              )}
-              <p class="visor__mas">
-                <a class="rotulo rotulo--enlace" href={`/${s.slug}/`}>Todo {s.nombre}</a>
-              </p>
-            </div>
-          );
-        })
-      }
-    </div>
-  </section>
+      </section>
+    )
+  }
 
   <section class:list={['impresa', { 'impresa--vacia': ediciones.length === 0 }]} aria-labelledby="edicion-titulo">
     <div class="ancho rotulo-fila">
@@ -346,36 +338,5 @@ const datos = {
         if (!pausadoPorBoton && !ocupado && !document.hidden) ir(indice() + 1);
       }, intervalo);
     }
-  }
-
-  // Visor por secciones: pestañas accesibles (flechas, Inicio y Fin).
-  const visor = document.querySelector<HTMLElement>('[data-visor]');
-  if (visor) {
-    const pestanas = [...visor.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const activar = (pestana: HTMLButtonElement, conFoco = false) => {
-      for (const p of pestanas) {
-        const activa = p === pestana;
-        p.setAttribute('aria-selected', String(activa));
-        p.tabIndex = activa ? 0 : -1;
-        const panel = document.getElementById(p.getAttribute('aria-controls')!);
-        if (panel) panel.hidden = !activa;
-      }
-      // Gancho para el diseño: cada sección podrá teñir el bloque con su color.
-      visor.dataset.seccion = pestana.dataset.seccion;
-      if (pestana.dataset.tono) visor.style.setProperty('--tono', pestana.dataset.tono);
-      if (conFoco) pestana.focus();
-      pestana.scrollIntoView({ block: 'nearest', inline: 'center' });
-    };
-
-    pestanas.forEach((pestana, i) => {
-      pestana.addEventListener('click', () => activar(pestana));
-      pestana.addEventListener('keydown', (e) => {
-        const n = pestanas.length;
-        const destino = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
-        if (destino === undefined) return;
-        e.preventDefault();
-        activar(pestanas[destino], true);
-      });
-    });
   }
 </script>

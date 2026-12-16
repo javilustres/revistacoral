@@ -1,7 +1,7 @@
 /* CORAL · estilos
    Estructura heredada de CAMPUS; aspecto a partir de tres referencias:
    · Playboy: la maqueta de portada (carrusel a sangre, «lo último», entrevista del mes,
-     visor por secciones sobre banda de color, revista impresa, «del archivo», pie negro).
+     bloques por sección, revista impresa, «del archivo», pie negro).
    · CAMPUS: la identidad. Negro como color institucional; Sorts Mill Goudy en titulares,
      Literata en el texto y EB Garamond en el logotipo.
    · Florey: los detalles. League Spartan en rótulos y botones, el crema del panel del
@@ -1036,102 +1036,80 @@ input::placeholder {
   }
 }
 
-/* 4. Visor por secciones: banda de color, como la de «Featured» en Playboy.
-   El color cambia con la sección elegida. */
+/* 4. Por secciones: un bloque por sección, todos a la vista, sobre el crema de la casa.
+   Sección, imagen horizontal y titular; debajo, las demás piezas en pequeño. */
 
-.visor {
-  --tono: var(--fondo-2);
-  padding-block: var(--e-12) var(--e-8);
-  background: var(--tono);
-  transition: background-color 320ms ease;
+.secciones {
+  --texto: var(--tinta);
+  --texto-2: var(--tinta-2);
+  padding-block: var(--e-16);
+  background: var(--crema);
+  color: var(--texto);
 }
 
-.visor__cab {
-  display: grid;
-  gap: var(--e-4);
+.secciones__titulo {
   margin-bottom: var(--e-8);
-}
-
-.visor__titulo {
   font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
 }
 
-.visor__pestanas {
-  display: flex;
-  gap: var(--e-6);
-  overflow-x: auto;
-  padding: var(--e-1);
-  margin: calc(var(--e-1) * -1);
-  scrollbar-width: none;
+.bloque-seccion {
+  display: grid;
+  align-content: start;
+  gap: var(--e-3);
+  padding-top: var(--e-3);
+  border-top: 2px solid var(--tinta);
 }
 
-.visor__pestanas::-webkit-scrollbar {
-  display: none;
-}
-
-.visor__pestana {
-  flex: none;
-  min-height: 2.75rem;
-  padding: 0.2em 0 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: oklch(1 0 0 / 0.7);
+.bloque-seccion__nombre {
   font-family: var(--f-rotulo);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    color 160ms ease,
-    border-color 160ms ease;
 }
 
-.visor__pestana[aria-selected='true'] {
-  border-bottom-color: #fff;
-  color: #fff;
+.bloque-seccion__nombre a {
+  display: block;
+  padding-block: var(--e-1);
+  text-decoration: none;
+}
+
+.bloque-seccion .tarjeta {
+  gap: var(--e-3);
+}
+
+.bloque-seccion .tarjeta__titulo {
+  margin: 0;
+  font-family: var(--f-titular);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.bloque-seccion__resto {
+  display: grid;
+  margin: var(--e-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bloque-seccion__resto .tarjeta {
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-4);
+  padding-block: var(--e-3);
+  border-top: 1px solid color-mix(in oklch, var(--tinta) 20%, transparent);
+}
+
+.bloque-seccion__resto .tarjeta__titulo {
+  font-size: 1.125rem;
+  line-height: 1.2;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .visor__pestana:hover {
-    color: #fff;
+  .bloque-seccion__nombre a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
-}
-
-.visor__fila {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(72vw, 16rem);
-  gap: var(--e-6);
-  overflow-x: auto;
-  padding-bottom: var(--e-4);
-  scroll-snap-type: x proximity;
-  scrollbar-color: oklch(1 0 0 / 0.4) transparent;
-}
-
-.visor__fila > * {
-  scroll-snap-align: start;
-}
-
-.visor .tarjeta__titulo {
-  font-size: 1.3125rem;
-}
-
-.visor .tarjeta__autor,
-.visor .tarjeta__meta {
-  color: oklch(1 0 0 / 0.75);
-}
-
-/* Sobre la banda de color, los huecos de imagen se oscurecen para separarse del fondo. */
-.visor .imagen--hueco {
-  background:
-    radial-gradient(120% 90% at 30% 20%, oklch(1 0 0 / 0.08), transparent 60%),
-    color-mix(in oklch, var(--tono) 60%, black);
-}
-
-.visor__mas {
-  margin-top: var(--e-4);
 }
 
 /* 5. La revista impresa: la fila de portadas de «The Magazine». */

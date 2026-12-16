@@ -11,7 +11,7 @@ export const SITIO = {
 };
 
 // Secciones = categorías de WordPress. El orden es el del menú.
-// `tono` es el color de cada sección: tiñe los huecos de imagen y el visor de portada.
+// `tono` es el color de cada sección: tiñe los huecos de imagen y la entrevista del mes.
 export const SECCIONES = [
   { slug: 'literatura', nombre: 'Literatura', tono: 'oklch(0.42 0.07 25)' },
   { slug: 'diseno', nombre: 'Diseño', tono: 'oklch(0.45 0.06 70)' },
