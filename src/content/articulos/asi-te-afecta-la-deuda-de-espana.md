@@ -4,6 +4,10 @@ extracto: "El país debe el 100 % de lo que produce en un año, muy por encima d
 fecha: 2026-12-16T21:09:00+01:00
 seccion: economia
 autor: antoni-pons
+imagen: /imagenes/sanchez-feijoo-moncloa.webp
+imagenAlt: "Pedro Sánchez y Alberto Núñez Feijóo se dan la mano a las puertas del Palacio de la Moncloa. Feijóo lleva unos papeles bajo el brazo."
+imagenPie: "Pedro Sánchez y Alberto Núñez Feijóo, el 14 de diciembre de 2026 en la Moncloa, en la reunión para el traspaso de poderes. Foto: Pool Moncloa/Carlos Herrero y Jorge Villar (lamoncloa.gob.es)."
+imagenFoco: "52% 25%"
 etiquetas: [deuda pública, economía, unión europea]
 ---
 
@@ -36,7 +40,10 @@ Es de este procedimiento del que nace la conocida frase «los bancos centrales t
 ## El momento de Minsky
 
 <figure class="prosa__figura">
-  <img src="/imagenes/momento-minsky.webp" alt="Gráfico del precio de los activos y la deuda acumulada a lo largo del tiempo: la curva sube por las fases cubierta, especulativa y Ponzi, llega al momento Minsky y se desploma en el colapso." loading="lazy" />
+  <picture>
+    <source media="(max-width: 40rem)" srcset="/imagenes/momento-minsky-movil.svg" />
+    <img src="/imagenes/momento-minsky.svg" alt="Gráfico del precio de los activos y la deuda acumulada a lo largo del tiempo: la curva sube por las fases cubierta, especulativa y Ponzi, llega al momento Minsky y se desploma en el colapso." loading="lazy" />
+  </picture>
   <figcaption>El ciclo del crédito según Hyman Minsky, de la deuda sostenible al colapso.</figcaption>
 </figure>
 
