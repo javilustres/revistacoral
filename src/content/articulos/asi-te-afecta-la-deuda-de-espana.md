@@ -4,10 +4,10 @@ extracto: "El país debe el 100 % de lo que produce en un año, muy por encima d
 fecha: 2026-12-16T21:09:00+01:00
 seccion: economia
 autor: antoni-pons
-imagen: /imagenes/sanchez-feijoo-moncloa.webp
-imagenAlt: "Pedro Sánchez y Alberto Núñez Feijóo se dan la mano a las puertas del Palacio de la Moncloa. Feijóo lleva unos papeles bajo el brazo."
+imagen: /imagenes/sanchez-feijoo-moncloa-cerca.webp
+imagenAlt: "Pedro Sánchez y Alberto Núñez Feijóo de pie, uno junto al otro, a las puertas del Palacio de la Moncloa."
 imagenPie: "Pedro Sánchez y Alberto Núñez Feijóo, el 14 de diciembre de 2026 en la Moncloa, en la reunión para el traspaso de poderes. Foto: Pool Moncloa/Carlos Herrero y Jorge Villar (lamoncloa.gob.es)."
-imagenFoco: "52% 25%"
+imagenFoco: "50% 40%"
 etiquetas: [deuda pública, economía, unión europea]
 ---
 
