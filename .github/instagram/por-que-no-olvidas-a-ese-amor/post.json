@@ -1,0 +1,33 @@
+{
+  "titulo": "¿Por qué no olvidas ese amor?",
+  "portada": "¿Por qué no <b>olvidas</b> ese amor?",
+  "autor": "Javi Lustres",
+  "rotulo": "Literatura · un ensayo de Javi Lustres",
+  "firma": "Un ensayo de Javi Lustres",
+  "entradilla": "Lo que Pedro Salinas sabía de ti cuando escribió La voz a ti debida.",
+  "textos": [
+    [
+      "Imaginemos a Pedro Salinas sentado en la costa, viendo la lluvia caer sobre el mar.",
+      "En la manga guarda una mancha de tinta.",
+      "Es la prueba de que su amor fue real, de que existió, de que estuvo ahí."
+    ],
+    [
+      "Hasta entonces, el mundo estaba vacío, sin significado.",
+      "El reloj solo hablaba de la hora.",
+      "Ahora el reloj susurra la hora de un café, la hora de encontrarse y la de despedirse."
+    ],
+    [
+      "<i>Tú también tienes una persona de papel.</i>",
+      "No echas de menos solo a esa persona.",
+      "Echas de menos a quien eras cuando te miraba."
+    ]
+  ],
+  "cierre": "<b>Mándaselo</b> a quien todavía mira las fotos de su ex.",
+  "cierre2": "El ensayo completo está en la web de CORAL. Enlace en la bio.",
+  "texto": "¿Todavía piensas en ese amor? Ya no recuerdas su voz, pero sí quién eras cuando te miraba.\n\nLo que guardas es una persona de papel. Y la has escrito tú.\n\nA Pedro Salinas le pasó lo mismo. En el verano de 1932 conoció a Katherine Reding, una profesora estadounidense. Ella volvió a América. Él se quedó con una mujer de papel: la de La voz a ti debida.\n\n«¿Por qué no olvidas ese amor?», un ensayo de Javi Lustres.\n\nLéelo entero en la web: enlace en la bio.\n\nCuadro: Romeo y Julieta, de Frank Dicksee (1884). Dominio público.",
+  "imagen": "/imagenes/romeo-y-julieta-dicksee.webp",
+  "foco": "50% 15%",
+  "fondo": "fondo-portada.jpg",
+  "pie": "Frank Dicksee<br><i>Romeo y Julieta</i>, 1884",
+  "cuerpo": 184
+}

@@ -33,9 +33,11 @@ b{color:#d9654b;font-weight:inherit}.l{position:absolute;font:600 77px/1 Gar;lef
 """
 L='<div class=l>C<i></i></div>'; I=f"<img class=img style='object-position:{p.get('foco','50% 50%')}' src='file://{RAIZ}/public{p['imagen']}'>" if p.get('imagen') else ''
 P=lambda n:f"<div class=p><i>{p['titulo']} · {p['autor']}</i><span>{n}/6</span></div>"
+# 'fondo' (opcional): imagen propia para la portada, dentro de la carpeta del carrusel.
+IP=f"<img class=img src='file://{out/p['fondo']}'>" if p.get('fondo') else I
 # Sin imagen: portada lisa y, en la 2, una frase destacada (campo 'frase').
 segunda=f"<body>{I}" if I else f"<body style='background:#d9654b'><div class=x><h2 style='color:#f5f0e8'>{p['frase']}</h2></div>"
-s=[f"<body {'class=c' if I else 'class=c style=background:#16120f'}>{I}<div class=v></div>{L}<div class=pie>{p.get('pie','')}</div><div class=t><em>{p['rotulo']}</em><h1>{p['portada']}</h1><p>{p['entradilla']}</p></div>",segunda]
+s=[f"<body {'class=c' if I else 'class=c style=background:#16120f'}>{IP}<div class=v></div>{L}<div class=pie>{p.get('pie','')}</div><div class=t><em>{p['rotulo']}</em><h1>{p['portada']}</h1><p>{p['entradilla']}</p></div>",segunda]
 for k,t in enumerate(p['textos']):
     s.append(f"<body>{L}<div class=x>"+(f"<div class=f>{p['firma']}</div>" if k==0 else '')+''.join(f"<p{' class=cap' if k==0 and j==0 else ''}>{q}</p>" for j,q in enumerate(t))+f"</div>{P(k+3)}")
 s.append(f"<body>{L}<div class=x><h2>{p['cierre']}</h2><p class=s>{p['cierre2']}</p></div>{P(6)}")
@@ -44,8 +46,8 @@ with sync_playwright() as w:
     for n,h in enumerate(s,1):
         f=out/'t.html'; f.write_text(f"<!doctype html><meta charset=utf-8><style>{css}</style>{h}")
         g.goto(f'file://{f.resolve()}'); g.evaluate('document.fonts.ready')
-        if n==1: print('cuerpo del titular:', g.evaluate('''()=>{const h=document.querySelector('h1'),t=document.querySelector('.t');let z=230;
-          for(;z>110;z-=2){h.style.fontSize=z+'px';const lines=Math.round(h.offsetHeight/(z*1.04));if(h.scrollWidth<=h.clientWidth&&lines<=4&&t.offsetHeight<=760)break}return z}'''))
+        if n==1: print('cuerpo del titular:', g.evaluate('''(max)=>{const h=document.querySelector('h1'),t=document.querySelector('.t');let z=max;
+          for(;z>110;z-=2){h.style.fontSize=z+'px';const lines=Math.round(h.offsetHeight/(z*1.04));if(h.scrollWidth<=h.clientWidth&&lines<=4&&t.offsetHeight<=760)break}return z}''',p.get('cuerpo',230)))
         bad=g.evaluate("[...document.querySelectorAll('.x')].some(e=>e.scrollHeight>e.clientHeight+2)")
         assert not bad, f'La diapositiva {n} no cabe'
         g.screenshot(path=str(out/f'{n}.jpg'),type='jpeg',quality=93); f.unlink()
