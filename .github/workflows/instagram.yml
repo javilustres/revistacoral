@@ -1,0 +1,25 @@
+# Publica en Instagram el carrusel que indica .github/instagram/publicar-ahora.json.
+# Se pone en marcha solo cuando ese archivo cambia en main. Ese mismo cambio hace que
+# Vercel vuelva a publicar la web, así que la web y Instagram salen a la vez.
+name: Publicar en Instagram
+on:
+  push:
+    branches: [main]
+    paths: ['.github/instagram/publicar-ahora.json']
+permissions:
+  contents: read
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/instagram/publicar.mjs
+        env:
+          IG_TOKEN_PUBLICAR: ${{ secrets.IG_TOKEN_PUBLICAR }}
