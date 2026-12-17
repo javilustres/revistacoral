@@ -25,6 +25,11 @@ async function paso(nombre, f) {
 }
 await paso('cuenta', async () => (await pedir(`${yo}?fields=username`)).username);
 await paso('permisos', async () => (await pedir('me/permissions')).data.filter((p) => p.status === 'granted').map((p) => p.permission).join(', '));
+await paso('datos de la clave', async () => {
+  const d = (await pedir(`debug_token?input_token=${encodeURIComponent(clave)}`)).data;
+  const f = (t) => (t ? new Date(t * 1000).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' }) : 'sin fecha');
+  return JSON.stringify({ app: d.application, tipo: d.type, creada: f(d.issued_at), caduca: d.expires_at ? f(d.expires_at) : 'nunca', permisos: d.scopes, activos: d.granular_scopes });
+});
 await paso('cupo de publicación', async () => JSON.stringify((await pedir(`${yo}/content_publishing_limit?fields=quota_usage,config`)).data));
 const base = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${process.env.GITHUB_SHA}/.github/prueba`;
 const hijos = [];
