@@ -1250,7 +1250,7 @@ input::placeholder {
   font-size: 1.375rem;
 }
 
-/* 6. Del archivo: imagen con rótulo de cartel a la izquierda y panel crema a la derecha. */
+/* 6. Del archivo: imagen limpia a la izquierda; rótulo y texto en el panel crema de la derecha. */
 
 .archivo {
   padding-block: 0 var(--e-16);
@@ -1275,12 +1275,10 @@ input::placeholder {
 }
 
 .archivo__rotulo {
-  position: relative;
-  padding: var(--e-8);
+  margin-bottom: var(--e-2);
   font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
   line-height: 0.95;
-  text-transform: uppercase;
-  color: #fff;
+  color: var(--tinta);
 }
 
 .archivo__texto {

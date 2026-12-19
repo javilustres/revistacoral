@@ -267,9 +267,9 @@ const datos = {
         <div class="archivo__interior">
           <div class="archivo__imagen">
             <Imagen src={delArchivo.imagen} alt="" ratio="auto" etiqueta={delArchivo.seccionInfo.nombre} seccion={delArchivo.seccion} foco={delArchivo.imagenFoco} />
-            <h2 class="archivo__rotulo" id="archivo-titulo">Del archivo</h2>
           </div>
           <div class="archivo__texto">
+            <h2 class="archivo__rotulo" id="archivo-titulo">Del archivo</h2>
             <p class="archivo__fecha">
               <time datetime={delArchivo.fecha.toISOString()}>{fechaLarga(delArchivo.fecha)}</time>
             </p>
