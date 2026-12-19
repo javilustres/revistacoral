@@ -40,7 +40,7 @@ export const AUTORES = [
   { slug: 'unai-aguero', nombre: 'Unai Agüero', cargo: 'Jefe de sección · Deportes y Música', bio: '' },
   { slug: 'jorge-fernandez', nombre: 'Jorge Fernández', cargo: 'Jefe de sección · Cine', bio: '' },
   { slug: 'dennis-garcia', nombre: 'Dennis García', cargo: 'Jefe de sección · Filosofía', bio: '' },
-  { slug: 'cafe', nombre: 'Café', cargo: 'Escritora independiente', bio: '' },
+  { slug: 'cafe', nombre: 'Café', cargo: 'Redactor independiente', bio: '' },
 ] as const;
 
 export const tonoDe = (slug?: string) => SECCIONES.find((s) => s.slug === slug)?.tono;
