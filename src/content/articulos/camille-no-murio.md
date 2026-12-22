@@ -17,7 +17,7 @@ Camille tenía 32 años. Dejaba dos hijos pequeños y un marido sin musa. Entre 
 
 Monet veía el mundo como un eterno domingo. Aquella mañana se le fue la mujer que más amaba. Y con ella se apagó la luz de sus cuadros.
 
-El retrato que hizo ya no habla de gestos suaves ni de rasgos pacientes. Habla del frío de un verano que desaparece. De un rostro que se hunde en las pequeñas sombras de la mañana. Solo el ramo de flores, posado sobre el regazo, guarda un poco de color. El cuadro está sin acabar. Su autor lo conservaría hasta su muerte, casi cincuenta años después.
+El retrato que hizo ya no habla de gestos suaves ni de rasgos pacientes. Habla del frío de un verano que desaparece. Del adiós al eterno domingo. De un rostro que se hunde en las pequeñas sombras de la mañana. Solo el ramo de flores, posado sobre el regazo, guarda un poco de color. El cuadro está sin acabar. Su autor lo conservaría hasta su muerte, casi cincuenta años después.
 
 ¿Fue egoísta pintar a su esposa muerta? ¿Fue casi sádico?
 
@@ -61,13 +61,13 @@ Quevedo lo llamó «amor constante más allá de la muerte». Monet no lo escrib
 
 ## Las manos prestadas
 
-Monet sabe que una parte de él ha muerto con Camille. También sabe que una parte de ella se ha quedado a vivir en él. Certifica una muerte, sí, pero también una vida.
+Monet sabe que una parte de él ha muerto con Camille. También sabe que una parte de ella se ha quedado a vivir en él. Certifica una muerte, sí, pero también una vida. Lo dicen las leyes de la física: la vida no se quita, se cambia.
 
 Al compás del murmullo de las hojas mueve el pincel. Sigue la curva de los labios que un día besó. Recuerda las conversaciones infantiles que compartían en el taller, cuando les sobraba juventud. El olor de la madera que se despierta con el día. El sabor del desayuno. Las largas tardes en barca por el río, los paseos entre las flores del norte, la poesía leída en voz alta.
 
 Camille se había ido sola, sin compañía para el viaje. Ahora es él quien, con el pincel, la despide. Le presta sus manos para que ella siga viviendo. Con su corazón de artista, el de Camille sigue latiendo. Y en la falsa soledad del dormitorio, a golpe de pincel, nace otro hombre. Ya no es el Monet de siempre quien pinta. Es otro Monet.
 
-Le quedan muchas noches de dolor por delante. Le queda volver a la negación, a la ira y a la tristeza, hasta aceptar que tiene que vivir sin ella. Le queda mucha vida para entender lo que aquella mañana le salió solo.
+Le quedan muchas noches de dolor por delante. Le queda volver a la negación, a la ira, a la negociación y a la tristeza, hasta aceptar que tiene que vivir sin ella. Le queda mucha vida para entender lo que aquella mañana le salió solo.
 
 Pero Monet no piensa en todo eso. Está acabando el cuadro. Se está despidiendo de Camille. ¿No lo ves?
 
