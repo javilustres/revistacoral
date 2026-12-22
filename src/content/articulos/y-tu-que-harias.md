@@ -5,10 +5,10 @@ fecha: 2026-12-22T14:00:00+01:00
 seccion: ensayo
 autor: cafe
 etiquetas: [lotería de navidad, navidad, tradiciones]
-imagen: /imagenes/brindis-celebracion.webp
-imagenAlt: "Una familia brinda en el salón de casa junto al árbol de Navidad, con collares de flores amarillas y una corona de cartón dorada."
-imagenPie: "Brindis de Año Nuevo (2022). Foto: Irving Vílchez, CC BY-SA 4.0, vía Wikimedia Commons (recortada)."
-imagenFoco: "55% 40%"
+imagen: /imagenes/brindis-cava-celebracion.webp
+imagenAlt: "Un grupo de amigas grita de alegría mientras una de ellas descorcha una botella de cava que salta por los aires."
+imagenPie: "Foto: Kampus Production, vía Pexels (licencia libre)."
+imagenFoco: "55% 45%"
 ---
 
 Debo reconocerlo, cada año me gustan menos estas fechas. Con el tiempo siento que la Navidad ha ido perdiendo su encanto, cosas que pasan cuando uno crece, supongo. Sin embargo, hay algo que a mí, como a mucha gente, me devuelve la ilusión cada año. El día de la Lotería de Navidad.
