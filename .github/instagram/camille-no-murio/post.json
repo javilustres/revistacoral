@@ -1,0 +1,30 @@
+{
+  "titulo": "Camille no murió",
+  "portada": "<b>Camille</b><br>no murió",
+  "autor": "Javi Lustres",
+  "rotulo": "Diseño · un ensayo de Javi Lustres",
+  "firma": "Un ensayo de Javi Lustres",
+  "entradilla": "Monet encontró a su mujer muerta y la pintó. ¿Fue egoísta, o fue su forma de despedirse?",
+  "imagen": "/imagenes/camille-lecho-de-muerte-monet.webp",
+  "foco": "50% 18%",
+  "pie": "Claude Monet, Camille en su<br>lecho de muerte (1879)",
+  "textos": [
+    [
+      "Claude Monet se despertó la mañana del 5 de septiembre de 1879 y encontró a Camille Doncieux, su mujer, sin vida en la cama.",
+      "Hizo lo único que sabía hacer. Cogió un lienzo y la pintó.",
+      "¿Fue egoísta pintar a su esposa muerta? ¿Fue casi sádico?"
+    ],
+    [
+      "Quien ha perdido a alguien conoce ese gesto: oler una camisa, repetir un nombre, escuchar otra vez un mensaje de voz. Él tenía un pincel.",
+      "No está negando la muerte en el lienzo. La está haciendo real."
+    ],
+    [
+      "No es un cuadro para enseñar. Es un cuadro para guardar, como la fotografía que uno lleva en la cartera.",
+      "Miró a Camille como la había mirado siempre, y mirar, para Monet, era pintar."
+    ]
+  ],
+  "cierre": "<b>Mándaselo</b> a quien aún guarda una foto en la cartera.",
+  "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
+  "texto": "La mañana en que murió su mujer, Claude Monet cogió un lienzo y la pintó. ¿Fue egoísta? ¿Fue su manera de despedirse? ¿Tú lo habrías hecho?\n\n«Camille no murió», un ensayo de Javi Lustres en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Claude Monet, «Camille en su lecho de muerte» (1879), Museo de Orsay, París. Dominio público, vía Wikimedia Commons.",
+  "cuerpo": 290
+}
