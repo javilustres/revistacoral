@@ -3,17 +3,18 @@
 import Base from '../layouts/Base.astro';
 import Imagen from '../components/Imagen.astro';
 import { fechaLarga } from '../lib/articulos';
+import Cubierta from '../components/Cubierta.astro';
 import datos from '../data/ediciones.json';
 
 type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; portada?: string };
 const ediciones = datos as Edicion[];
 ---
 
-<Base titulo="Edición en PDF" descripcion="Los números de CORAL maquetados y listos para descargar en PDF.">
+<Base titulo="Revista impresa" descripcion="Los números de CORAL maquetados y listos para descargar en PDF.">
   <div class="listado ancho">
     <header class="listado__cab">
-      <h1>Edición en PDF</h1>
-      <p>Cada número de CORAL, maquetado y listo para descargar.</p>
+      <h1>Revista impresa</h1>
+      <p>CORAL en papel, para las cafeterías y los puntos de encuentro universitarios. Cada número se podrá descargar aquí en PDF.</p>
     </header>
 
     {
@@ -25,7 +26,7 @@ const ediciones = datos as Edicion[];
               <h2>
                 Número {e.numero}: {e.titulo}
               </h2>
-              <p class="tarjeta__autor">
+              <p class="tarjeta__datos">
                 <time datetime={e.fecha}>{fechaLarga(new Date(e.fecha))}</time>
               </p>
               <a class="boton" href={e.pdf}>
@@ -35,7 +36,17 @@ const ediciones = datos as Edicion[];
           ))}
         </ul>
       ) : (
-        <p class="vacio">El primer número en PDF está en preparación.</p>
+        <div class="impresa">
+          <Cubierta />
+          <div class="impresa__texto">
+            <h2>El número 1 está en preparación</h2>
+            <p>Suscríbete y te escribimos cuando salga.</p>
+            <p class="acciones">
+              <a class="boton" href="#correo">Avísame cuando salga</a>
+              <a class="enlace" href="/anunciate/">Anúnciate en este número</a>
+            </p>
+          </div>
+        </div>
       )
     }
   </div>

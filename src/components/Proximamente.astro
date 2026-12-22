@@ -1,7 +1,8 @@
 ---
-// «Próximamente»: los artículos ya escritos y programados, con una cuenta atrás hasta
-// su salida. La cuenta se calcula en el navegador; sin JavaScript queda la fecha.
+// «Próximamente»: el siguiente artículo programado, con su cuenta atrás, y la suscripción
+// al lado. La cuenta se calcula en el navegador; sin JavaScript queda la fecha.
 import TextoTitular from './TextoTitular.astro';
+import Alta from './Alta.astro';
 import type { Articulo } from '../lib/articulos';
 
 interface Props {
@@ -22,76 +23,35 @@ const salida = (fecha: Date) =>
 
 {
   programados.length > 0 && (
-    <section class="proximamente ancho" aria-labelledby="proximamente-titulo">
-      <div class="rotulo-fila">
-        <h2 class="rotulo" id="proximamente-titulo">Próximamente</h2>
+    <section class="proximo" aria-labelledby="proximo-titulo">
+      <div class="ancho proximo__interior">
+        <div>
+          <h2 id="proximo-titulo">Próximamente</h2>
+          <ol class="proximo__lista">
+            {programados.slice(0, 3).map((a) => (
+              <li>
+                <p class="proximo__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}><TextoTitular texto={a.tituloMarcado} /></p>
+                <p>
+                  {a.autorInfo.nombre}, {a.seccionInfo.nombre}.{' '}
+                  <strong data-cuenta={a.fecha.toISOString()}>
+                    Sale el <time datetime={a.fecha.toISOString()}>{salida(a.fecha)}</time>
+                  </strong>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="proximo__alta">
+          <p>Suscríbete gratis y te escribimos cuando salga algo que merezca la pena leer. Nada más.</p>
+          <Alta id="proximo" />
+        </div>
       </div>
-      <ol class="proximamente__lista">
-        {programados.map((a) => (
-          <li class="proximamente__pieza" style={`--tono:${a.seccionInfo.tono}`}>
-            <p class="proximamente__meta">
-              <span>{a.seccionInfo.nombre}</span>
-              <span aria-hidden="true">·</span>
-              <span>Por {a.autorInfo.nombre}</span>
-            </p>
-            <p class="proximamente__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
-              <TextoTitular texto={a.tituloMarcado} />
-            </p>
-            <p class="proximamente__cuenta">
-              <span data-cuenta={a.fecha.toISOString()} aria-live="off">
-                Sale el <time datetime={a.fecha.toISOString()}>{salida(a.fecha)}</time>
-              </span>
-            </p>
-          </li>
-        ))}
-      </ol>
     </section>
   )
 }
 
-<style>
-  .proximamente {
-    padding-block: 0 var(--e-16);
-  }
-  .proximamente__lista {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  }
-  .proximamente__pieza {
-    border-top: 3px solid var(--tono, currentColor);
-    padding-top: 1rem;
-  }
-  .proximamente__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4em;
-    margin: 0 0 0.5rem;
-    font-family: var(--f-rotulo);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--tinta-2);
-  }
-  .proximamente__titulo {
-    margin: 0 0 0.75rem;
-    font-size: 1.35rem;
-    line-height: 1.2;
-  }
-  .proximamente__cuenta {
-    margin: 0;
-    font-family: var(--f-rotulo);
-    font-size: 0.95rem;
-    font-variant-numeric: tabular-nums;
-  }
-</style>
-
 <script>
-  // Cuenta atrás: «Sale en 1 d 16 h 20 min». Se actualiza cada segundo en la última
-  // hora y cada minuto el resto del tiempo.
+  // Cuenta atrás: «Sale en 1 d 16 h 20 min».
   const relojes = [...document.querySelectorAll<HTMLElement>('[data-cuenta]')];
 
   const texto = (ms: number) => {
@@ -100,17 +60,13 @@ const salida = (fecha: Date) =>
     const d = Math.floor(s / 86400);
     const h = Math.floor((s % 86400) / 3600);
     const m = Math.floor((s % 3600) / 60);
-    const seg = s % 60;
     if (d > 0) return `Sale en ${d} d ${h} h ${m} min`;
     if (h > 0) return `Sale en ${h} h ${m} min`;
-    return `Sale en ${m} min ${String(seg).padStart(2, '0')} s`;
+    return `Sale en ${m} min ${String(s % 60).padStart(2, '0')} s`;
   };
 
   const pintar = () => {
-    for (const reloj of relojes) {
-      const ms = new Date(reloj.dataset.cuenta!).valueOf() - Date.now();
-      reloj.textContent = texto(ms);
-    }
+    for (const r of relojes) r.textContent = texto(new Date(r.dataset.cuenta!).valueOf() - Date.now());
   };
 
   if (relojes.length) {

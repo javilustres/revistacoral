@@ -1,51 +1,61 @@
 ---
+// Portada. Ningún artículo sale dos veces: cada bloque toma los que quedan libres.
 import TextoTitular from '../components/TextoTitular.astro';
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import Imagen from '../components/Imagen.astro';
 import Logo from '../components/Logo.astro';
 import Proximamente from '../components/Proximamente.astro';
+import Anuncio from '../components/Anuncio.astro';
+import Cubierta from '../components/Cubierta.astro';
 import { getArticulos, getProgramados, fechaLarga } from '../lib/articulos';
-import { SECCIONES, SITIO, tonoDe } from '../data/sitio';
+import { SECCIONES, SITIO } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
 
 type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; portada?: string };
-const ediciones = datosEdiciones as Edicion[];
+const ultimaEdicion = (datosEdiciones as Edicion[])[0];
 
 const todos = await getArticulos();
 const programados = await getProgramados();
-const madrid = (o: Intl.DateTimeFormatOptions) => (d: Date) => new Intl.DateTimeFormat('es-ES', { ...o, timeZone: 'Europe/Madrid' }).format(d);
-const estreno = programados[0]
-  ? `${madrid({ weekday: 'long', day: 'numeric', month: 'long' })(programados[0].fecha).replace(',', '')} a las ${madrid({ hour: 'numeric', minute: '2-digit' })(programados[0].fecha)}`
-  : '';
 
-// 1. En portada: los artículos marcados con `portada: true` (máximo 5).
-const marcados = todos.filter((a) => a.portada);
-const enPortada = (marcados.length ? marcados : todos).slice(0, 5);
-const yaVistos = new Set(enPortada.map((a) => a.slug));
+const usados = new Set<string>();
+const usar = <T extends { slug: string } | undefined>(a: T) => {
+  if (a) usados.add(a.slug);
+  return a;
+};
+const libres = () => todos.filter((a) => !usados.has(a.slug));
 
-// 2. Últimas: los tres más recientes que no estén ya en portada.
-const ultimas = todos.filter((a) => !yaVistos.has(a.slug)).slice(0, 3);
+// 1. Apertura: siempre el artículo más reciente.
+const apertura = usar(todos[0]);
 
-// 5. Por secciones: un bloque por sección con artículos, sin pestañas. Cada bloque abre con una
-// pieza que no esté ya en «Lo último» (si la hay) y deja debajo hasta tres más. Los bloques cuya
-// pieza principal no se ha visto arriba van primero, para no repetir imágenes seguidas.
-const enUltimas = new Set(ultimas.map((a) => a.slug));
+// 2. Lo último: los tres siguientes.
+const ultimas = libres().slice(0, 3);
+ultimas.forEach(usar);
+
+// 3. Destacado a sangre: la entrevista más reciente o, si no hay, el último con `portada: true`.
+const destacado = usar(libres().find((a) => a.formato === 'entrevista') ?? libres().find((a) => a.portada && a.imagen));
+
+// 4. Por secciones: un bloque por sección con lo que queda, y hasta tres piezas más debajo.
 const bloques = SECCIONES.map((s) => {
-  const piezas = todos.filter((a) => a.seccion === s.slug);
-  const principal = piezas.find((a) => !enUltimas.has(a.slug)) ?? piezas[0];
-  return { seccion: s, principal, resto: piezas.filter((a) => a !== principal).slice(0, 3) };
-})
-  .filter((b) => b.principal)
-  .sort((a, b) => Number(enUltimas.has(a.principal.slug)) - Number(enUltimas.has(b.principal.slug)));
+  const [principal, ...resto] = libres().filter((a) => a.seccion === s.slug);
+  return { seccion: s, principal, resto: resto.slice(0, 3) };
+}).filter((b) => b.principal);
+bloques.forEach((b) => [b.principal, ...b.resto].forEach(usar));
 
-// 3. La entrevista del mes: la entrevista más reciente.
-const entrevista = todos.find((a) => a.formato === 'entrevista');
+// Ancho de cada bloque (sobre 12 columnas): dos grandes y desiguales, y luego de tres en tres.
+const anchoBloque = (i: number, n: number) => {
+  if (n === 1) return 12;
+  if (n === 3 || n % 3 === 0) return 4;
+  if (n % 3 === 1 && i >= n - 2) return i === n - 2 ? 5 : 7;
+  return i === 0 ? 7 : i === 1 ? 5 : 4;
+};
 
-// 6. Del archivo: la pieza más antigua, cuando ya hay fondo suficiente.
-const delArchivo = todos.length > 8 ? todos[todos.length - 1] : undefined;
+// 5. Del archivo: la pieza más antigua, solo si no ha salido ya más arriba.
+const ultima = todos[todos.length - 1];
+const delArchivo = ultima && !usados.has(ultima.slug) ? ultima : undefined;
 
-const ultimaEdicion = ediciones[0];
+const largo = (t: string) => (t.length > 85 ? 'largo' : t.length > 48 ? 'medio' : 'corto');
+const ca = (a: { idioma: string }) => (a.idioma === 'ca' ? 'ca' : undefined);
 
 const datos = {
   '@context': 'https://schema.org',
@@ -63,122 +73,54 @@ const datos = {
 ---
 
 <Base esPortada datos={datos}>
-  {todos.length === 0 && programados.length === 0 && <p class="ancho vacio">Todavía no hay artículos publicados.</p>}
-  {
-    todos.length === 0 && programados.length > 0 && (
-      <>
-        <section class="estreno ancho">
-          <p class="rotulo">Estreno</p>
-          <h1 class="estreno__titulo">CORAL se estrena el {estreno}.</h1>
-          <p class="estreno__lema">Pensar es la mayor forma de placer.</p>
-        </section>
-        <Proximamente programados={programados} />
-      </>
-    )
-  }
-
-  {
-    enPortada.length > 0 && (
-      <section class="portada" aria-roledescription="carrusel" aria-label="En portada" data-carrusel data-autoplay="6000">
-        <div class="portada__pista" data-pista>
-          {enPortada.map((a, i) => (
-            <article
-              class="portada__pieza"
-              aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${enPortada.length}`}
-            >
-              <Imagen
-                src={a.imagen}
-                alt=""
-                ratio="auto"
-                etiqueta={a.seccionInfo.nombre}
-                seccion={a.seccion}
-                foco={a.imagenFoco}
-                carga={i === 0 ? 'eager' : 'lazy'}
-              />
-              <div class="portada__texto">
-                <div class="portada__interior">
-                  <a class="portada__distintivo" href={`/${a.seccion}/`}>
-                    {a.formato === 'entrevista' ? `Entrevista · ${a.seccionInfo.nombre}` : a.seccionInfo.nombre}
-                  </a>
-                  <h2 class="portada__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
-                    <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
-                  </h2>
-                  <p class="portada__extracto" lang={a.idioma === 'ca' ? 'ca' : undefined}>{a.extracto}</p>
-                  <span class="boton boton--blanco" aria-hidden="true">Leer más</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {enPortada.length > 1 && (
-          <div class="portada__controles">
-            <div class="portada__puntos">
-              {enPortada.map((a, i) => (
-                <button
-                  class="portada__punto"
-                  type="button"
-                  data-punto
-                  aria-label={`Historia ${i + 1} de ${enPortada.length}: ${a.titulo}`}
-                  aria-current={i === 0 ? 'true' : undefined}
-                />
-              ))}
-            </div>
-            <button class="portada__pausa" type="button" data-pausa aria-label="Pausar el carrusel">
-              <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true">
-                <path data-icono-pausa d="M2 1h3v10H2zM7 1h3v10H7z"></path>
-                <path data-icono-seguir d="M2 1l9 5-9 5z" hidden></path>
-              </svg>
-            </button>
+  <section class="primera">
+    <h1 class="mancheta" data-mancheta><Logo titulo={SITIO.nombre} ajustado /></h1>
+    {
+      apertura ? (
+        <article class="apertura" data-largo={largo(apertura.titulo)}>
+          <Imagen src={apertura.imagen} alt="" ratio="auto" etiqueta={apertura.seccionInfo.nombre} seccion={apertura.seccion} foco={apertura.imagenFoco} carga="eager" tamanos="(min-width: 60rem) 60vw, 100vw" />
+          <div class="apertura__texto">
+            <h2 lang={ca(apertura)}><a href={apertura.url}><TextoTitular texto={apertura.tituloMarcado} /></a></h2>
+            <p class="apertura__extracto" lang={ca(apertura)}>{apertura.extracto}</p>
+            <p class="apertura__datos">{apertura.autorInfo.nombre}, {apertura.seccionInfo.nombre}. {apertura.minutos} min de lectura</p>
           </div>
-        )}
-      </section>
-    )
-  }
+        </article>
+      ) : (
+        <p class="primera__lema ancho">{SITIO.frase}.</p>
+      )
+    }
+  </section>
 
   {
     ultimas.length > 0 && (
       <section class="ultimas ancho" aria-labelledby="ultimas-titulo">
-        <div class="rotulo-fila">
-          <h2 class="rotulo" id="ultimas-titulo">Lo último</h2>
-          <a class="rotulo rotulo--enlace" href="/archivo/">Ver todo</a>
+        <div class="cabecera-bloque">
+          <h2 id="ultimas-titulo">Lo último</h2>
+          <a href="/archivo/">Ver todo</a>
         </div>
-        <div class="rejilla rejilla--3">
-          {ultimas.map((a) => <Tarjeta a={a} variante="lista" ratio="4 / 3" />)}
+        <div class="ultimas__rejilla">
+          {ultimas.map((a, i) => (
+            <Tarjeta a={a} ratio={i === 0 ? '3 / 2' : '4 / 3'} tamanos={i === 0 ? '(min-width: 60rem) 55vw, 100vw' : '(min-width: 60rem) 25vw, 100vw'} />
+          ))}
         </div>
       </section>
     )
   }
 
-  {todos.length > 0 && <Proximamente programados={programados} />}
+  <Proximamente programados={programados} />
 
   {
-    entrevista && (
-      <section class="entrevista" aria-labelledby="entrevista-titulo" style={`--tono:${tonoDe(entrevista.seccion)}`}>
-        <div class="entrevista__interior ancho">
-          <Imagen
-            src={entrevista.imagen}
-            alt={entrevista.imagenAlt}
-            ratio="4 / 5"
-            etiqueta="Retrato"
-            seccion={entrevista.seccion}
-          />
-          <div class="entrevista__texto">
-            <h2 class="rotulo" id="entrevista-titulo">La entrevista del mes</h2>
-            <p class="entrevista__titulo" lang={entrevista.idioma === 'ca' ? 'ca' : undefined}>
-              <a href={entrevista.url}><TextoTitular texto={entrevista.tituloMarcado} /></a>
-            </p>
-            <p class="entrevista__extracto" lang={entrevista.idioma === 'ca' ? 'ca' : undefined}>{entrevista.extracto}</p>
-            <p class="entrevista__firma">
-              Por {entrevista.autorInfo.nombre} · {fechaLarga(entrevista.fecha)}
-            </p>
-            <a class="boton boton--blanco" href={entrevista.url} aria-hidden="true" tabindex="-1">
-              Leer la entrevista
-            </a>
+    destacado && (
+      <article class="destacado" data-largo={largo(destacado.titulo)}>
+        <Imagen src={destacado.imagen} alt="" ratio="auto" etiqueta={destacado.seccionInfo.nombre} seccion={destacado.seccion} foco={destacado.imagenFoco} tamanos="(min-width: 60rem) 100vw, 240vw" />
+        <div class="destacado__texto">
+          <div class="ancho">
+            <h2 lang={ca(destacado)}><a href={destacado.url}><TextoTitular texto={destacado.tituloMarcado} /></a></h2>
+            <p lang={ca(destacado)}>{destacado.extracto}</p>
+            <p class="destacado__datos">{destacado.autorInfo.nombre}, {destacado.formato === 'entrevista' ? 'la entrevista del mes' : destacado.seccionInfo.nombre}. {destacado.minutos} min de lectura</p>
           </div>
         </div>
-      </section>
+      </article>
     )
   }
 
@@ -187,29 +129,17 @@ const datos = {
       <section class="secciones" aria-labelledby="secciones-titulo">
         <div class="ancho">
           <h2 class="secciones__titulo" id="secciones-titulo">Por secciones</h2>
-          <div class="rejilla rejilla--3">
-            {bloques.map(({ seccion, principal, resto }) => (
-              <section class="bloque-seccion" aria-labelledby={`seccion-${seccion.slug}`}>
-                <h3 class="bloque-seccion__nombre" id={`seccion-${seccion.slug}`}>
-                  <a href={`/${seccion.slug}/`}>{seccion.nombre}</a>
-                </h3>
-                <article class="tarjeta">
-                  <Imagen src={principal.imagen} alt="" ratio="3 / 2" etiqueta={seccion.nombre} seccion={seccion.slug} foco={principal.imagenFoco} />
-                  <div class="tarjeta__texto">
-                    <h4 class="tarjeta__titulo" lang={principal.idioma === 'ca' ? 'ca' : undefined}>
-                      <a href={principal.url}><TextoTitular texto={principal.tituloMarcado} /></a>
-                    </h4>
-                    <p class="tarjeta__extracto" lang={principal.idioma === 'ca' ? 'ca' : undefined}>{principal.extracto}</p>
-                  </div>
-                </article>
+          <div class="secciones__rejilla">
+            {bloques.map(({ seccion, principal, resto }, i) => (
+              <section class="bloque-seccion" style={`--col:${anchoBloque(i, bloques.length)}`} aria-labelledby={`seccion-${seccion.slug}`}>
+                <h3 class="bloque-seccion__nombre" id={`seccion-${seccion.slug}`}><a href={`/${seccion.slug}/`}>{seccion.nombre}</a></h3>
+                <Tarjeta a={principal} nivel="h4" conSeccion={false} tamanos={`(min-width: 60rem) ${Math.round((anchoBloque(i, bloques.length) / 12) * 100)}vw, 100vw`} />
                 {resto.length > 0 && (
                   <ul class="bloque-seccion__resto">
                     {resto.map((a) => (
                       <li class="tarjeta">
-                        <Imagen src={a.imagen} alt="" ratio="3 / 2" etiqueta="" seccion={a.seccion} foco={a.imagenFoco} />
-                        <h4 class="tarjeta__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
-                          <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
-                        </h4>
+                        <Imagen src={a.imagen} alt="" ratio="3 / 2" etiqueta="" seccion={a.seccion} foco={a.imagenFoco} tamanos="8rem" />
+                        <h4 class="tarjeta__titulo" lang={ca(a)}><a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a></h4>
                       </li>
                     ))}
                   </ul>
@@ -222,121 +152,33 @@ const datos = {
     )
   }
 
-  <section class:list={['impresa', { 'impresa--vacia': ediciones.length === 0 }]} aria-labelledby="edicion-titulo">
-    <div class="ancho rotulo-fila">
-      <h2 class="rotulo" id="edicion-titulo">La revista impresa</h2>
-      <a class="rotulo rotulo--enlace" href="/edicion/">{ediciones.length > 0 ? 'Todos los números' : 'Saber más'}</a>
-    </div>
-    <div class="impresa__cuerpo">
-    <div class="impresa__marquesina">
-      <ul class="impresa__pista">
-        {
-          ediciones.length > 0
-            ? ediciones.map((e) => (
-                <li>
-                  <a class="impresa__numero" href={e.pdf}>
-                    <Imagen src={e.portada} alt={`Portada del número ${e.numero}`} ratio="210 / 297" etiqueta={`N.º ${e.numero}`} />
-                    <span class="impresa__pie">N.º {e.numero} · {e.titulo}</span>
-                  </a>
-                </li>
-              ))
-            : [
-                <li>
-                  <div class="cubierta" style={`--tono:${SECCIONES[0].tono}`}>
-                    <span class="cubierta__cabecera"><Logo titulo={SITIO.nombre} centrado /></span>
-                    <span class="cubierta__numero">N.º 1</span>
-                    <span class="cubierta__lema">{SITIO.lema}</span>
-                  </div>
-                  <span class="impresa__pie">N.º 1 · En preparación</span>
-                </li>,
-              ]
-        }
-      </ul>
-    </div>
-    <p class="impresa__nota">
-      {ultimaEdicion
-        ? `Último número: ${ultimaEdicion.titulo}.`
-        : 'La edición impresa, para las cafeterías y los puntos de encuentro universitarios. El primer número está en preparación.'}
-    </p>
+  <div class="ancho hueco-anuncio"><Anuncio lugar="portada" /></div>
+
+  <section class="impresa ancho" aria-labelledby="edicion-titulo">
+    {ultimaEdicion?.portada ? <img class="impresa__portada" src={ultimaEdicion.portada} alt={`Portada del número ${ultimaEdicion.numero}`} loading="lazy" /> : <Cubierta />}
+    <div class="impresa__texto">
+      <h2 id="edicion-titulo">{ultimaEdicion ? `Número ${ultimaEdicion.numero}: ${ultimaEdicion.titulo}` : 'El número 1 está en preparación'}</h2>
+      <p>CORAL también se imprime, para las cafeterías y los puntos de encuentro universitarios.</p>
+      <p class="acciones">
+        {ultimaEdicion ? <a class="boton" href="/edicion/">Ver los números</a> : <a class="boton" href="#correo">Avísame cuando salga</a>}
+        <a class="enlace" href="/anunciate/">Anúnciate en este número</a>
+      </p>
     </div>
   </section>
 
   {
     delArchivo && (
-      <section class="archivo" aria-labelledby="archivo-titulo">
+      <section class="archivo ancho" aria-labelledby="archivo-titulo">
         <div class="archivo__interior">
-          <div class="archivo__imagen">
-            <Imagen src={delArchivo.imagen} alt="" ratio="auto" etiqueta={delArchivo.seccionInfo.nombre} seccion={delArchivo.seccion} foco={delArchivo.imagenFoco} />
-          </div>
+          <Imagen src={delArchivo.imagen} alt="" ratio="auto" etiqueta={delArchivo.seccionInfo.nombre} seccion={delArchivo.seccion} foco={delArchivo.imagenFoco} tamanos="(min-width: 60rem) 50vw, 100vw" />
           <div class="archivo__texto">
-            <h2 class="archivo__rotulo" id="archivo-titulo">Del archivo</h2>
-            <p class="archivo__fecha">
-              <time datetime={delArchivo.fecha.toISOString()}>{fechaLarga(delArchivo.fecha)}</time>
-            </p>
-            <p class="archivo__titulo" lang={delArchivo.idioma === 'ca' ? 'ca' : undefined}>
-              <a href={delArchivo.url}><TextoTitular texto={delArchivo.tituloMarcado} /></a>
-            </p>
-            <p lang={delArchivo.idioma === 'ca' ? 'ca' : undefined}>{delArchivo.extracto}</p>
-            <a class="rotulo rotulo--enlace" href="/archivo/">Ir al archivo</a>
+            <h2 id="archivo-titulo">Del archivo</h2>
+            <p><time datetime={delArchivo.fecha.toISOString()}>{fechaLarga(delArchivo.fecha)}</time></p>
+            <p class="archivo__titulo" lang={ca(delArchivo)}><a href={delArchivo.url}><TextoTitular texto={delArchivo.tituloMarcado} /></a></p>
+            <p lang={ca(delArchivo)}>{delArchivo.extracto}</p>
           </div>
         </div>
       </section>
     )
   }
 </Base>
-
-<script>
-  // Carrusel de portada: desplazamiento nativo con anclaje, puntos y avance automático
-  // que se detiene con el botón, con el ratón encima, con el foco dentro o si la persona
-  // ha pedido menos movimiento en su sistema.
-  const carrusel = document.querySelector<HTMLElement>('[data-carrusel]');
-  const pista = carrusel?.querySelector<HTMLElement>('[data-pista]');
-  const pausa = carrusel?.querySelector<HTMLButtonElement>('[data-pausa]');
-
-  if (carrusel && pista) {
-    const total = pista.children.length;
-    const puntos = [...carrusel.querySelectorAll<HTMLButtonElement>('[data-punto]')];
-    const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
-    const ir = (i: number) => {
-      const destino = ((i % total) + total) % total;
-      pista.scrollTo({ left: destino * pista.clientWidth });
-    };
-
-    // El punto activo sigue a la historia visible, se llegue con el dedo, el punto o sola.
-    const marcar = () => {
-      const activo = indice();
-      puntos.forEach((p, i) => (i === activo ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
-    };
-    puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
-    pista.addEventListener('scroll', marcar, { passive: true });
-
-    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const intervalo = Number(carrusel.dataset.autoplay);
-    let pausadoPorBoton = sinMovimiento;
-    let ocupado = false;
-
-    if (pausa) {
-      const pintar = () => {
-        pausa.setAttribute('aria-label', pausadoPorBoton ? 'Reanudar el carrusel' : 'Pausar el carrusel');
-        pausa.querySelector<SVGElement>('[data-icono-pausa]')?.toggleAttribute('hidden', pausadoPorBoton);
-        pausa.querySelector<SVGElement>('[data-icono-seguir]')?.toggleAttribute('hidden', !pausadoPorBoton);
-      };
-      pintar();
-      pausa.addEventListener('click', () => {
-        pausadoPorBoton = !pausadoPorBoton;
-        pintar();
-      });
-    }
-
-    carrusel.addEventListener('pointerenter', () => (ocupado = true));
-    carrusel.addEventListener('pointerleave', () => (ocupado = false));
-    carrusel.addEventListener('focusin', () => (ocupado = true));
-    carrusel.addEventListener('focusout', () => (ocupado = false));
-
-    if (total > 1 && intervalo > 0) {
-      setInterval(() => {
-        if (!pausadoPorBoton && !ocupado && !document.hidden) ir(indice() + 1);
-      }, intervalo);
-    }
-  }
-</script>

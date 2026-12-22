@@ -6,6 +6,10 @@ export const SITIO = {
   lema: 'Revista de pensamiento crítico',
   descripcion:
     'CORAL es una revista de pensamiento crítico para jóvenes universitarios: literatura, diseño, filosofía, economía, política, publicidad, ensayo, deportes, música y cine.',
+  frase: 'Pensar es la mayor forma de placer',
+  instagram: 'https://www.instagram.com/revistacoral.ib/',
+  // Correo al que escriben los anunciantes. Cambiarlo aquí cuando haya correo con dominio propio.
+  correoAnunciantes: 'javiernavarrolustres@gmail.com',
   agencia: 'Florey',
   urlAgencia: 'https://florey.es',
 };
@@ -25,21 +29,16 @@ export const SECCIONES = [
   { slug: 'cine', nombre: 'Cine', tono: 'oklch(0.34 0.03 60)' },
 ] as const;
 
-// Cabecera: las de actualidad a la izquierda del logotipo y las de cultura dentro
-// de la cápsula de la derecha. El menú lateral las muestra todas.
-export const NAV_IZQUIERDA = ['economia', 'politica', 'publicidad', 'ensayo', 'deportes'] as const;
-export const NAV_CAPSULA = ['literatura', 'diseno', 'filosofia', 'musica', 'cine'] as const;
-
 // Autores = usuarios de WordPress. La firma manuscrita de cada uno se guarda en
 // public/firmas/<slug>.svg (o .png / .webp) y aparece sola al final de sus artículos.
 // `cargo` sale bajo el nombre en Redacción, en la página de autor y en la firma.
 // Cargos según el Acta Fundacional (nov 2026).
 export const AUTORES = [
-  { slug: 'javi-lustres', nombre: 'Javi Lustres', cargo: 'Director · Literatura y Diseño', bio: '' },
-  { slug: 'antoni-pons', nombre: 'Antoni Pons', cargo: 'Jefe de sección · Política y Economía', bio: '' },
-  { slug: 'unai-aguero', nombre: 'Unai Agüero', cargo: 'Jefe de sección · Deportes y Música', bio: '' },
-  { slug: 'jorge-fernandez', nombre: 'Jorge Fernández', cargo: 'Jefe de sección · Cine', bio: '' },
-  { slug: 'dennis-garcia', nombre: 'Dennis García', cargo: 'Jefe de sección · Filosofía', bio: '' },
+  { slug: 'javi-lustres', nombre: 'Javi Lustres', cargo: 'Director, Literatura y Diseño', bio: '' },
+  { slug: 'antoni-pons', nombre: 'Antoni Pons', cargo: 'Jefe de sección, Política y Economía', bio: '' },
+  { slug: 'unai-aguero', nombre: 'Unai Agüero', cargo: 'Jefe de sección, Deportes y Música', bio: '' },
+  { slug: 'jorge-fernandez', nombre: 'Jorge Fernández', cargo: 'Jefe de sección, Cine', bio: '' },
+  { slug: 'dennis-garcia', nombre: 'Dennis García', cargo: 'Jefe de sección, Filosofía', bio: '' },
   { slug: 'cafe', nombre: 'Café', cargo: 'Redactor independiente', bio: '' },
 ] as const;
 

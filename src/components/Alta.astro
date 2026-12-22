@@ -1,0 +1,51 @@
+---
+// Formulario de suscripción. Lo usan el pie, la portada y la mitad de cada artículo:
+// `id` tiene que ser distinto en cada uno de ellos dentro de la misma página.
+const { id } = Astro.props;
+---
+
+<form class="alta" action="/api/correo" method="post" data-alta>
+  <label for={`${id}-correo`}>Tu correo</label>
+  <div class="campo-fila">
+    <input id={`${id}-correo`} name="correo" type="email" required autocomplete="email" maxlength="254" />
+    <button class="boton boton--fuerte" type="submit">Suscribirme</button>
+  </div>
+
+  <!-- Trampa para robots: las personas no ven ni rellenan este campo. -->
+  <div class="trampa" aria-hidden="true">
+    <label for={`${id}-web`}>No rellenes este campo</label>
+    <input id={`${id}-web`} name="web" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <label class="casilla">
+    <input name="acepto" type="checkbox" value="si" required />
+    <span>Acepto la <a href="/privacidad/">política de privacidad</a></span>
+  </label>
+  <p class="alta__estado" role="status" aria-live="polite" data-estado></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-alta]').forEach((form) => {
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      boton.disabled = true;
+      estado.textContent = 'Enviando…';
+      try {
+        const r = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const datos = await r.json();
+        estado.textContent = datos.mensaje;
+        if (r.ok) form.reset();
+      } catch {
+        estado.textContent = 'No hemos podido guardar tu correo. Inténtalo de nuevo en un rato.';
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  });
+</script>

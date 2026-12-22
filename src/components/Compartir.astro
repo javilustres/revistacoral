@@ -1,0 +1,23 @@
+---
+const { titulo, url } = Astro.props;
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${titulo} ${url}`)}`;
+---
+
+<div class="compartir">
+  <a href={whatsapp} target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  <button type="button" data-copiar={url} aria-live="polite">Copiar el enlace</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copiar!);
+        b.textContent = 'Enlace copiado';
+      } catch {
+        b.textContent = 'No se ha podido copiar';
+      }
+      setTimeout(() => (b.textContent = 'Copiar el enlace'), 2500);
+    }),
+  );
+</script>

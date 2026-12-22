@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SECCIONES } from '../data/sitio';
+import { getSeccionesVivas } from '../lib/articulos';
+const secciones = await getSeccionesVivas();
 ---
 
 <Base titulo="Página no encontrada" noindex>
@@ -10,11 +11,11 @@ import { SECCIONES } from '../data/sitio';
       <p>Puede que el enlace esté mal escrito o que el artículo haya cambiado de sitio.</p>
     </header>
     <p class="acciones">
-      <a class="boton boton--lleno" href="/">Ir a la portada</a>
+      <a class="boton boton--fuerte" href="/">Ir a la portada</a>
       <a class="boton" href="/buscar/">Buscar</a>
     </p>
-    <ul class="redaccion">
-      {SECCIONES.map((s) => <li><a href={`/${s.slug}/`}>{s.nombre}</a></li>)}
+    <ul class="indice">
+      {secciones.map((s) => <li><a href={`/${s.slug}/`}>{s.nombre}</a></li>)}
     </ul>
   </div>
 </Base>

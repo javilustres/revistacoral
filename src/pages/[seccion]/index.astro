@@ -16,10 +16,12 @@ const articulos = (await getArticulos()).filter((a) => a.seccion === seccion.slu
   titulo={seccion.nombre}
   descripcion={`Artículos de ${seccion.nombre} en CORAL, revista universitaria.`}
   seccionActiva={seccion.slug}
+  noindex={articulos.length === 0}
 >
   <Listado
     titulo={seccion.nombre}
     articulos={articulos}
+    conSeccion={false}
     vacio={`Todavía no hay artículos en ${seccion.nombre}.`}
   />
 </Base>

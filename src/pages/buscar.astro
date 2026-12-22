@@ -11,7 +11,7 @@ import Base from '../layouts/Base.astro';
         <label for="q">Busca por título, tema o autor</label>
         <div class="campo-fila">
           <input id="q" name="q" type="search" autocomplete="off" />
-          <button class="boton boton--lleno" type="submit">Buscar</button>
+          <button class="boton boton--fuerte" type="submit">Buscar</button>
         </div>
       </form>
       <p role="status" aria-live="polite" data-resumen></p>
@@ -58,8 +58,8 @@ import Base from '../layouts/Base.astro';
     for (const p of encontradas) {
       const li = document.createElement('li');
       const meta = document.createElement('p');
-      meta.className = 'tarjeta__meta';
-      meta.textContent = `${p.seccion} · ${p.fecha}`;
+      meta.className = 'tarjeta__datos';
+      meta.textContent = `${p.seccion}, ${p.fecha}`;
       const titulo = document.createElement('h2');
       const enlace = document.createElement('a');
       enlace.href = p.url;
@@ -68,7 +68,7 @@ import Base from '../layouts/Base.astro';
       const extracto = document.createElement('p');
       extracto.textContent = p.extracto;
       const autor = document.createElement('p');
-      autor.className = 'tarjeta__autor';
+      autor.className = 'tarjeta__datos';
       autor.textContent = `Por ${p.autor}`;
       li.append(meta, titulo, extracto, autor);
       lista.append(li);

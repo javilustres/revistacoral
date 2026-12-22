@@ -1,0 +1,65 @@
+---
+// Página para anunciantes. Sin cifras de audiencia ni precios hasta que los haya de verdad.
+import Base from '../layouts/Base.astro';
+import Cubierta from '../components/Cubierta.astro';
+import { SITIO } from '../data/sitio';
+
+const carta = `mailto:${SITIO.correoAnunciantes}?subject=${encodeURIComponent('Quiero anunciarme en CORAL')}&body=${encodeURIComponent(
+  'Mi negocio:\nQué quiero anunciar:\nCuándo me gustaría salir:\n¿Tengo el anuncio hecho o preferís hacerlo vosotros?:\n',
+)}`;
+---
+
+<Base
+  titulo="Anúnciate"
+  descripcion="Anuncia tu negocio en CORAL, la revista de pensamiento crítico para universitarios de 18 a 25 años. En la web y en la revista impresa."
+>
+  <section class="venta">
+    <div class="ancho venta__interior">
+      <h1>¿Quieres que los universitarios de Mallorca conozcan tu negocio?</h1>
+      <div class="venta__entrada">
+        <p>CORAL publica artículos largos y firmados para lectores de 18 a 25 años. Tu anuncio sale a su lado, en la web y en papel.</p>
+        <p><a class="boton boton--fuerte" href={carta}>Pide las tarifas</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="formatos ancho" aria-labelledby="formatos-titulo">
+    <h2 id="formatos-titulo">Dónde sale tu anuncio</h2>
+
+    <div class="formato">
+      <div class="croquis croquis--portada" aria-hidden="true"><i class="c-mancheta"></i><i class="c-foto"></i><i></i><i></i><i></i><b>Tu anuncio</b></div>
+      <div>
+        <h3>En la portada de la web</h3>
+        <p>A todo el ancho, entre las secciones y la revista impresa. Un solo anunciante a la vez.</p>
+      </div>
+    </div>
+
+    <div class="formato">
+      <div class="croquis croquis--articulo" aria-hidden="true"><i class="c-titular"></i><i class="c-foto"></i><i class="c-texto"></i><b>Tu anuncio</b></div>
+      <div>
+        <h3>Al final de cada artículo</h3>
+        <p>Justo cuando el lector termina y decide qué hacer después. También uno solo a la vez.</p>
+      </div>
+    </div>
+
+    <div class="formato formato--papel">
+      <Cubierta />
+      <div>
+        <h3>En la revista impresa</h3>
+        <p>Página en tamaño A4 en el número 1, que está en preparación. Se repartirá en cafeterías y puntos de encuentro universitarios.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agencia" aria-labelledby="agencia-titulo">
+    <div class="ancho agencia__interior">
+      <h2 id="agencia-titulo">¿No tienes anuncio? Te&nbsp;lo&nbsp;hacemos</h2>
+      <div>
+        <p><a href={SITIO.urlAgencia} rel="noopener">{SITIO.agencia}</a>, la agencia de publicidad que hay detrás de CORAL, escribe y diseña el anuncio contigo.</p>
+        <p>Todos los anuncios llevan la palabra «Publicidad», para que el lector sepa siempre qué está leyendo.</p>
+        <p><a class="boton" href={carta}>Escríbenos</a></p>
+        <p class="agencia__correo">O directamente a {SITIO.correoAnunciantes}</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -6,6 +6,9 @@ import Imagen from '../../components/Imagen.astro';
 import TextoTitular from '../../components/TextoTitular.astro';
 import Firma from '../../components/Firma.astro';
 import Tarjeta from '../../components/Tarjeta.astro';
+import Alta from '../../components/Alta.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import Compartir from '../../components/Compartir.astro';
 import { getArticulos, fechaLarga } from '../../lib/articulos';
 import { SITIO } from '../../data/sitio';
 
@@ -15,12 +18,16 @@ export async function getStaticPaths() {
     params: { seccion: a.seccion, slug: a.slug },
     props: {
       a,
-      relacionados: todos.filter((b) => b.seccion === a.seccion && b.slug !== a.slug).slice(0, 3),
+      // Para seguir leyendo: primero la misma sección y, si no hay bastante, lo más reciente.
+      siguientes: todos
+        .filter((b) => b.slug !== a.slug)
+        .sort((x, y) => Number(y.seccion === a.seccion) - Number(x.seccion === a.seccion))
+        .slice(0, 3),
     },
   }));
 }
 
-const { a, relacionados } = Astro.props;
+const { a, siguientes } = Astro.props;
 const { Content } = await render(a.entrada);
 const url = new URL(a.url, Astro.site);
 const urlAutor = new URL(`/autor/${a.autor}/`, Astro.site);
@@ -67,70 +74,91 @@ const datos = {
   datos={datos}
   seccionActiva={a.seccion}
 >
-  <!-- Dentro del artículo: fondo blanco y letra negra. -->
-  <div class="papel">
-    <article class="articulo" lang={a.idioma}>
-      <header class="articulo__cab">
-        <p class="articulo__seccion" lang="es">
-          <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>
-          {a.formato === 'entrevista' && <span> · Entrevista</span>}
-        </p>
-        <h1><TextoTitular texto={a.tituloMarcado} /></h1>
-        <p class="articulo__extracto">{a.extracto}</p>
-        <p class="articulo__firma-linea" lang="es">
-          <span>Por <a href={`/autor/${a.autor}/`}>{a.autorInfo.nombre}</a></span>
-          <span aria-hidden="true">·</span>
-          <time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time>
+  <div class="progreso" aria-hidden="true"></div>
+
+  <article class="articulo" lang={a.idioma} data-largo={a.titulo.length > 85 ? 'largo' : a.titulo.length > 48 ? 'medio' : 'corto'}>
+    <header class="articulo__cab ancho">
+      <h1><TextoTitular texto={a.tituloMarcado} /></h1>
+      <p class="articulo__extracto">{a.extracto}</p>
+      <p class="articulo__datos" lang="es">
+        Por <a href={`/autor/${a.autor}/`}>{a.autorInfo.nombre}</a> en <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>{a.formato === 'entrevista' && ', entrevista'},{' '}
+        <time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time>.{' '}
+        {a.actualizado && <>Actualizado el <time datetime={a.actualizado.toISOString()}>{fechaLarga(a.actualizado)}</time>.{' '}</>}
+        {a.minutos} min de lectura
+      </p>
+    </header>
+
+    {
+      a.imagen && (
+        <figure class="articulo__figura ancho">
+          <Imagen src={a.imagen} alt={a.imagenAlt} ratio="auto" etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} carga="eager" tamanos="(min-width: 80rem) 80rem, 100vw" />
+          {a.imagenPie && <figcaption>{a.imagenPie}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="articulo__cuerpo ancho">
+      <aside class="articulo__margen" lang="es" aria-label="Compartir el artículo">
+        <Compartir titulo={a.titulo} url={url.href} />
+      </aside>
+
+      <div class="articulo__columna">
+        <div class="prosa" data-prosa>
+          <Content />
+        </div>
+
+        {/* Va a mitad del texto; sin JavaScript se queda al final. */}
+        <aside class="invitacion" lang="es" aria-labelledby="invitacion-titulo" data-invitacion>
+          <h2 id="invitacion-titulo">¿Te está gustando?</h2>
+          <p>Suscríbete gratis y te escribimos cuando salga algo que merezca la pena leer. Nada más.</p>
+          <Alta id="articulo" />
+        </aside>
+
+        <div class="articulo__final" lang="es">
+          <Firma autor={a.autorInfo} />
+          <Compartir titulo={a.titulo} url={url.href} />
           {
-            a.actualizado && (
-              <span>
-                · Actualizado el{' '}
-                <time datetime={a.actualizado.toISOString()}>{fechaLarga(a.actualizado)}</time>
-              </span>
+            a.etiquetas.length > 0 && (
+              <ul class="articulo__etiquetas" aria-label="Temas">
+                {a.etiquetas.map((e) => <li><a href={`/buscar/?q=${encodeURIComponent(e)}`}>{e}</a></li>)}
+              </ul>
             )
           }
-        </p>
-      </header>
-
-      {/* Dentro del artículo, el hueco de imagen solo aparece cuando hay fotografía. */}
-      {
-        a.imagen && (
-          <figure class="articulo__figura">
-            <Imagen src={a.imagen} alt={a.imagenAlt} ratio="3 / 2" etiqueta={a.seccionInfo.nombre} seccion={a.seccion} carga="eager" />
-            {a.imagenPie && <figcaption class="articulo__pie-foto">{a.imagenPie}</figcaption>}
-          </figure>
-        )
-      }
-
-      <div class="prosa">
-        <Content />
+        </div>
       </div>
+    </div>
+  </article>
 
-      <div lang="es">
-        <Firma autor={a.autorInfo} />
-
-        {
-          a.etiquetas.length > 0 && (
-            <p class="articulo__etiquetas">
-              Etiquetas: {a.etiquetas.join(', ')}
-            </p>
-          )
-        }
-      </div>
-    </article>
-  </div>
+  <div class="ancho hueco-anuncio"><Anuncio lugar="articulo" /></div>
 
   {
-    relacionados.length > 0 && (
-      <section class="bloque ancho" aria-labelledby="relacionados-titulo">
-        <div class="bloque__cab">
-          <h2 id="relacionados-titulo">Más de {a.seccionInfo.nombre}</h2>
-          <a href={`/${a.seccion}/`}>Ver todo</a>
-        </div>
-        <div class="rejilla rejilla--3">
-          {relacionados.map((b) => <Tarjeta a={b} />)}
+    siguientes.length > 0 && (
+      <section class="siguientes" aria-labelledby="siguientes-titulo">
+        <div class="ancho">
+          <div class="cabecera-bloque">
+            <h2 id="siguientes-titulo">Sigue leyendo</h2>
+            <a href="/archivo/">Ver todo</a>
+          </div>
+          <div class="rejilla">
+            {siguientes.map((b) => <Tarjeta a={b} datos />)}
+          </div>
         </div>
       </section>
     )
   }
 </Base>
+
+<script>
+  // La invitación a suscribirse pasa a la mitad del texto: antes del ladillo central o,
+  // si no hay ladillos, detrás del párrafo del medio. Los textos muy cortos la dejan al final.
+  const prosa = document.querySelector('[data-prosa]');
+  const invitacion = document.querySelector('[data-invitacion]');
+  if (prosa && invitacion && prosa.children.length > 11) {
+    const mitad = prosa.scrollHeight / 2;
+    const candidatos = [...prosa.querySelectorAll<HTMLElement>(':scope > h2, :scope > h3')].slice(1);
+    const lista = candidatos.length ? candidatos : [...prosa.querySelectorAll<HTMLElement>(':scope > p')];
+    const arriba = prosa.getBoundingClientRect().top;
+    const distancia = (e: HTMLElement) => Math.abs(e.getBoundingClientRect().top - arriba - mitad);
+    lista.sort((x, y) => distancia(x) - distancia(y))[0]?.before(invitacion);
+  }
+</script>

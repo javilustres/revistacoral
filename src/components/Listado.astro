@@ -1,8 +1,12 @@
 ---
 // Página de listado (sección, autor, archivo). En WordPress: archive.php.
+// La primera pieza abre en grande; las demás van debajo, en rejilla.
 import Tarjeta from './Tarjeta.astro';
+import { getArticulos } from '../lib/articulos';
 
-const { titulo, entradilla, articulos, vacio = 'Todavía no hay artículos aquí.', idiomaTitulo } = Astro.props;
+const { titulo, entradilla, articulos, vacio = 'Todavía no hay artículos aquí.', idiomaTitulo, conSeccion = true } = Astro.props;
+const [primera, ...resto] = articulos;
+const sugeridos = articulos.length === 0 ? (await getArticulos()).slice(0, 3) : [];
 ---
 
 <div class="listado ancho">
@@ -13,12 +17,22 @@ const { titulo, entradilla, articulos, vacio = 'Todavía no hay artículos aquí
   </header>
 
   {
-    articulos.length > 0 ? (
-      <div class="rejilla rejilla--3">
-        {articulos.map((a) => <Tarjeta a={a} nivel="h2" />)}
-      </div>
+    primera ? (
+      <>
+        <div class="listado__primera">
+          <Tarjeta a={primera} nivel="h2" conSeccion={conSeccion} datos tamanos="(min-width: 60rem) 60vw, 100vw" />
+        </div>
+        {resto.length > 0 && (
+          <div class="rejilla">
+            {resto.map((a) => <Tarjeta a={a} nivel="h2" conSeccion={conSeccion} datos />)}
+          </div>
+        )}
+      </>
     ) : (
-      <p class="vacio">{vacio}</p>
+      <>
+        <p class="vacio">{vacio} Mientras tanto, empieza por aquí.</p>
+        <div class="rejilla">{sugeridos.map((a) => <Tarjeta a={a} nivel="h2" datos />)}</div>
+      </>
     )
   }
 </div>

@@ -2,8 +2,9 @@
   "name": "revistacoral",
   "version": "0.1.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "miniaturas": "node scripts/miniaturas.mjs",
+    "dev": "npm run miniaturas && astro dev",
+    "build": "npm run miniaturas && astro build",
     "preview": "astro preview"
   },
   "type": "module",
@@ -13,7 +14,8 @@
     "@fontsource-variable/literata": "^5.3.0",
     "@fontsource/eb-garamond": "^5.3.0",
     "@fontsource/sorts-mill-goudy": "^5.3.0",
-    "astro": "^7.4.12"
+    "astro": "^7.4.12",
+    "sharp": "^0.35.6"
   },
   "private": true
 }

@@ -1,6 +1,9 @@
 import { getCollection } from 'astro:content';
 import { AUTORES, SECCIONES } from '../data/sitio';
 
+// Minutos de lectura, a 220 palabras por minuto.
+const minutosDe = (texto = '') => Math.max(1, Math.round(texto.split(/\s+/).filter(Boolean).length / 220));
+
 // Un artículo con `fecha` futura está programado: no se publica hasta que llega su
 // hora. La web es estática, así que lo saca la siguiente compilación (ver
 // .github/workflows/publicar.yml, que la lanza a la hora de salida).
@@ -24,6 +27,7 @@ async function todosLosArticulos() {
       titulo: entrada.data.titulo.replace(/\*/g, ''),
       tituloMarcado: entrada.data.titulo,
       entrada,
+      minutos: minutosDe(entrada.body),
       slug: entrada.id,
       url: `/${entrada.data.seccion}/${entrada.id}/`,
       seccionInfo: SECCIONES.find((s) => s.slug === entrada.data.seccion)!,
@@ -45,3 +49,10 @@ export function fechaLarga(fecha: Date, idioma: 'es' | 'ca' = 'es') {
 
 // JSON-LD seguro para incrustar en <script>.
 export const jsonld = (datos: unknown) => JSON.stringify(datos).replace(/</g, '\\u003c');
+
+// Secciones con al menos un artículo publicado: las vacías no salen en el menú, en el pie
+// ni en la portada hasta que estrenan la primera pieza.
+export async function getSeccionesVivas() {
+  const vivas = new Set((await getArticulos()).map((a) => a.seccion));
+  return SECCIONES.filter((s) => vivas.has(s.slug));
+}

@@ -1,17 +1,46 @@
 ---
 // Imagen destacada. Mientras no haya fotografía real, deja un hueco con la misma
 // proporción, teñido con el color de la sección, para que la maqueta no cambie
-// cuando llegue la foto.
+// cuando llegue la foto. Si existen las copias pequeñas (scripts/miniaturas.mjs), el
+// navegador elige la que necesita según `tamanos`.
+import fs from 'node:fs';
+import path from 'node:path';
 import { tonoDe } from '../data/sitio';
 
-const { src, alt = '', ratio = '4 / 3', etiqueta = 'Imagen', carga = 'lazy', seccion, foco } = Astro.props;
+const {
+  src,
+  alt = '',
+  ratio = '4 / 3',
+  etiqueta = 'Imagen',
+  carga = 'lazy',
+  seccion,
+  foco,
+  tamanos = '(min-width: 60rem) 33vw, 100vw',
+} = Astro.props;
 const tono = tonoDe(seccion);
 const estilo = `aspect-ratio:${ratio}${tono ? `;--tono:${tono}` : ''}${foco ? `;object-position:${foco}` : ''}`;
+
+const mini = (ancho: number) => `/imagenes/mini/${path.parse(src ?? '').name}-${ancho}.webp`;
+const copias =
+  src?.startsWith('/imagenes/')
+    ? [640, 1200].filter((w) => fs.existsSync(path.join(process.cwd(), 'public', mini(w)))).map((w) => `${mini(w)} ${w}w`)
+    : [];
+const srcset = copias.length ? [...copias, `${src} 2000w`].join(', ') : undefined;
 ---
 
 {
   src ? (
-    <img class="imagen" src={src} alt={alt} loading={carga} decoding="async" style={estilo} />
+    <img
+      class="imagen"
+      src={src}
+      srcset={srcset}
+      sizes={srcset ? tamanos : undefined}
+      alt={alt}
+      loading={carga}
+      fetchpriority={carga === 'eager' ? 'high' : undefined}
+      decoding="async"
+      style={estilo}
+    />
   ) : (
     <div class="imagen imagen--hueco" style={estilo} aria-hidden="true">
       <span>{etiqueta}</span>

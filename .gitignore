@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Copias pequeñas de las imágenes: las hace scripts/miniaturas.mjs al compilar.
+public/imagenes/mini/

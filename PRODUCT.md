@@ -36,15 +36,17 @@ Los temas genéricos de WordPress.
 
 ## Design Principles
 
-- Maqueta de portada tomada de Playboy: carrusel a sangre, «Lo último», la entrevista
-  del mes, visor por secciones sobre banda de color, la revista impresa, «Del archivo»
-  y pie negro con alta de correo.
-- Identidad de CAMPUS: negro Goya como color institucional; Sorts Mill Goudy en
-  titulares, Literata en el texto, EB Garamond en el logotipo (provisional).
-- Detalles de Florey: League Spartan en rótulos y botones, crema #F5F0E8, cursivas.
-- Acento coral (botón de alta, citas). Cada sección tiene su color.
-- El interior de los artículos es de fondo blanco y letra negra, por legibilidad.
-- Cada artículo termina con la firma manuscrita real de su autor.
+- **La portada es una portada.** Campo de coral, mancheta CORAL a todo el ancho y la foto del
+  último artículo pisándola. Es el único gesto grande; lo demás va callado.
+- **Papel:** fondo blanco y letra negra (Manual Florey). El coral se reserva para la portada, la
+  suscripción y la venta; el negro, para «Próximamente» y el pie; el crema, para las secciones.
+- **Nada en mayúsculas**, ni titulares ni rótulos. Titulares sin resaltes, cursivas ni colores.
+- **Ningún artículo sale dos veces** en la portada, y las secciones vacías no salen.
+- **Dos acciones siempre a mano:** suscribirse (cabecera, mitad de artículo, pie) y anunciarse.
+- **Filete doble de imprenta** como único adorno. El punto coral del símbolo cierra cada artículo.
+- Sorts Mill Goudy en titulares, Literata en el texto, League Spartan en lo que se pulsa y
+  EB Garamond solo en el logotipo.
+- Nunca cifras, opiniones ni logotipos inventados, tampoco para los anunciantes.
 
 ## Accessibility & Inclusion
 

@@ -23,8 +23,8 @@ const cuenta = (slug: string) => articulos.filter((a) => a.autor === slug).lengt
             </h2>
             {autor.cargo && <p class="cargo">{autor.cargo}</p>}
             {autor.bio && <p>{autor.bio}</p>}
-            <p class="tarjeta__autor">
-              {cuenta(autor.slug) === 1 ? '1 artículo' : `${cuenta(autor.slug)} artículos`}
+            <p class="tarjeta__datos">
+              {cuenta(autor.slug) === 0 ? 'Todavía sin publicar' : cuenta(autor.slug) === 1 ? '1 artículo' : `${cuenta(autor.slug)} artículos`}
             </p>
           </li>
         ))

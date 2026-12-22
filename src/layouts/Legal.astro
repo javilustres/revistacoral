@@ -7,7 +7,6 @@ const { titulo, descripcion, provisional = true } = Astro.props;
 ---
 
 <Base titulo={titulo} descripcion={descripcion} noindex={provisional}>
-  <div class="papel">
   <div class="listado ancho">
     <header class="listado__cab">
       <h1>{titulo}</h1>
@@ -23,6 +22,5 @@ const { titulo, descripcion, provisional = true } = Astro.props;
     <div class="prosa">
       <slot />
     </div>
-  </div>
   </div>
 </Base>

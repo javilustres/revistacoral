@@ -4,11 +4,9 @@ Web de CORAL, revista de pensamiento crítico para jóvenes universitarios (ante
 y está pensada para convertirse más adelante en un tema de WordPress sin perder ni
 los artículos ni sus direcciones.
 
-**Estado:** diseño aplicado sobre la estructura de CAMPUS. Maqueta de portada a la
-manera de Playboy, identidad de CAMPUS (negro; Sorts Mill Goudy, Literata y EB
-Garamond) y detalles de Florey (League Spartan en rótulos y botones, el crema del
-panel «Del archivo»). Colores, tipografías y medidas viven en las variables del
-principio de `src/styles/global.css`; el color de cada sección, en `src/data/sitio.ts`.
+**Diseño (dic 2026):** la portada funciona como la de una revista de quiosco. Los principios
+están en `PRODUCT.md`; colores, tipografías y medidas, en las variables del principio de
+`src/styles/global.css`; los nombres de sección y el correo de anunciantes, en `src/data/sitio.ts`.
 
 ## Arrancar
 
@@ -84,19 +82,46 @@ contenido real.
 
 ## Qué sale en la portada
 
-1. **Carrusel:** los artículos con `portada: true` (los cinco más recientes).
-2. **Últimas:** los tres más recientes que no estén en el carrusel.
-3. **La entrevista del mes:** el artículo más reciente con `formato: entrevista`.
-4. **Por secciones:** hasta ocho artículos de cada sección, en pestañas.
-5. **La edición en PDF:** el último número de `src/data/ediciones.json`.
-6. **Del archivo:** el artículo más antiguo (aparece a partir de nueve artículos).
+Ningún artículo sale dos veces: cada bloque toma los que quedan libres.
+
+1. **Apertura:** siempre el artículo más reciente.
+2. **Lo último:** los tres siguientes.
+3. **Próximamente:** los artículos programados, con cuenta atrás y suscripción.
+4. **Destacado a sangre:** la última entrevista (`formato: entrevista`) o, si no hay, el último
+   artículo con `portada: true`.
+5. **Por secciones:** lo que queda, un bloque por sección. Las vacías no salen.
+6. **Publicidad**, **revista impresa** y **Del archivo** (la pieza más antigua, solo si no ha
+   salido ya más arriba).
+
+## Anuncios
+
+Hay dos espacios: `portada` y `articulo` (al final de cada artículo). Mientras están libres sale
+el anuncio de la casa, que lleva a `/anunciate/`. Para poner uno, guarda la imagen en
+`public/anuncios/` y añádelo a `src/data/anuncios.json`:
+
+```json
+[
+  {
+    "lugar": "portada",
+    "anunciante": "Nombre del negocio",
+    "titular": "El titular del anuncio",
+    "texto": "Una o dos frases.",
+    "boton": "Reservar mesa",
+    "enlace": "https://ejemplo.es",
+    "imagen": "/anuncios/ejemplo.webp",
+    "hasta": "2027-02-01"
+  }
+]
+```
+
+`imagen` y `hasta` son opcionales. Pasada la fecha de `hasta`, el anuncio desaparece la siguiente
+vez que se publique la web. Todos llevan encima la palabra «Publicidad».
 
 ## Firmas manuscritas
 
-Al final de cada artículo hay un hueco para la firma de quien lo escribe. Para
-rellenarlo, guarda la firma escaneada en `public/firmas/` con el identificador del
-autor como nombre: `javi-lustres.svg` (también vale `.png` o `.webp`, mejor con
-fondo transparente y trazo negro). Aparece sola en todos sus artículos.
+Guarda la firma escaneada en `public/firmas/` con el identificador del autor como nombre:
+`javi-lustres.svg` (también vale `.png` o `.webp`, mejor con fondo transparente y trazo negro).
+Aparece sola al final de sus artículos; si no hay firma, sale solo el nombre.
 
 ## Edición en PDF
 
