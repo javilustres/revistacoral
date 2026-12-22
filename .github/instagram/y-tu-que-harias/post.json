@@ -6,9 +6,9 @@
   "firma": "Un ensayo de Café",
   "entradilla": "El día de la Lotería nunca ha necesitado que toque para ser un buen día.",
   "imagen": "/imagenes/brindis-cava-celebracion.webp",
-  "foco": "55% 45%",
+  "foco": "70% 50%",
   "pie": "",
-  "cuerpo": 230,
+  "cuerpo": 150,
   "textos": [
     [
       "Debo reconocerlo, cada año me gustan menos estas fechas.",
@@ -29,5 +29,5 @@
   "cierre": "<b>Mándaselo</b> a quien comparte décimo contigo.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
   "texto": "El día de la Lotería nunca ha necesitado que toque para ser un buen día. ¿Y tú qué harías si te tocara?\n\n«¿Qué harías si te toca EL GORDO?», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Kampus Production, vía Pexels (licencia libre).",
-  "fondo": "fondo-portada.jpg"
+  "velo": "linear-gradient(#16120f99 0,#16120f00 14%,#16120f00 38%,#16120fd0 58%,#16120f 86%)"
 }
