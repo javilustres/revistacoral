@@ -5,10 +5,10 @@ fecha: 2026-12-22T14:00:00+01:00
 seccion: psicologia
 autor: cafe
 etiquetas: [lotería de navidad, navidad, tradiciones]
-imagen: /imagenes/decimo-loteria-navidad-2026.webp
-imagenAlt: "Décimo del Sorteo Extraordinario de la Lotería de Navidad del 22 de diciembre de 2026, de 20 euros, con la tabla «La Natividad en el templo» del Maestro de las Medias Figuras."
-imagenPie: "Décimo de la Lotería de Navidad 2026 (Loterías y Apuestas del Estado). Imagen aportada por Café."
-imagenFoco: "50% 50%"
+imagen: /imagenes/loteria-cola-puerta-del-sol.webp
+imagenAlt: "Cola de gente para comprar Lotería de Navidad frente a un quiosco de Loterías y Apuestas del Estado en la Puerta del Sol de Madrid, con coronas navideñas en los balcones y el cartel de Tío Pepe al fondo."
+imagenPie: "Cola para comprar Lotería de Navidad en la Puerta del Sol, Madrid (2014). Foto: Barcex, CC BY-SA 3.0, vía Wikimedia Commons (recortada)."
+imagenFoco: "50% 60%"
 ---
 
 Debo reconocerlo, cada año me gustan menos estas fechas. Con el tiempo siento que la Navidad ha ido perdiendo su encanto, cosas que pasan cuando uno crece, supongo. Sin embargo, hay algo que a mí, como a mucha gente, me devuelve la ilusión cada año. El día de la Lotería de Navidad.
