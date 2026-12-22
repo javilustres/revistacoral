@@ -197,7 +197,7 @@ const datos = {
     )
   }
 
-  <div class="ancho hueco-anuncio"><Anuncio lugar="portada" /></div>
+  <Anuncio lugar="portada" />
 
   <section class="impresa ancho" aria-labelledby="edicion-titulo">
     {ultimaEdicion?.portada ? <img class="impresa__portada" src={ultimaEdicion.portada} alt={`Portada del número ${ultimaEdicion.numero}`} loading="lazy" /> : <Cubierta />}

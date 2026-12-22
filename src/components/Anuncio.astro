@@ -1,36 +1,28 @@
 ---
 // Espacio publicitario. Los anuncios se dan de alta en src/data/anuncios.json (ver README).
-// Si el hueco está libre, sale el anuncio de la casa, que lleva a /anunciate/.
+// Si no hay ninguno para ese lugar, no sale nada.
 import datos from '../data/anuncios.json';
-import Simbolo from './Simbolo.astro';
 
 type Pieza = { lugar: string; anunciante: string; titular: string; texto: string; boton: string; enlace: string; imagen?: string; hasta?: string };
 const { lugar } = Astro.props;
 const pieza = (datos as Pieza[]).find((p) => p.lugar === lugar && (!p.hasta || new Date(p.hasta).valueOf() > Date.now()));
 ---
 
-<aside class:list={['anuncio', `anuncio--${lugar}`]} aria-label="Publicidad">
-  <p class="anuncio__aviso">Publicidad</p>
-  {
-    pieza ? (
-      <a class="anuncio__pieza" href={pieza.enlace} rel="sponsored noopener" target="_blank">
-        {pieza.imagen && <img class="anuncio__imagen" src={pieza.imagen} alt="" loading="lazy" />}
-        <span class="anuncio__texto">
-          <span class="anuncio__titular">{pieza.titular}</span>
-          <span>{pieza.texto}</span>
-          <span class="boton">{pieza.boton}</span>
-          <span class="anuncio__firma">{pieza.anunciante}</span>
-        </span>
-      </a>
-    ) : (
-      <a class="anuncio__pieza" href="/anunciate/">
-        <span class="anuncio__marca"><Simbolo /></span>
-        <span class="anuncio__texto">
-          <span class="anuncio__titular">Tu próximo cliente tiene 20 años y está leyendo esto</span>
-          <span>Este espacio está libre. Anúnciate en la web y en la revista impresa; si no tienes anuncio, te lo hacemos.</span>
-          <span class="boton">Ver los espacios</span>
-        </span>
-      </a>
-    )
-  }
-</aside>
+{
+  pieza && (
+    <div class="ancho hueco-anuncio">
+      <aside class="anuncio" aria-label="Publicidad">
+        <p class="anuncio__aviso">Publicidad</p>
+        <a class="anuncio__pieza" href={pieza.enlace} rel="sponsored noopener" target="_blank">
+          {pieza.imagen && <img class="anuncio__imagen" src={pieza.imagen} alt="" loading="lazy" />}
+          <span class="anuncio__texto">
+            <span class="anuncio__titular">{pieza.titular}</span>
+            <span>{pieza.texto}</span>
+            <span class="boton">{pieza.boton}</span>
+            <span class="anuncio__firma">{pieza.anunciante}</span>
+          </span>
+        </a>
+      </aside>
+    </div>
+  )
+}

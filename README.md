@@ -93,8 +93,7 @@ Ningún artículo sale dos veces: cada bloque toma los que quedan libres.
 
 ## Anuncios
 
-Hay dos espacios: `portada` y `articulo` (al final de cada artículo). Mientras están libres sale
-el anuncio de la casa, que lleva a `/anunciate/`. Para poner uno, guarda la imagen en
+Hay dos espacios: `portada` y `articulo` (al final de cada artículo). Mientras están libres no sale nada. Para poner uno, guarda la imagen en
 `public/anuncios/` y añádelo a `src/data/anuncios.json`:
 
 ```json

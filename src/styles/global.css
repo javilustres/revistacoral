@@ -1040,19 +1040,6 @@ input[type='text'] {
   font-size: var(--t-nota);
 }
 
-.anuncio__marca {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: var(--e-8);
-  background: var(--coral);
-  --punto: var(--crema);
-}
-
-.anuncio__marca .simbolo {
-  width: min(48%, 11rem);
-}
-
 .anuncio__imagen {
   width: 100%;
   height: 100%;
@@ -1071,7 +1058,7 @@ input[type='text'] {
   display: grid;
   gap: var(--e-8) clamp(2rem, 6vw, 6rem);
   align-items: center;
-  padding-block: var(--e-8) var(--e-24);
+  padding-block: var(--e-24);
 }
 
 .impresa__texto {
@@ -1264,7 +1251,7 @@ figcaption {
 .articulo__cuerpo {
   display: grid;
   gap: var(--canal);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--e-12);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--e-24);
 }
 
 .articulo__columna {
