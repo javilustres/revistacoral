@@ -22,6 +22,7 @@ css=ff('Osw','oswald/files/oswald',700)+ff('Osw','oswald/files/oswald',500)+''.j
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#f5f0e8;color:#16120f;font-family:Gar}
 b{color:#d9654b;font-weight:inherit}.l{position:absolute;font:600 77px/1 Gar;left:78px;top:65px}.l i{position:absolute;width:11px;height:11px;border-radius:9px;background:#d9654b;left:57px;top:52px}
 .c .l{font-size:133px;left:57px;top:35px;color:#f5f0e8}.c .l i{width:19px;height:19px;left:98px;top:91px}
+.sim{position:absolute;left:70px;top:60px;height:96px}.simc{left:56px;top:48px;height:150px;filter:drop-shadow(0 0 10px #16120f88)}
 .img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v{position:absolute;inset:0;background:linear-gradient(#16120f99 0,#16120f00 16%,#16120f00 26%,#16120fd0 51%,#16120f 84%)}
 .pie{position:absolute;right:60px;top:66px;text-align:right;font:italic 25px/1.2 Gar;color:#f5f0e8}
 .t{position:absolute;left:46px;right:46px;bottom:46px;text-align:center;color:#f5f0e8}.t em{font:italic 34px Gar;text-shadow:0 0 14px #16120f,0 0 5px #16120f;display:block;margin-bottom:26px}
@@ -31,13 +32,13 @@ b{color:#d9654b;font-weight:inherit}.l{position:absolute;font:600 77px/1 Gar;lef
 .x h2{font:700 124px/1.04 Gar;margin-bottom:56px}.x .s{font-size:40px;line-height:1.35;text-wrap:balance}
 .p{position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;font-size:25px;color:#6b6257}
 """
-L='<div class=l>C<i></i></div>'; I=f"<img class=img style='object-position:{p.get('foco','50% 50%')}' src='file://{RAIZ}/public{p['imagen']}'>" if p.get('imagen') else ''
+L=f"<img class=sim src='file://{RAIZ}/public/marca/coral-simbolo-negro.svg'>"; LC=f"<img class='sim simc' src='file://{RAIZ}/public/marca/coral-simbolo-crema.svg'>"; I=f"<img class=img style='object-position:{p.get('foco','50% 50%')}' src='file://{RAIZ}/public{p['imagen']}'>" if p.get('imagen') else ''
 P=lambda n:f"<div class=p><i>{p['titulo']} · {p['autor']}</i><span>{n}/6</span></div>"
 # 'fondo' (opcional): imagen propia para la portada, dentro de la carpeta del carrusel.
 IP=f"<img class=img src='file://{out/p['fondo']}'>" if p.get('fondo') else I
 # Sin imagen: portada lisa y, en la 2, una frase destacada (campo 'frase').
 segunda=f"<body>{I}" if I else f"<body style='background:#d9654b'><div class=x><h2 style='color:#f5f0e8'>{p['frase']}</h2></div>"
-s=[f"<body {'class=c' if I else 'class=c style=background:#16120f'}>{IP}<div class=v></div>{L}<div class=pie>{p.get('pie','')}</div><div class=t><em>{p['rotulo']}</em><h1>{p['portada']}</h1><p>{p['entradilla']}</p></div>",segunda]
+s=[f"<body {'class=c' if I else 'class=c style=background:#16120f'}>{IP}<div class=v></div>{LC}<div class=pie>{p.get('pie','')}</div><div class=t><em>{p['rotulo']}</em><h1>{p['portada']}</h1><p>{p['entradilla']}</p></div>",segunda]
 for k,t in enumerate(p['textos']):
     s.append(f"<body>{L}<div class=x>"+(f"<div class=f>{p['firma']}</div>" if k==0 else '')+''.join(f"<p{' class=cap' if k==0 and j==0 else ''}>{q}</p>" for j,q in enumerate(t))+f"</div>{P(k+3)}")
 s.append(f"<body>{L}<div class=x><h2>{p['cierre']}</h2><p class=s>{p['cierre2']}</p></div>{P(6)}")

@@ -5,7 +5,7 @@ export const SITIO = {
   nombre: 'CORAL',
   lema: 'Revista de pensamiento crítico',
   descripcion:
-    'CORAL es una revista de pensamiento crítico para jóvenes universitarios: literatura, diseño, filosofía, economía, política, publicidad, psicología, deportes, música y cine.',
+    'CORAL es una revista de pensamiento crítico para jóvenes universitarios: literatura, diseño, filosofía, economía, política, publicidad, ensayo, deportes, música y cine.',
   agencia: 'Florey',
   urlAgencia: 'https://florey.es',
 };
@@ -19,7 +19,7 @@ export const SECCIONES = [
   { slug: 'economia', nombre: 'Economía', tono: 'oklch(0.40 0.05 210)' },
   { slug: 'politica', nombre: 'Política', tono: 'oklch(0.36 0.05 250)' },
   { slug: 'publicidad', nombre: 'Publicidad', tono: 'oklch(0.42 0.08 350)' },
-  { slug: 'psicologia', nombre: 'Psicología', tono: 'oklch(0.42 0.05 160)' },
+  { slug: 'ensayo', nombre: 'Ensayo', tono: 'oklch(0.42 0.05 160)' },
   { slug: 'deportes', nombre: 'Deportes', tono: 'oklch(0.44 0.08 45)' },
   { slug: 'musica', nombre: 'Música', tono: 'oklch(0.38 0.06 300)' },
   { slug: 'cine', nombre: 'Cine', tono: 'oklch(0.34 0.03 60)' },
@@ -27,7 +27,7 @@ export const SECCIONES = [
 
 // Cabecera: las de actualidad a la izquierda del logotipo y las de cultura dentro
 // de la cápsula de la derecha. El menú lateral las muestra todas.
-export const NAV_IZQUIERDA = ['economia', 'politica', 'publicidad', 'psicologia', 'deportes'] as const;
+export const NAV_IZQUIERDA = ['economia', 'politica', 'publicidad', 'ensayo', 'deportes'] as const;
 export const NAV_CAPSULA = ['literatura', 'diseno', 'filosofia', 'musica', 'cine'] as const;
 
 // Autores = usuarios de WordPress. La firma manuscrita de cada uno se guarda en

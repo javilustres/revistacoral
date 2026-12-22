@@ -2,7 +2,7 @@
 titulo: "Titular de muestra de psicología"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-10-22
-seccion: psicologia
+seccion: ensayo
 autor: antoni-pons
 etiquetas: [muestra]
 borrador: true

@@ -2,7 +2,7 @@
 titulo: "Que hable ahora o escriba para siempre"
 extracto: "¿Escribir es realmente un acto de valentía? ¿O es, en realidad, una forma bastante sofisticada de esconderse?"
 fecha: 2026-12-19T09:00:00+01:00
-seccion: psicologia
+seccion: ensayo
 autor: cafe
 etiquetas: [escritura, vulnerabilidad]
 imagen: /imagenes/vermeer-carta-criada.webp

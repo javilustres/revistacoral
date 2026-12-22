@@ -9,6 +9,26 @@
       "source": "/economia/asi-te-afecta-la-deuda-de-espana/",
       "destination": "/economia/asi-usan-la-deuda-publica/",
       "permanent": true
+    },
+    {
+      "source": "/literatura/por-que-no-olvidas-a-ese-amor",
+      "destination": "/ensayo/por-que-no-olvidas-a-ese-amor/",
+      "permanent": true
+    },
+    {
+      "source": "/literatura/por-que-no-olvidas-a-ese-amor/",
+      "destination": "/ensayo/por-que-no-olvidas-a-ese-amor/",
+      "permanent": true
+    },
+    {
+      "source": "/psicologia",
+      "destination": "/ensayo/",
+      "permanent": true
+    },
+    {
+      "source": "/psicologia/:path*",
+      "destination": "/ensayo/:path*",
+      "permanent": true
     }
   ]
 }

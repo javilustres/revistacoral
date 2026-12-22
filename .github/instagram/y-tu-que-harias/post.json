@@ -1,13 +1,13 @@
 {
-  "titulo": "¿Y tú qué harías?",
-  "portada": "¿Y tú qué <b>harías</b>?",
+  "titulo": "¿Qué harías si te toca EL GORDO?",
+  "portada": "¿Qué harías si te toca <b>EL GORDO</b>?",
   "autor": "Café",
-  "rotulo": "Especial de Navidad · un artículo de Café",
-  "firma": "Un artículo de Café",
+  "rotulo": "Ensayo · un especial de Navidad de Café",
+  "firma": "Un ensayo de Café",
   "entradilla": "El día de la Lotería nunca ha necesitado que toque para ser un buen día.",
-  "imagen": "/imagenes/loteria-cola-puerta-del-sol.webp",
-  "foco": "33% 50%",
-  "pie": "Puerta del Sol, Madrid<br>Cola para la Lotería de Navidad",
+  "imagen": "/imagenes/brindis-celebracion.webp",
+  "foco": "60% 50%",
+  "pie": "",
   "cuerpo": 230,
   "textos": [
     [
@@ -28,5 +28,6 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien comparte décimo contigo.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "El día de la Lotería nunca ha necesitado que toque para ser un buen día. ¿Y tú qué harías si te tocara?\n\n«¿Y tú qué harías?», un artículo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: cola para comprar Lotería de Navidad en la Puerta del Sol, Madrid (2014). Foto de Barcex, CC BY-SA 3.0, vía Wikimedia Commons (recortada)."
+  "texto": "El día de la Lotería nunca ha necesitado que toque para ser un buen día. ¿Y tú qué harías si te tocara?\n\n«¿Qué harías si te toca EL GORDO?», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: brindis de Año Nuevo (2022). Foto de Irving Vílchez, CC BY-SA 4.0, vía Wikimedia Commons (recortada).",
+  "fondo": "fondo-portada.jpg"
 }
