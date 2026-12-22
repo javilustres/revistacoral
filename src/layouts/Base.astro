@@ -56,6 +56,9 @@ const imagenAbsoluta = new URL(imagen ?? '/marca/coral-compartir.png', Astro.sit
     <meta name="twitter:card" content="summary_large_image" />
 
     {datos && <script type="application/ld+json" set:html={jsonld(datos)} />}
+    <!-- Vercel Web Analytics: cuenta visitas por página, sin cookies -->
+    <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
     <slot name="head" />
   </head>
   <body class={esPortada ? 'es-portada' : undefined}>
