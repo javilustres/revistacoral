@@ -42,7 +42,7 @@ Los temas genéricos de WordPress.
   la venta; el negro, para el pie; el crema, para las secciones.
 - **Sin tiempos de lectura** ni bloque de «Próximamente» (decisión de Javi, 22 dic 2026).
 - **Nada en mayúsculas**, ni titulares ni rótulos. Titulares sin resaltes, cursivas ni colores.
-- **Ningún artículo sale dos veces** en la portada, y las secciones vacías no salen.
+- **Arriba no se repite nada;** «Por secciones» enseña todo lo de cada sección. Las secciones vacías no salen.
 - **Dos acciones siempre a mano:** suscribirse (cabecera, mitad de artículo, pie) y anunciarse.
 - **Filete doble de imprenta** como único adorno. El punto coral del símbolo cierra cada artículo.
 - Sorts Mill Goudy en titulares, Literata en el texto, League Spartan en lo que se pulsa y

@@ -82,12 +82,12 @@ contenido real.
 
 ## Qué sale en la portada
 
-Ningún artículo sale dos veces: cada bloque toma los que quedan libres.
+Arriba (carrusel, «Lo último» y entrevista) ningún artículo sale dos veces.
 
 1. **Carrusel:** los artículos con `portada: true` (los cinco más recientes).
 2. **Lo último:** los cuatro más recientes que no estén en el carrusel.
 3. **La entrevista del mes:** el artículo más reciente con `formato: entrevista`.
-4. **Por secciones:** lo que queda, un bloque por sección. Las vacías no salen.
+4. **Por secciones:** un bloque por sección con hasta cuatro artículos; aquí sí pueden repetirse. Las vacías no salen.
 5. **Publicidad**, **revista impresa** y **Del archivo** (la pieza más antigua, solo si no ha
    salido ya más arriba).
 

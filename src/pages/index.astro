@@ -34,24 +34,26 @@ ultimas.forEach(usar);
 // 3. Destacado a sangre: la entrevista más reciente, si no está ya en el carrusel.
 const destacado = usar(libres().find((a) => a.formato === 'entrevista'));
 
-// 4. Por secciones: un bloque por sección con lo que queda, y hasta tres piezas más debajo.
+// 4. Por secciones: todas las secciones con artículos y hasta cuatro piezas de cada una.
+// Aquí sí se repiten: abre cada bloque la pieza más reciente que no haya salido arriba, si la hay.
+const vistosArriba = new Set(usados);
 const bloques = SECCIONES.map((s) => {
-  const [principal, ...resto] = libres().filter((a) => a.seccion === s.slug);
-  return { seccion: s, principal, resto: resto.slice(0, 3) };
+  const piezas = todos.filter((a) => a.seccion === s.slug);
+  const principal = piezas.find((a) => !vistosArriba.has(a.slug)) ?? piezas[0];
+  return { seccion: s, principal, resto: piezas.filter((a) => a !== principal).slice(0, 3) };
 }).filter((b) => b.principal);
-bloques.forEach((b) => [b.principal, ...b.resto].forEach(usar));
 
-// Ancho de cada bloque (sobre 12 columnas): dos grandes y desiguales, y luego de tres en tres.
+// Ancho de cada bloque (sobre 12 columnas): de tres en tres; si sobra uno o dos, se reparten la fila.
 const anchoBloque = (i: number, n: number) => {
+  const sobran = n % 3;
   if (n === 1) return 12;
-  if (n === 3 || n % 3 === 0) return 4;
-  if (n % 3 === 1 && i >= n - 2) return i === n - 2 ? 5 : 7;
-  return i === 0 ? 7 : i === 1 ? 5 : 4;
+  if (sobran === 0 || i < n - sobran) return 4;
+  return sobran === 1 ? 12 : 6;
 };
 
 // 5. Del archivo: la pieza más antigua, solo si no ha salido ya más arriba.
 const ultima = todos[todos.length - 1];
-const delArchivo = ultima && !usados.has(ultima.slug) ? ultima : undefined;
+const delArchivo = todos.length > 8 && ultima && !vistosArriba.has(ultima.slug) ? ultima : undefined;
 
 const largo = (t: string) => (t.length > 85 ? 'largo' : t.length > 48 ? 'medio' : 'corto');
 const ca = (a: { idioma: string }) => (a.idioma === 'ca' ? 'ca' : undefined);
