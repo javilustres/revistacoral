@@ -4,11 +4,9 @@ import TextoTitular from '../components/TextoTitular.astro';
 import Base from '../layouts/Base.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import Imagen from '../components/Imagen.astro';
-import Logo from '../components/Logo.astro';
-import Proximamente from '../components/Proximamente.astro';
 import Anuncio from '../components/Anuncio.astro';
 import Cubierta from '../components/Cubierta.astro';
-import { getArticulos, getProgramados, fechaLarga } from '../lib/articulos';
+import { getArticulos, fechaLarga } from '../lib/articulos';
 import { SECCIONES, SITIO } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
 
@@ -16,7 +14,6 @@ type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; por
 const ultimaEdicion = (datosEdiciones as Edicion[])[0];
 
 const todos = await getArticulos();
-const programados = await getProgramados();
 
 const usados = new Set<string>();
 const usar = <T extends { slug: string } | undefined>(a: T) => {
@@ -25,15 +22,17 @@ const usar = <T extends { slug: string } | undefined>(a: T) => {
 };
 const libres = () => todos.filter((a) => !usados.has(a.slug));
 
-// 1. Apertura: siempre el artículo más reciente.
-const apertura = usar(todos[0]);
+// 1. Carrusel: los artículos con `portada: true` (máximo 5) o, si no hay, los más recientes.
+const marcados = todos.filter((a) => a.portada);
+const enPortada = (marcados.length ? marcados : todos).slice(0, 5);
+enPortada.forEach(usar);
 
-// 2. Lo último: los tres siguientes.
-const ultimas = libres().slice(0, 3);
+// 2. Lo último: los cuatro más recientes que no estén en el carrusel: uno grande y tres en columna.
+const ultimas = libres().slice(0, 4);
 ultimas.forEach(usar);
 
-// 3. Destacado a sangre: la entrevista más reciente o, si no hay, el último con `portada: true`.
-const destacado = usar(libres().find((a) => a.formato === 'entrevista') ?? libres().find((a) => a.portada && a.imagen));
+// 3. Destacado a sangre: la entrevista más reciente, si no está ya en el carrusel.
+const destacado = usar(libres().find((a) => a.formato === 'entrevista'));
 
 // 4. Por secciones: un bloque por sección con lo que queda, y hasta tres piezas más debajo.
 const bloques = SECCIONES.map((s) => {
@@ -73,23 +72,68 @@ const datos = {
 ---
 
 <Base esPortada datos={datos}>
-  <section class="primera">
-    <h1 class="mancheta" data-mancheta><Logo titulo={SITIO.nombre} ajustado /></h1>
-    {
-      apertura ? (
-        <article class="apertura" data-largo={largo(apertura.titulo)}>
-          <Imagen src={apertura.imagen} alt="" ratio="auto" etiqueta={apertura.seccionInfo.nombre} seccion={apertura.seccion} foco={apertura.imagenFoco} carga="eager" tamanos="(min-width: 60rem) 60vw, 100vw" />
-          <div class="apertura__texto">
-            <h2 lang={ca(apertura)}><a href={apertura.url}><TextoTitular texto={apertura.tituloMarcado} /></a></h2>
-            <p class="apertura__extracto" lang={ca(apertura)}>{apertura.extracto}</p>
-            <p class="apertura__datos">{apertura.autorInfo.nombre}, {apertura.seccionInfo.nombre}. {apertura.minutos} min de lectura</p>
+  {
+    enPortada.length > 0 ? (
+      <section class="portada" aria-roledescription="carrusel" aria-label="En portada" data-carrusel data-autoplay="6000">
+        <div class="portada__pista" data-pista>
+          {enPortada.map((a, i) => (
+            <article
+              class="portada__pieza"
+              aria-roledescription="diapositiva"
+              aria-label={`${i + 1} de ${enPortada.length}`}
+            >
+              <Imagen
+                src={a.imagen}
+                alt=""
+                ratio="auto"
+                etiqueta={a.seccionInfo.nombre}
+                seccion={a.seccion}
+                foco={a.imagenFoco}
+                carga={i === 0 ? 'eager' : 'lazy'}
+                tamanos="(min-width: 60rem) 100vw, 240vw"
+              />
+              <div class="portada__texto">
+                <div class="portada__interior">
+                  <a class="portada__distintivo" href={`/${a.seccion}/`}>
+                    {a.formato === 'entrevista' ? `Entrevista, ${a.seccionInfo.nombre}` : a.seccionInfo.nombre}
+                  </a>
+                  <h2 class="portada__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
+                    <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
+                  </h2>
+                  <p class="portada__extracto" lang={a.idioma === 'ca' ? 'ca' : undefined}>{a.extracto}</p>
+                  <span class="boton boton--claro" aria-hidden="true">Leer más</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {enPortada.length > 1 && (
+          <div class="portada__controles">
+            <div class="portada__puntos">
+              {enPortada.map((a, i) => (
+                <button
+                  class="portada__punto"
+                  type="button"
+                  data-punto
+                  aria-label={`Historia ${i + 1} de ${enPortada.length}: ${a.titulo}`}
+                  aria-current={i === 0 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+            <button class="portada__pausa" type="button" data-pausa aria-label="Pausar el carrusel">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true">
+                <path data-icono-pausa d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+                <path data-icono-seguir d="M2 1l9 5-9 5z" hidden></path>
+              </svg>
+            </button>
           </div>
-        </article>
-      ) : (
-        <p class="primera__lema ancho">{SITIO.frase}.</p>
-      )
-    }
-  </section>
+        )}
+      </section>
+    ) : (
+      <p class="sin-articulos ancho">{SITIO.frase}.</p>
+    )
+  }
 
   {
     ultimas.length > 0 && (
@@ -99,15 +143,16 @@ const datos = {
           <a href="/archivo/">Ver todo</a>
         </div>
         <div class="ultimas__rejilla">
-          {ultimas.map((a, i) => (
-            <Tarjeta a={a} ratio={i === 0 ? '3 / 2' : '4 / 3'} tamanos={i === 0 ? '(min-width: 60rem) 55vw, 100vw' : '(min-width: 60rem) 25vw, 100vw'} />
-          ))}
+          <Tarjeta a={ultimas[0]} datos tamanos="(min-width: 60rem) 55vw, 100vw" />
+          {ultimas.length > 1 && (
+            <div class="ultimas__columna">
+              {ultimas.slice(1).map((a) => <Tarjeta a={a} datos tamanos="(min-width: 60rem) 16vw, 8rem" />)}
+            </div>
+          )}
         </div>
       </section>
     )
   }
-
-  <Proximamente programados={programados} />
 
   {
     destacado && (
@@ -117,7 +162,7 @@ const datos = {
           <div class="ancho">
             <h2 lang={ca(destacado)}><a href={destacado.url}><TextoTitular texto={destacado.tituloMarcado} /></a></h2>
             <p lang={ca(destacado)}>{destacado.extracto}</p>
-            <p class="destacado__datos">{destacado.autorInfo.nombre}, {destacado.formato === 'entrevista' ? 'la entrevista del mes' : destacado.seccionInfo.nombre}. {destacado.minutos} min de lectura</p>
+            <p class="destacado__datos">{destacado.autorInfo.nombre}, la entrevista del mes</p>
           </div>
         </div>
       </article>
@@ -133,7 +178,7 @@ const datos = {
             {bloques.map(({ seccion, principal, resto }, i) => (
               <section class="bloque-seccion" style={`--col:${anchoBloque(i, bloques.length)}`} aria-labelledby={`seccion-${seccion.slug}`}>
                 <h3 class="bloque-seccion__nombre" id={`seccion-${seccion.slug}`}><a href={`/${seccion.slug}/`}>{seccion.nombre}</a></h3>
-                <Tarjeta a={principal} nivel="h4" conSeccion={false} tamanos={`(min-width: 60rem) ${Math.round((anchoBloque(i, bloques.length) / 12) * 100)}vw, 100vw`} />
+                <Tarjeta a={principal} nivel="h4" conSeccion={false} datos tamanos={`(min-width: 60rem) ${Math.round((anchoBloque(i, bloques.length) / 12) * 100)}vw, 100vw`} />
                 {resto.length > 0 && (
                   <ul class="bloque-seccion__resto">
                     {resto.map((a) => (
@@ -182,3 +227,59 @@ const datos = {
     )
   }
 </Base>
+
+<script>
+  // Carrusel de portada: desplazamiento nativo con anclaje, puntos y avance automático
+  // que se detiene con el botón, con el ratón encima, con el foco dentro o si la persona
+  // ha pedido menos movimiento en su sistema.
+  const carrusel = document.querySelector<HTMLElement>('[data-carrusel]');
+  const pista = carrusel?.querySelector<HTMLElement>('[data-pista]');
+  const pausa = carrusel?.querySelector<HTMLButtonElement>('[data-pausa]');
+
+  if (carrusel && pista) {
+    const total = pista.children.length;
+    const puntos = [...carrusel.querySelectorAll<HTMLButtonElement>('[data-punto]')];
+    const indice = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const ir = (i: number) => {
+      const destino = ((i % total) + total) % total;
+      pista.scrollTo({ left: destino * pista.clientWidth });
+    };
+
+    // El punto activo sigue a la historia visible, se llegue con el dedo, el punto o sola.
+    const marcar = () => {
+      const activo = indice();
+      puntos.forEach((p, i) => (i === activo ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+    };
+    puntos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
+    pista.addEventListener('scroll', marcar, { passive: true });
+
+    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const intervalo = Number(carrusel.dataset.autoplay);
+    let pausadoPorBoton = sinMovimiento;
+    let ocupado = false;
+
+    if (pausa) {
+      const pintar = () => {
+        pausa.setAttribute('aria-label', pausadoPorBoton ? 'Reanudar el carrusel' : 'Pausar el carrusel');
+        pausa.querySelector<SVGElement>('[data-icono-pausa]')?.toggleAttribute('hidden', pausadoPorBoton);
+        pausa.querySelector<SVGElement>('[data-icono-seguir]')?.toggleAttribute('hidden', !pausadoPorBoton);
+      };
+      pintar();
+      pausa.addEventListener('click', () => {
+        pausadoPorBoton = !pausadoPorBoton;
+        pintar();
+      });
+    }
+
+    carrusel.addEventListener('pointerenter', () => (ocupado = true));
+    carrusel.addEventListener('pointerleave', () => (ocupado = false));
+    carrusel.addEventListener('focusin', () => (ocupado = true));
+    carrusel.addEventListener('focusout', () => (ocupado = false));
+
+    if (total > 1 && intervalo > 0) {
+      setInterval(() => {
+        if (!pausadoPorBoton && !ocupado && !document.hidden) ir(indice() + 1);
+      }, intervalo);
+    }
+  }
+</script>

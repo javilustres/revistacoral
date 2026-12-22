@@ -4,7 +4,7 @@ Web de CORAL, revista de pensamiento crítico para jóvenes universitarios (ante
 y está pensada para convertirse más adelante en un tema de WordPress sin perder ni
 los artículos ni sus direcciones.
 
-**Diseño (dic 2026):** la portada funciona como la de una revista de quiosco. Los principios
+**Diseño (dic 2026):** los principios
 están en `PRODUCT.md`; colores, tipografías y medidas, en las variables del principio de
 `src/styles/global.css`; los nombres de sección y el correo de anunciantes, en `src/data/sitio.ts`.
 
@@ -84,13 +84,11 @@ contenido real.
 
 Ningún artículo sale dos veces: cada bloque toma los que quedan libres.
 
-1. **Apertura:** siempre el artículo más reciente.
-2. **Lo último:** los tres siguientes.
-3. **Próximamente:** los artículos programados, con cuenta atrás y suscripción.
-4. **Destacado a sangre:** la última entrevista (`formato: entrevista`) o, si no hay, el último
-   artículo con `portada: true`.
-5. **Por secciones:** lo que queda, un bloque por sección. Las vacías no salen.
-6. **Publicidad**, **revista impresa** y **Del archivo** (la pieza más antigua, solo si no ha
+1. **Carrusel:** los artículos con `portada: true` (los cinco más recientes).
+2. **Lo último:** los cuatro más recientes que no estén en el carrusel.
+3. **La entrevista del mes:** el artículo más reciente con `formato: entrevista`.
+4. **Por secciones:** lo que queda, un bloque por sección. Las vacías no salen.
+5. **Publicidad**, **revista impresa** y **Del archivo** (la pieza más antigua, solo si no ha
    salido ya más arriba).
 
 ## Anuncios

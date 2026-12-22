@@ -1,9 +1,6 @@
 import { getCollection } from 'astro:content';
 import { AUTORES, SECCIONES } from '../data/sitio';
 
-// Minutos de lectura, a 220 palabras por minuto.
-const minutosDe = (texto = '') => Math.max(1, Math.round(texto.split(/\s+/).filter(Boolean).length / 220));
-
 // Un artículo con `fecha` futura está programado: no se publica hasta que llega su
 // hora. La web es estática, así que lo saca la siguiente compilación (ver
 // .github/workflows/publicar.yml, que la lanza a la hora de salida).
@@ -11,11 +8,6 @@ const yaSalio = (fecha: Date) => fecha.valueOf() <= Date.now();
 
 export async function getArticulos() {
   return (await todosLosArticulos()).filter((a) => yaSalio(a.fecha));
-}
-
-// Los programados, del más cercano al más lejano: para la cuenta atrás de portada.
-export async function getProgramados() {
-  return (await todosLosArticulos()).filter((a) => !yaSalio(a.fecha)).reverse();
 }
 
 async function todosLosArticulos() {
@@ -27,7 +19,6 @@ async function todosLosArticulos() {
       titulo: entrada.data.titulo.replace(/\*/g, ''),
       tituloMarcado: entrada.data.titulo,
       entrada,
-      minutos: minutosDe(entrada.body),
       slug: entrada.id,
       url: `/${entrada.data.seccion}/${entrada.id}/`,
       seccionInfo: SECCIONES.find((s) => s.slug === entrada.data.seccion)!,

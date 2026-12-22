@@ -28,6 +28,7 @@ Joven, descarada, con energía. Referencias dadas por el equipo:
 - Blue Note: energía joven.
 - Saul Bass.
 - Woody Allen.
+- Time y The Wall Street Journal: titulares densos, filetes finos y firma en cada pieza.
 - magnoliamag.mx y El Mundo, como medios cuyo aspecto gusta.
 
 ## Anti-references
@@ -36,10 +37,10 @@ Los temas genéricos de WordPress.
 
 ## Design Principles
 
-- **La portada es una portada.** Campo de coral, mancheta CORAL a todo el ancho y la foto del
-  último artículo pisándola. Es el único gesto grande; lo demás va callado.
-- **Papel:** fondo blanco y letra negra (Manual Florey). El coral se reserva para la portada, la
-  suscripción y la venta; el negro, para «Próximamente» y el pie; el crema, para las secciones.
+- **La portada abre con un carrusel** a pantalla completa de los artículos destacados.
+- **Papel:** fondo blanco y letra negra (Manual Florey). El coral se reserva para la suscripción y
+  la venta; el negro, para el pie; el crema, para las secciones.
+- **Sin tiempos de lectura** ni bloque de «Próximamente» (decisión de Javi, 22 dic 2026).
 - **Nada en mayúsculas**, ni titulares ni rótulos. Titulares sin resaltes, cursivas ni colores.
 - **Ningún artículo sale dos veces** en la portada, y las secciones vacías no salen.
 - **Dos acciones siempre a mano:** suscribirse (cabecera, mitad de artículo, pie) y anunciarse.

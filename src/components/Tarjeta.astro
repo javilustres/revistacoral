@@ -1,6 +1,6 @@
 ---
 // Tarjeta de artículo. Orden decidido por Javi: sección, imagen, titular y entradilla, sin
-// fecha. `datos` añade debajo quién firma y cuánto se tarda en leer.
+// fecha. `datos` añade debajo quién firma.
 import Imagen from './Imagen.astro';
 import TextoTitular from './TextoTitular.astro';
 
@@ -16,5 +16,5 @@ const idioma = a.idioma === 'ca' ? 'ca' : undefined;
     <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
   </Titular>
   {conExtracto && <p class="tarjeta__extracto" lang={idioma}>{a.extracto}</p>}
-  {datos && <p class="tarjeta__datos">{a.autorInfo.nombre}, {a.minutos} min de lectura</p>}
+  {datos && <p class="tarjeta__datos">Por {a.autorInfo.nombre}</p>}
 </article>

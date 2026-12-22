@@ -4,19 +4,20 @@ import { getSeccionesVivas } from '../lib/articulos';
 import Logo from './Logo.astro';
 
 const { esPortada = false, seccionActiva } = Astro.props;
+// En la portada el logotipo es el <h1>; en el resto, el titular de cada página.
+const Marca = esPortada ? 'h1' : 'p';
 const secciones = await getSeccionesVivas();
 const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
 ---
 
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
-<!-- En la portada, la mancheta grande hace de logotipo: el pequeño aparece cuando ella ya no se ve. -->
+<!-- En la portada la cabecera flota transparente sobre el carrusel y se vuelve blanca al bajar. -->
 <header class:list={['cab', { 'cab--portada': esPortada }]} data-cab>
   <div class="cab__barra">
-    <p class="cab__marca">
-      {esPortada && <span class="cab__lema">{SITIO.lema}</span>}
+    <Marca class="cab__marca">
       <a class="cab__logo" href="/" aria-label={`${SITIO.nombre}, portada`}><Logo ajustado /></a>
-    </p>
+    </Marca>
 
     <nav class="cab__nav" aria-label="Secciones">
       <ul>
@@ -80,12 +81,11 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
     });
   }
 
-  // Portada: el logotipo de la barra entra cuando la mancheta sale de la pantalla.
+  // Portada: transparente sobre el carrusel y blanca en cuanto se baja.
   const cab = document.querySelector<HTMLElement>('[data-cab]');
-  const mancheta = document.querySelector('[data-mancheta]');
-  if (cab && mancheta) {
-    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('sin-mancheta', !e.isIntersecting), {
-      rootMargin: '-64px 0px 0px',
-    }).observe(mancheta);
+  if (cab?.classList.contains('cab--portada')) {
+    const pintar = () => cab.classList.toggle('cab--solida', window.scrollY > 24);
+    pintar();
+    window.addEventListener('scroll', pintar, { passive: true });
   }
 </script>
