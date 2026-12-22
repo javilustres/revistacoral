@@ -1,22 +1,21 @@
 {
-  "titulo": "Camille no murió",
-  "portada": "<b>Camille</b><br>no murió",
+  "titulo": "Camille",
+  "portada": "<b>Camille</b><br>sigue viva",
   "autor": "Javi Lustres",
-  "rotulo": "Diseño · un ensayo de Javi Lustres",
+  "rotulo": "Ensayo · por Javi Lustres",
   "firma": "Un ensayo de Javi Lustres",
-  "entradilla": "Monet encontró a su mujer muerta y la pintó. ¿Fue egoísta, o fue su forma de despedirse?",
+  "entradilla": "Monet perdió a su mujer y cogió un lienzo. ¿Fue egoísta, o fue su forma de despedirse?",
   "imagen": "/imagenes/camille-lecho-de-muerte-monet.webp",
   "foco": "50% 18%",
-  "pie": "Claude Monet, Camille en su<br>lecho de muerte (1879)",
+  "pie": "Claude Monet, retrato<br>de Camille (1879)",
   "textos": [
     [
-      "Claude Monet se despertó la mañana del 5 de septiembre de 1879 y encontró a Camille Doncieux, su mujer, sin vida en la cama.",
-      "Hizo lo único que sabía hacer. Cogió un lienzo y la pintó.",
-      "¿Fue egoísta pintar a su esposa muerta? ¿Fue casi sádico?"
+      "Monet veía el mundo como un eterno domingo. Aquella mañana se le fue la mujer que más amaba. Y con ella se apagó la luz de sus cuadros.",
+      "Hizo lo único que sabía hacer. Cogió un lienzo y la pintó."
     ],
     [
       "Quien ha perdido a alguien conoce ese gesto: oler una camisa, repetir un nombre, escuchar otra vez un mensaje de voz. Él tenía un pincel.",
-      "No está negando la muerte en el lienzo. La está haciendo real."
+      "Le presta sus manos para que ella siga viviendo."
     ],
     [
       "No es un cuadro para enseñar. Es un cuadro para guardar, como la fotografía que uno lleva en la cartera.",
@@ -25,6 +24,6 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien aún guarda una foto en la cartera.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "La mañana en que murió su mujer, Claude Monet cogió un lienzo y la pintó. ¿Fue egoísta? ¿Fue su manera de despedirse? ¿Tú lo habrías hecho?\n\n«Camille no murió», un ensayo de Javi Lustres en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Claude Monet, «Camille en su lecho de muerte» (1879), Museo de Orsay, París. Dominio público, vía Wikimedia Commons.",
-  "cuerpo": 290
+  "texto": "Una mañana de septiembre de 1879, Claude Monet perdió a su mujer, Camille. Cogió un lienzo y la pintó. ¿Fue egoísta? ¿Fue su manera de despedirse? ¿Tú lo habrías hecho?\n\nUn ensayo de Javi Lustres en CORAL sobre Monet, Camille y el último retrato que le hizo. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Claude Monet, retrato de Camille Doncieux (1879), Museo de Orsay, París. Dominio público, vía Wikimedia Commons.",
+  "cuerpo": 232
 }

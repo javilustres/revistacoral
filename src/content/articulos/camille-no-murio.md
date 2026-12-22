@@ -2,7 +2,7 @@
 titulo: "Camille no murió"
 extracto: "Monet encontró a su mujer muerta y cogió un lienzo. ¿Fue egoísta pintarla, o fue su manera de despedirse?"
 fecha: 2026-12-23T20:00:00+01:00
-seccion: diseno
+seccion: ensayo
 autor: javi-lustres
 etiquetas: [monet, impresionismo, pintura, duelo]
 imagen: /imagenes/camille-lecho-de-muerte-monet.webp
