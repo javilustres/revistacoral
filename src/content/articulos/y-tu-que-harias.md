@@ -7,7 +7,6 @@ autor: cafe
 etiquetas: [lotería de navidad, navidad, tradiciones]
 imagen: /imagenes/brindis-cava-celebracion.webp
 imagenAlt: "Un grupo de amigas grita de alegría mientras una de ellas descorcha una botella de cava que salta por los aires."
-imagenPie: "Foto: Kampus Production, vía Pexels (licencia libre)."
 imagenFoco: "55% 45%"
 ---
 
