@@ -37,7 +37,7 @@ P=lambda n:f"<div class=p><i>{p['titulo']} · {p['autor']}</i><span>{n}/6</span>
 # 'fondo' (opcional): imagen propia para la portada, dentro de la carpeta del carrusel.
 IP=f"<img class=img src='file://{out/p['fondo']}'>" if p.get('fondo') else I
 # Sin imagen: portada lisa y, en la 2, una frase destacada (campo 'frase').
-segunda=f"<body>{I}" if I else f"<body style='background:#d9654b'><div class=x><h2 style='color:#f5f0e8'>{p['frase']}</h2></div>"
+segunda=f"<body>{IP}" if I else f"<body style='background:#d9654b'><div class=x><h2 style='color:#f5f0e8'>{p['frase']}</h2></div>"
 s=[f"<body {'class=c' if I else 'class=c style=background:#16120f'}>{IP}<div class=v"+(f" style='background:{p['velo']}'" if p.get('velo') else '')+f"></div>{LC}<div class=pie>{p.get('pie','')}</div><div class=t><em>{p['rotulo']}</em><h1>{p['portada']}</h1><p>{p['entradilla']}</p></div>",segunda]
 for k,t in enumerate(p['textos']):
     s.append(f"<body>{L}<div class=x>"+(f"<div class=f>{p['firma']}</div>" if k==0 else '')+''.join(f"<p{' class=cap' if k==0 and j==0 else ''}>{q}</p>" for j,q in enumerate(t))+f"</div>{P(k+3)}")
