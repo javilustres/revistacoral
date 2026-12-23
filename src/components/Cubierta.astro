@@ -1,11 +1,15 @@
 ---
-// Cubierta provisional del número en preparación, hecha solo con la marca.
-import Logo from './Logo.astro';
-import Simbolo from './Simbolo.astro';
+// Portada del número 1 (en preparación), exportada de la maqueta de InDesign «REVISTA CORAL DEFINITIVA».
 ---
 
-<div class="cubierta" role="img" aria-label="Cubierta provisional del número 1 de CORAL">
-  <span class="cubierta__logo"><Logo ajustado /></span>
-  <span class="cubierta__simbolo"><Simbolo /></span>
-  <span class="cubierta__pie">Número 1</span>
-</div>
+<img
+  class="cubierta cubierta--foto"
+  src="/imagenes/portada-numero-1-600.webp"
+  srcset="/imagenes/portada-numero-1-600.webp 600w, /imagenes/portada-numero-1-1200.webp 1200w"
+  sizes="(min-width: 48rem) 24rem, 90vw"
+  width="1200"
+  height="1697"
+  alt="Portada del número 1 de CORAL, enero de 2027"
+  loading="lazy"
+  decoding="async"
+/>

@@ -1096,6 +1096,14 @@ input[type='text'] {
   container-type: inline-size;
 }
 
+/* Portada real del número: la imagen ocupa toda la cubierta. */
+.cubierta--foto {
+  display: block;
+  height: auto;
+  padding: 0;
+  object-fit: cover;
+}
+
 .cubierta__logo .logo {
   width: 100%;
   height: auto;
