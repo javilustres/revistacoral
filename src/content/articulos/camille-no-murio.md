@@ -17,7 +17,7 @@ Camille tenía solo 32 años. Dejó tras de sí dos hijos pequeños y un marido 
 
 Monet, aquel que veía el mundo como un eterno domingo, tuvo que afrontar una nueva y forzada forma de ser. No solo ella se había marchado para siempre, sino que también se había apagado la luz de sus cuadros.
 
-Abrumado, el maestro de pincelada relajada realizó apresuradamente un retrato que ya no habla de rasgos bondadosos y pacientes ni de gestos suaves. No. Ahora habla del frío de un verano que desaparece. Del adiós al eterno domingo. De un rostro que se hunde en las pequeñas sombras de la mañana. Solo el ramo de flores, depositado serenamente sobre el regazo, casi como si el propio Monet implorase volver a descansar ahí, aguarda ardientemente un poco de color. Pero fíjate en los bordes del lienzo: está sin acabar. Aun así, él lo guardará con él hasta su muerte, casi cincuenta años después, en 1926.
+Abrumado, el maestro de pincelada relajada realizó apresuradamente un retrato que ya no habla de rasgos bondadosos y pacientes ni de gestos suaves. No. Ahora habla del frío de un verano que desaparece. Del adiós al eterno domingo. De un rostro que se hunde en las pequeñas sombras de la mañana. Solo el ramo de flores, depositado serenamente sobre el regazo, casi como si el propio Monet implorase volver a descansar ahí, aguarda ardientemente un poco de color. Pero fíjate en los bordes del lienzo: está sin acabar. Aun así, lo guardará consigo hasta su muerte, casi cincuenta años después, en 1926.
 
 ¿Fue una forma irrespetuosa de atravesar el duelo? ¿Fue egoísta, casi sádico, realizar un retrato de su esposa muerta?
 
@@ -45,7 +45,7 @@ Pero, ¿no hay violencia en convertir el cadáver del ser más querido en un cua
 
 Monet no se ríe. No satiriza. Sigue con su técnica el rostro de una mujer que descansará para siempre. Lo sigue como siempre lo ha hecho: con especial atención y detalle. Y con mucho sentimiento. La naturalidad de la acción, casi como un reflejo, impulsó el inicio de su duelo. No está negando la muerte en su lienzo: la está haciendo real.
 
-Camille murió sola. Nació en brazos de su madre, pero se fue en soledad, sin compañía para el viaje. Y ahora era Monet quien, con su pincel, la despedía póstumamente.
+Camille nació en brazos de su madre, pero se fue en soledad, sin compañía para el viaje. Y ahora era Monet quien, con su pincel, la despedía póstumamente.
 
 Sin embargo, ya no es el Monet de siempre quien pinta. Es otro Monet.
 
@@ -89,6 +89,6 @@ No es un cuadro para mostrar, sino para guardar. Para recordar. Como la fotograf
 
 «Camille en su lecho de muerte» trae ante la vista el inicio del duelo. Pero no todo el duelo cabe en una pintura.
 
-Camille se había vuelto eterna: había estado viviendo en cada pincelada de Claude Monet. Como él mismo dijo: «Una mañana, al alba, me encontré junto al cabezal del lecho de una persona que me era muy querida y que siempre lo seguirá siendo».
+Camille se había vuelto eterna. Como él mismo dijo: «Una mañana, al alba, me encontré junto al cabezal del lecho de una persona que me era muy querida y que siempre lo seguirá siendo».
 
 Camille vivió en cada pincelada de Monet.
