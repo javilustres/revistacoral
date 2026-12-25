@@ -1877,3 +1877,28 @@ figcaption {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Retratos de la redacción (25 dic 2026) */
+.retrato {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--crema, #f3ece1);
+}
+.retrato--grande { width: 6rem; }
+.retrato--peque { width: 2.5rem; }
+.retrato img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.retrato__inicial {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--f-titular, serif);
+  font-size: 2.6rem;
+  color: var(--negro);
+}
+.redaccion li { grid-template-columns: 6rem 1fr; align-items: start; }
+.redaccion li > a:first-child { grid-row: 1 / span 4; }
+.redaccion li > :not(a:first-child) { grid-column: 2; }
+.autor__retrato { padding-top: var(--e-6, 3rem); margin-bottom: calc(-1 * var(--e-4, 1.5rem)); }
+.autor__retrato .retrato { width: 8rem; }

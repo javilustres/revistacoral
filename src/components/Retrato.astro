@@ -1,0 +1,12 @@
+---
+// Foto del redactor: public/redaccion/<slug>.webp (o .jpg / .png). Si no hay foto,
+// sale su inicial. Café es un misterio a propósito: siempre sale su silueta.
+import fs from 'node:fs';
+interface Props { slug: string; nombre: string; tam?: 'grande' | 'peque' }
+const { slug, nombre, tam = 'grande' } = Astro.props;
+const ext = ['webp', 'jpg', 'png'].find((e) => fs.existsSync(`${process.cwd()}/public/redaccion/${slug}.${e}`));
+const src = slug === 'cafe' ? '/redaccion/cafe-silueta.svg' : ext ? `/redaccion/${slug}.${ext}` : null;
+---
+<span class={`retrato retrato--${tam}`}>
+  {src ? <img src={src} alt={slug === 'cafe' ? 'Silueta de Café, redactor anónimo' : `Retrato de ${nombre}`} loading="lazy" /> : <span class="retrato__inicial" aria-hidden="true">{nombre.charAt(0)}</span>}
+</span>

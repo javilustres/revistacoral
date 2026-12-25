@@ -24,6 +24,7 @@ const datos = {
     worksFor: { '@type': 'Organization', name: SITIO.nombre },
   },
 };
+import Retrato from '../../components/Retrato.astro';
 ---
 
 <Base
@@ -31,6 +32,7 @@ const datos = {
   descripcion={`Artículos de ${autor.nombre} en CORAL, revista universitaria.`}
   datos={datos}
 >
+  <div class="autor__retrato ancho"><Retrato slug={autor.slug} nombre={autor.nombre} /></div>
   <Listado
     titulo={autor.nombre}
     entradilla={[autor.cargo, autor.bio].filter(Boolean).join('. ') || undefined}
