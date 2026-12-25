@@ -1,16 +1,17 @@
 ---
 // Barra que aparece mientras se lee en catalán. Va con el selector de Idioma.astro.
 ---
-<div class="aviso-ca" role="region" aria-label="Traducción automática" hidden data-aviso-ca>
+<!-- Escrito ya en catalán y fuera de la traducción automática: este aviso solo se ve en catalán. -->
+<div class="aviso-ca" role="region" aria-label="Traducció automàtica" lang="ca" translate="no" hidden data-aviso-ca>
   <p>
-    Estás leyendo CORAL en catalán con <strong>traducción automática</strong>: puede tener errores.
-    Para guardar el catalán como ajuste, acepta las cookies y suscríbete; la newsletter también te llegará en catalán.
+    Estàs llegint CORAL en català amb <strong>traducció automàtica</strong>: pot tenir errors.
+    Per desar el català com a preferència, accepta les galetes i subscriu-te; la newsletter també t'arribarà en català.
   </p>
   <div class="aviso-ca__botones">
-    <button type="button" class="boton boton--claro" data-aceptar-cookies>Aceptar cookies</button>
-    <a class="boton boton--claro" href="#correo" data-ir-alta>Suscribirme</a>
-    <button type="button" class="boton" data-lengua="es">Volver al castellano</button>
-    <button type="button" class="aviso-ca__cerrar" aria-label="Cerrar el aviso" data-cerrar-aviso>×</button>
+    <button type="button" class="boton boton--claro" data-aceptar-cookies>Acceptar galetes</button>
+    <a class="boton boton--claro" href="#correo" data-ir-alta>Subscriure'm</a>
+    <button type="button" class="boton" data-lengua="es">Tornar al castellà</button>
+    <button type="button" class="aviso-ca__cerrar" aria-label="Tancar l'avís" data-cerrar-aviso>×</button>
   </div>
 </div>
 

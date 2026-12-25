@@ -1951,7 +1951,7 @@ figcaption {
 .aviso-ca .boton { color: #fff; border-color: #fff; }
 .aviso-ca .boton--claro { color: var(--negro); }
 .aviso-ca__cerrar { background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
-.aviso-ca--guardado p::after { content: ' Guardado como ajuste.'; }
+.aviso-ca--guardado p::after { content: ' Desat com a preferència.'; }
 /* Google Traductor: sin su barra superior ni sus globos */
 .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; }
 body { top: 0 !important; }
@@ -1987,4 +1987,11 @@ font[style] { background: none !important; box-shadow: none !important; }
 }
 .articulo__extracto {
   max-width: min(100%, 62rem);
+}
+
+/* Botones del aviso en catalán: que el texto no desaparezca al pasar el ratón */
+.aviso-ca .boton { margin-top: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .aviso-ca .boton:hover { background: #fff; border-color: #fff; color: var(--negro); }
+  .aviso-ca .boton--claro:hover { background: transparent; border-color: #fff; color: #fff; }
 }
