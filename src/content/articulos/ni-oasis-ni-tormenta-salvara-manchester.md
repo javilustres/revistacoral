@@ -1,7 +1,7 @@
 ---
 titulo: "Ni oasis ni tormenta salvará Manchester"
 extracto: "Los dos conjuntos más importantes de la ciudad ven con mucha incertidumbre su futuro. Uno por razones deportivas y el otro por motivos legales."
-fecha: 2026-12-25T12:00:00+01:00
+fecha: 2026-12-25T09:00:00+01:00
 seccion: deportes
 autor: unai-aguero
 etiquetas: [premier league, manchester city, manchester united, fútbol]
