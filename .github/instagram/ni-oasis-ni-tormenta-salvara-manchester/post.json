@@ -1,10 +1,10 @@
 {
-  "titulo": "Bye bye, Manchester",
-  "portada": "<b>Bye bye</b>,<br>Manchester",
+  "titulo": "Ni oasis ni tormenta salvará Manchester",
+  "portada": "Ni <b>oasis</b> ni <b>tormenta</b><br>salvará Manchester",
   "autor": "Unai Agüero",
   "rotulo": "Deportes · por Unai Agüero",
   "firma": "Un análisis de Unai Agüero",
-  "entradilla": "Ni oasis ni tormenta les salvará.",
+  "entradilla": "Sus dos grandes equipos ven su futuro con incertidumbre: uno por razones deportivas y el otro por motivos legales.",
   "imagen": "/imagenes/old-trafford-noche.webp",
   "foco": "50% 45%",
   "pie": "Old Trafford de noche.<br>Foto: Lewis Clarke, CC BY-SA 2.0",
@@ -24,5 +24,5 @@
   ],
   "cierre": "<b>Mándaselo</b> a tu amigo del United.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "Navidad en Manchester: el City, culpable de más de 110 cargos y a la espera de una sanción que todavía nadie conoce; el United, último de la Premier. Ni oasis ni tormenta les salvará.\n\n«Bye bye, Manchester», un análisis de Unai Agüero en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nFoto: Old Trafford de noche, de Lewis Clarke (CC BY-SA 2.0), vía Wikimedia Commons."
+  "texto": "Navidad en Manchester: el City, culpable de más de 110 cargos y a la espera de una sanción que todavía nadie conoce; el United, último de la Premier. Los dos conjuntos más importantes de la ciudad ven con mucha incertidumbre su futuro.\n\n«Ni oasis ni tormenta salvará Manchester», un análisis de Unai Agüero en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nFoto: Old Trafford de noche, de Lewis Clarke (CC BY-SA 2.0), vía Wikimedia Commons."
 }
