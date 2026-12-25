@@ -21,7 +21,7 @@ Hay algo paradójico en ese intento de conservar el pasado: ni siquiera nuestra 
 
 Nos gusta pensar que los recuerdos son pequeñas grabaciones almacenadas en algún lugar de nuestro cerebro, imágenes que podemos reproducir cuando queramos para volver a experimentar aquello que vivimos. Imaginamos que recordar consiste en abrir un cajón, recuperar una escena y contemplarla exactamente así como sucedió. Sin embargo, la psicología y la neurociencia llevan décadas demostrando que la memoria humana funciona de una manera bastante más compleja. No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.
 
-Cada vez que recuperamos un recuerdo, nuestro cerebro vuelve a elaborarlo. Selecciona determinados detalles, descarta otros y, en ocasiones, incorpora información posterior, emociones presentes o interpretaciones que no existían cuando sucedió el acontecimiento. Este fenómeno está relacionado con lo que se conoce como *reconsolidación* de la memoria. Cuando un recuerdo se reactiva, puede entrar temporalmente en un estado susceptible de actualización antes de volver a estabilizarse. **Dicho de otra manera, recordar algo modifica la manera en que lo recordaremos la próxima vez**.
+Cada vez que recuperamos un recuerdo, nuestro cerebro vuelve a elaborarlo. Selecciona determinados detalles, descarta otros y, en ocasiones, incorpora información posterior, emociones presentes o interpretaciones que no existían cuando ocurrió el evento. Este fenómeno está relacionado con lo que se conoce como *reconsolidación* de la memoria. Cuando un recuerdo se reactiva, puede entrar temporalmente en un estado susceptible de actualización antes de volver a estabilizarse. **Dicho de otra manera, recordar algo modifica la manera en que lo recordaremos la próxima vez**.
 
 Y aquí empieza una de las cuestiones más fascinantes de la nostalgia: ¿Cuántas de las cosas que echamos de menos sucedieron exactamente como las recordamos?
 
@@ -51,7 +51,7 @@ Por eso existen recuerdos que preferimos no visitar y otros a los que regresamos
 
 ## Milagrosas y crueles
 
-Las fotografías tienen algo de milagroso y de cruel. Nos permiten contemplar a personas que ya no son las mismas, lugares que han cambiado y versiones de nosotros mismos que ya no existen. Podemos mirar una imagen de nuestra infancia y reconocer perfectamente a la persona que aparece en ella, aunque apenas sepamos quién era. Sabemos que somos nosotros, pero nos resulta extraño sentir que aquel niño, aquella niña, nos pertenece.
+Las fotografías tienen algo de milagroso y de cruel. Nos permiten contemplar a personas que ya no son las mismas, lugares que han cambiado y versiones de nosotros mismos que ya no existen. Podemos mirar una imagen de nuestra infancia y reconocernos perfectamente en aquella silueta rechoncha y esa sonrisa traviesa. Sin embargo, resulta extraño poder reconocerte en alguien que apenas conoces, porque en realidad no sabes cómo eras en aquel entonces. La mayoría de recuerdos de la niñez se crean con los ojos, no con la mente. No me malinterpretéis, en todos los recuerdos interviene la mente pero lo que quiero decir es que en esa primera etapa de vida es más probable que recuerdes lo que vivías, lo que tus ojos observaban por primera vez que cómo te percibías a ti mismo. Sabemos que somos nosotros, pero nos resulta extraño sentir que aquel niño, aquella niña, nos pertenece o ha formado parte de ti en un tiempo ya lejano.
 
 A veces miramos una fotografía y no recordamos el momento en que fue tomada. Otras veces basta una imagen para recuperar el olor de una habitación, el calor de una tarde de verano o una conversación que creíamos olvidada. **La fotografía funciona entonces como una llave. No contiene el recuerdo completo, pero consigue abrir la puerta que conduce hasta él.**
 
@@ -76,7 +76,7 @@ La nostalgia no consiste únicamente en echar de menos el pasado. Consiste tambi
 
 Mientras dedicamos tanto esfuerzo a conservar lo que ya hemos vivido, apenas somos conscientes de que estamos fabricando los recuerdos que algún día desearemos recuperar. Esta misma tarde, una conversación cualquiera, una comida familiar o un paseo sin importancia se convertirán, dentro de unos años, en aquello que nos haga detenernos unos segundos frente a una fotografía.
 
-Deberíamos aprender a vivir sin tanta prisa por guardar pruebas de nuestra felicidad. Mirar más y fotografiar menos. Escuchar sin pensar en cómo recordaremos una conversación. Estar presentes sin convertir cada instante en un recuerdo anticipado.
+Debemos aprender a vivir sin tanta prisa por guardar pruebas de nuestra felicidad. Mirar más y fotografiar menos. Escuchar sin pensar en cómo recordaremos una conversación. Estar presentes sin convertir cada instante en un recuerdo anticipado.
 
 Seguiremos haciendo fotografías, guardando objetos y regresando a las mismas canciones. Porque sabemos que el tiempo no se detiene y que la memoria no es infalible, pero seguimos necesitando creer que algo de nosotros permanecerá.
 
