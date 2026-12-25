@@ -1,6 +1,6 @@
 {
-  "titulo": "Cada vez que recuerdas algo, lo cambias",
-  "portada": "Cada vez que <b>recuerdas</b> algo, lo <b>cambias</b>",
+  "titulo": "Cada vez que lo recuerdas, lo cambias",
+  "portada": "Cada vez que lo <b>recuerdas</b>,<br>lo <b>cambias</b>",
   "autor": "Café",
   "rotulo": "Ensayo · un ensayo de Café",
   "firma": "Un ensayo de Café",
@@ -27,7 +27,6 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien sale contigo en esa foto que nunca borras.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.\n\n«Cada vez que recuerdas algo, lo cambias», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Navidad de 1976. Foto de Jill Carlson, CC BY 2.0, vía Flickr (recortada).",
-  "velo": "linear-gradient(#16120f88 0,#16120f00 12%,#16120f00 50%,#16120fb8 62%,#16120fea 74%,#16120f 90%)",
-  "cuerpo": 124
+  "texto": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.\n\n«Cada vez que lo recuerdas, lo cambias», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Navidad de 1976. Foto de Jill Carlson, CC BY 2.0, vía Flickr (recortada).",
+  "velo": "linear-gradient(#16120f88 0,#16120f00 12%,#16120f00 50%,#16120fb8 62%,#16120fea 74%,#16120f 90%)"
 }
