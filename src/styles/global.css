@@ -1902,3 +1902,17 @@ figcaption {
 .redaccion li > :not(a:first-child) { grid-column: 2; }
 .autor__retrato { padding-top: var(--e-6, 3rem); margin-bottom: calc(-1 * var(--e-4, 1.5rem)); }
 .autor__retrato .retrato { width: 8rem; }
+
+/* Portada: titular en una línea y menos sombra (25 dic 2026) */
+.portada__texto {
+  padding: 4rem var(--margen) 3.5rem;
+  background: linear-gradient(to top, rgb(22 18 15 / 0.82), rgb(22 18 15 / 0.35) 60%, transparent);
+}
+.portada__interior { max-width: 100%; }
+@media (min-width: 60rem) {
+  .portada__titulo {
+    /* El cuerpo se ajusta al largo del titular para que quepa en una sola línea. */
+    font-size: min(4.75rem, calc(88vw / (var(--largo, 30) * 0.48)));
+    white-space: nowrap;
+  }
+}

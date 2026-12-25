@@ -113,7 +113,7 @@ const datos = {
                   <a class="portada__distintivo" href={`/${a.seccion}/`}>
                     {a.formato === 'entrevista' ? `Entrevista, ${a.seccionInfo.nombre}` : a.seccionInfo.nombre}
                   </a>
-                  <h2 class="portada__titulo" lang={a.idioma === 'ca' ? 'ca' : undefined}>
+                  <h2 class="portada__titulo" style={`--largo:${a.titulo.length}`} lang={a.idioma === 'ca' ? 'ca' : undefined}>
                     <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>
                   </h2>
                   <p class="portada__extracto" lang={a.idioma === 'ca' ? 'ca' : undefined}>{a.extracto}</p>
