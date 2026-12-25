@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 RAIZ=pathlib.Path(__file__).resolve().parents[2]
 out=pathlib.Path(sys.argv[1]).resolve(); p=json.load(open(out/'post.json'))
 # Los textos tienen que ser literales del artículo: si no, se para.
-md=open(RAIZ/'src/content/articulos'/f"{out.name}.md").read()
+md=re.sub(r'\*+','',open(RAIZ/'src/content/articulos'/f"{out.name}.md").read())
 for t in p['textos']+([[p['frase']]] if p.get('frase') else []):
     for q in t:
         assert re.sub('<.*?>','',q) in md, 'No es literal: '+q
