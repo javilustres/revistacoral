@@ -11,9 +11,9 @@ imagenPie: "Romeo y Julieta, de Frank Dicksee (1884). Southampton City Art Galle
 imagenFoco: "45% 25%"
 ---
 
-Imaginemos a Pedro Salinas sentado en la costa, viendo la lluvia caer sobre el mar. En la manga guarda una mancha de tinta. Es la prueba de que su amor fue real, de que existió, de que estuvo ahí. Y, quizá, de que ella leyó, escuchó y sintió sus palabras. Es una mancha de tinta contra el olvido.
+Imaginemos a Pedro Salinas sentado en la costa, viendo la lluvia caer sobre el mar. En la manga guarda una mancha de tinta. Es la prueba de que su amor fue real, de que existió, de que estuvo ahí. Y, quizá, de que ella leyó, escuchó y sintió sus palabras. **Es una mancha de tinta contra el olvido.**
 
-En el verano de 1932, el catedrático madrileño conoció a Katherine Reding, una profesora estadounidense que asistía a sus clases en Madrid. De aquel amor secreto, intenso y, luego, perdido nació *La voz a ti debida* (1933). Es un libro que responde a un miedo tan viejo como el hombre: el miedo al olvido.
+En el verano de 1932, el catedrático madrileño conoció a Katherine Reding, una profesora estadounidense que asistía a sus clases en Madrid. De aquel amor secreto, intenso y, luego, perdido nació *La voz a ti debida* (1933). Es un libro que responde a **un miedo tan viejo como el hombre: el miedo al olvido**.
 
 ## Por qué escapar de la angustia con un «tú y yo»
 
@@ -23,7 +23,7 @@ El poeta se siente solo. En otras palabras, solo se siente a sí mismo y, por ta
 
 Ese conjunto de dudas es la cárcel del poeta. Sin embargo, es esa misma angustia la que da sentido a su obra. Está atrapado dentro de sí mismo y no puede ver nada más que a sí mismo.
 
-Por eso necesita salir del anónimo. No se acerca al mundo con odiseas ni epopeyas. No se acerca al amor con «islas, palacios, torres». No. Él se siente vivir en dos pronombres: tú y yo. Él vive en los pronombres. Pero ¿cómo va a entender un mundo tan complejo con las palabras más simples del idioma?
+Por eso necesita salir del anónimo. No se acerca al mundo con odiseas ni epopeyas. No se acerca al amor con «islas, palacios, torres». No. **Él se siente vivir en dos pronombres: tú y yo.** Él vive en los pronombres. Pero ¿cómo va a entender un mundo tan complejo con las palabras más simples del idioma?
 
 ## «Cuando tú me elegiste»
 
@@ -46,7 +46,7 @@ Cuando ella le dijo que sí, que era a él a quien quería, el poeta comenzó a 
 
 Podríamos pensar que es un proceso biológico. En el verano de 1932, Salinas tiene cuarenta años, una esposa y dos hijos. Entonces aparece una mujer extranjera y brillante que lo escucha como nadie. Que le presta atención. Que lee sus poemas. Él cae rendido ante ella. Parecería una crisis de los cuarenta de manual. Pero si fuera solo deseo, cabría esperar un catálogo de su cuerpo, y Salinas apenas la describe. Lo que le obsesiona son dos pronombres. La debe de amar por otra cosa.
 
-Quizá la respuesta sea Dios: el misticismo de la tradición hispánica. Salinas escribe como un místico. Santa Teresa vivía «sin vivir en mí». San Juan de la Cruz subía a lo más alto para perderse y quedarse «no sabiendo». El poeta también sube. También se pierde. También borra el mundo para entrar en otro. Pero hay una diferencia: arriba no le espera Dios. Le espera ella. Y, si ella se va, solo le espera la nada.
+Quizá la respuesta sea Dios: el misticismo de la tradición hispánica. Salinas escribe como un místico. Santa Teresa vivía «sin vivir en mí». San Juan de la Cruz subía a lo más alto para perderse y quedarse «no sabiendo». El poeta también sube. También se pierde. También borra el mundo para entrar en otro. Pero hay una diferencia: **arriba no le espera Dios. Le espera ella.** Y, si ella se va, solo le espera la nada.
 
 La tercera respuesta es la propia poesía. Quizá Salinas no amaba: quizá solo escribía. Quizá ella fue la excusa para el verso perfecto, la musa que todo poeta persigue. Pero los poemas no tocan la piel. No eligen a nadie. No dicen «tú». Los poemas perduran, y las musas también, pero ninguno contesta. Y el poeta necesita que alguien le diga «tú».
 
@@ -82,7 +82,7 @@ Salinas amó a la mujer de carne y hueso: la buscó, le escribió, la esperó. P
 
 El poeta llegó a lo más alto. Pero no le sirvió de nada.
 
-Katherine volvió a América al acabar el verano. En 1936, la guerra empujó a Salinas al exilio en Estados Unidos. Él siguió escribiéndole durante años. Murió en Boston en 1951. A la mujer de carne y hueso la perdió. A la de papel, no.
+Katherine volvió a América al acabar el verano. En 1936, la guerra empujó a Salinas al exilio en Estados Unidos. Él siguió escribiéndole durante años. Murió en Boston en 1951. **A la mujer de carne y hueso la perdió. A la de papel, no.**
 
 > Posesión tú me dabas  
 > de mí, al dárteme tú.
@@ -105,7 +105,7 @@ Tú también tienes una persona de papel. Es ese amor que ya no está. Que se fu
 
 Y vives rodeado de espejos que te impiden olvidarla. La pantalla te devuelve sus fotos. Te devuelve cabelleras rubias, rizadas, morenas y lisas. Te devuelve canciones de *The Beatles* o *Frank Sinatra*. Te devuelve tu propio reflejo disfrazado de una persona de papel.
 
-No echas de menos solo a esa persona. Echas de menos a quien eras cuando te miraba. Fuiste un «yo» para alguien. Te sentiste vivido. ¿Cómo vivir sin que ella te diga cómo?
+No echas de menos solo a esa persona. **Echas de menos a quien eras cuando te miraba.** Fuiste un «yo» para alguien. Te sentiste vivido. ¿Cómo vivir sin que ella te diga cómo?
 
 Ese recuerdo es tu mancha de tinta: la prueba de que exististe. Pero la persona de papel no te va a querer. Los recuerdos no aman. Aman las personas. Aman las personas cuando te dicen: «sí, soy yo». Cuando te preguntan: «¿tú me quieres?». Y tú respondes, sin miedo: «sí, yo te quiero a ti».
 

@@ -13,7 +13,7 @@ imagenFoco: "60% 45%"
 
 Esto no es un artículo decente, ni pretende serlo. Es, más bien, una aglomeración de pensamientos que han terminado encontrando su sitio sobre el papel. De todas esas cosas que escribimos porque no nos atrevemos a decir. Aunque, siendo sinceros, ni siquiera esto refleja fielmente lo que pienso. Es una versión corregida, editada y, en cierto modo, censurada. Porque de todo aquello que no encuentro la valentía de pronunciar y, por tanto, escribo, también elimino las palabras que solo me atrevería a decir en persona.
 
-Hay algo particularmente intimidante en una hoja en blanco. No importa cuántas veces hayamos escrito antes, qué tan abundante sea nuestro léxico o cuántas historias llevemos dentro: siempre existe un instante en el que el papel parece convertirse en espejo. Nos devuelve una mirada, pero no dice nada. Sin embargo, pocas cosas nos hacen sentir tan expuestos, tan desnudos.
+Hay algo particularmente intimidante en una hoja en blanco. No importa cuántas veces hayamos escrito antes, qué tan abundante sea nuestro léxico o cuántas historias llevemos dentro: siempre existe un instante en el que **el papel parece convertirse en espejo**. Nos devuelve una mirada, pero no dice nada. Sin embargo, pocas cosas nos hacen sentir tan expuestos, tan desnudos.
 
 Pero ¿escribir es realmente un acto de valentía? ¿O es, en realidad, una forma bastante sofisticada de esconderse?
 
@@ -21,15 +21,19 @@ Hay sentimientos que necesitan ser comprendidos antes de ser compartidos. Y, par
 
 Pensemos en todas esas cosas que alguna vez hemos querido decir y no hemos dicho. Una declaración de amor, una disculpa, una despedida, una verdad que lleva demasiado tiempo esperando salir. Hay conversaciones que ensayamos durante semanas, incluso meses. Imaginamos las palabras exactas, las posibles respuestas, los silencios que vendrán después. Construimos diálogos enteros en nuestra cabeza y, cuando por fin tenemos delante a la persona a la que van dirigidos, terminamos hablando del tiempo, del trabajo o de cualquier otra cosa.
 
+## Lo que no nos atrevemos a decir
+
 ¿Por qué nos cuesta tanto decir determinadas cosas?
 
 Hablar tiene algo de salto al vacío. No hay botón de borrar, no podemos recuperar una frase una vez dicha ni anticipar con exactitud lo que sucederá después. La otra persona está ahí, con sus ojos, sus gestos y sus silencios. Puede interrumpirnos, sorprendernos, decepcionarnos o responder de una manera que nunca habíamos contemplado. Y nosotros tendremos que permanecer delante, sosteniendo lo que acabamos de decir.
 
-La voz, además, tiene una particularidad distinta del papel: nos delata. Podemos intentar disimular, preparar un discurso o aparentar tranquilidad, pero no siempre conseguimos que la voz acompañe nuestras intenciones. Un cambio de tono, un silencio incómodo o un gesto involuntario pueden desvelar mucho más de lo que hubiésemos querido contar. Por ejemplo, todos hemos presenciado cómo alguien es incapaz de terminar una frase sin romperse. Incluso hemos sido nosotros quienes han necesitado de los puntos suspensivos y el silencio para no derrumbarse.
+**La voz, además, tiene una particularidad distinta del papel: nos delata.** Podemos intentar disimular, preparar un discurso o aparentar tranquilidad, pero no siempre conseguimos que la voz acompañe nuestras intenciones. Un cambio de tono, un silencio incómodo o un gesto involuntario pueden desvelar mucho más de lo que hubiésemos querido contar. Por ejemplo, todos hemos presenciado cómo alguien es incapaz de terminar una frase sin romperse. Incluso hemos sido nosotros quienes han necesitado de los puntos suspensivos y el silencio para no derrumbarse.
 
 Hablar de lo que verdaderamente importa requiere valor. No porque las palabras sean difíciles de encontrar, sino porque pronunciarlas significa aceptar que alguien más tendrá que hacer algo con ellas, aunque sea incluso ignorarlas. Y esto último no es exclusivo de las palabras habladas; también podemos escribir una confesión que nunca llegue a leerse, una disculpa que no encuentre respuesta o una despedida que nadie reciba.
 
 Pero ¿acaso escribir no implica un riesgo parecido?
+
+## El papel como refugio
 
 Frente al papel no hay nadie que nos interrumpa. Podemos detenernos, empezar de nuevo, cambiar una palabra veinte veces y eliminar todo aquello que nos haga sentir demasiado expuestos. Tenemos tiempo para construir una versión de nosotros mismos que parezca más serena, más inteligente o menos vulnerable. En ese sentido, escribir parece ofrecernos una ventaja considerable: podemos decidir cómo queremos mostrarnos. Y ahí reside precisamente su contradicción.
 
@@ -41,7 +45,7 @@ Hay palabras que, al intentar pronunciarlas, se quedan atrapadas en algún lugar
 
 Y, sin embargo, escribir es útil para no llorar al hablar, pero terminamos llorando precisamente porque estamos escribiendo. La distancia que buscábamos desaparece y aquello que parecía más sencillo de expresar acaba resultando igual de difícil.
 
-Escribir es una forma de hablar a ciegas. Cuando pronunciamos algo, podemos observar inmediatamente qué efecto produce. Cuando lo dejamos por escrito, lo entregamos a un futuro que no controlamos.
+**Escribir es una forma de hablar a ciegas.** Cuando pronunciamos algo, podemos observar inmediatamente qué efecto produce. Cuando lo dejamos por escrito, lo entregamos a un futuro que no controlamos.
 
 No sabemos quién lo leerá, en qué momento lo hará, qué entenderá ni qué sentirá.
 
@@ -51,9 +55,11 @@ Hay algo especialmente vulnerable en dejar una parte de nosotros en un lugar al 
 
 ¿No requiere también valor enfrentarse a esa incertidumbre?
 
+## ¿Escritores cobardes?
+
 Aunque, pensándolo bien, tal vez aquí aparezca una de las mayores contradicciones de la escritura. ¿Cuántas veces hemos escrito algo que nunca hemos enviado? ¿Cuántas cartas permanecen guardadas en cajones, cuántos mensajes se han borrado antes de llegar a su destinatario, cuántas confesiones han encontrado su final en una papelera? Es posible escribir con una sinceridad extraordinaria y, al mismo tiempo, no tener ninguna intención de que alguien llegue a conocernos a través de esas palabras.
 
-Posiblemente los escritores sean, en cierto modo, unos cobardes. Personas que han encontrado en el papel un lugar donde atreverse a decir aquello que no se atreven a decir. Personas que prefieren la distancia de una página a la incertidumbre de unos ojos. Que necesitan el tiempo que ofrece la escritura para construir una versión de sí mismas que no tiemble tanto.
+**Posiblemente los escritores sean, en cierto modo, unos cobardes.** Personas que han encontrado en el papel un lugar donde atreverse a decir aquello que no se atreven a decir. Personas que prefieren la distancia de una página a la incertidumbre de unos ojos. Que necesitan el tiempo que ofrece la escritura para construir una versión de sí mismas que no tiemble tanto.
 
 Pero ¿es justo llamar cobardía a eso?
 
@@ -63,7 +69,9 @@ Además, tampoco deberíamos idealizar la comunicación oral. Hablar cara a cara
 
 La facilidad para hablar no es necesariamente una prueba de coraje. Del mismo modo, la capacidad de llenar páginas tampoco convierte a nadie en una persona especialmente valiente.
 
-A menudo, la exposición se confunde con la vulnerabilidad. Mostrarse no siempre significa dejarse conocer. Podemos hablar de nuestros sentimientos sin permitir que nadie se acerque realmente a ellos. Podemos escribir páginas enteras sobre nosotros mismos y, aun así, evitar cuidadosamente aquello que más nos cuesta reconocer. Hay quien habla para no tener que escuchar y quien escribe para no tener que ser leído.
+A menudo, la exposición se confunde con la vulnerabilidad. Mostrarse no siempre significa dejarse conocer. Podemos hablar de nuestros sentimientos sin permitir que nadie se acerque realmente a ellos. Podemos escribir páginas enteras sobre nosotros mismos y, aun así, evitar cuidadosamente aquello que más nos cuesta reconocer. **Hay quien habla para no tener que escuchar y quien escribe para no tener que ser leído.**
+
+## Dónde está la valentía
 
 Entonces, ¿dónde está exactamente la valentía?
 

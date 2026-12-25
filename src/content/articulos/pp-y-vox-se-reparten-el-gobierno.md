@@ -11,7 +11,7 @@ imagenPie: "León de bronce del Congreso de los Diputados, obra de Ponciano Ponz
 imagenFoco: "48% 40%"
 ---
 
-Mañana, día 23 de diciembre, se constituyen las Cortes Generales de la XVI legislatura de la democracia española. El Partido Popular y VOX serán los dos grupos parlamentarios que formarán parte de estas y los que estarán a cargo de los 22 ministerios. A la hora de repartirse los ministerios, el Partido Popular deberá ceder 4 a sus socios de gobierno.
+Mañana, día 23 de diciembre, se constituyen las Cortes Generales de la XVI legislatura de la democracia española. El Partido Popular y VOX serán los dos grupos parlamentarios que formarán parte de estas y los que estarán a cargo de los 22 ministerios. A la hora de repartirse los ministerios, **el Partido Popular deberá ceder 4 a sus socios de gobierno**.
 
 Conociendo este contexto, podemos deducir un par de cuestiones fundamentales para el desarrollo de esta legislatura, ¿qué espera cada contraparte en esta repartición de ministerios? ¿Qué podemos esperar de estas negociaciones?
 
@@ -19,7 +19,7 @@ Conociendo este contexto, podemos deducir un par de cuestiones fundamentales par
 
 Antes de empezar a teorizar el reparto, cabe aclarar una cosa: la próxima legislatura no se plantea como una de 22 ministerios, sino como una de 14 o 15 (las conocidas tijeras del gobierno).
 
-No podemos afirmar con total seguridad cuáles serán esos 7-8 ministerios que desaparecerán, sin embargo, ya sabemos de dos de ellos. En esta legislatura sabemos que los departamentos de igualdad y vivienda dejarán de existir. Esto no quiere decir que no sean puntos prioritarios para este gobierno ni que sus competencias vayan a dejar de existir. La tijera del gobierno propone que estas mismas competencias se integren en departamentos ya existentes.
+No podemos afirmar con total seguridad cuáles serán esos 7-8 ministerios que desaparecerán, sin embargo, ya sabemos de dos de ellos. En esta legislatura sabemos que los departamentos de **igualdad y vivienda dejarán de existir**. Esto no quiere decir que no sean puntos prioritarios para este gobierno ni que sus competencias vayan a dejar de existir. La tijera del gobierno propone que estas mismas competencias se integren en departamentos ya existentes.
 
 Por todo lo previamente expuesto, cabe resaltar que, pese a que la repartición se vaya a dar con 22 ministerios, no es lo que debemos esperar a lo largo de la legislatura.
 
@@ -41,7 +41,7 @@ A cambio de entrar en el gobierno, las exigencias de VOX probablemente se basar�
 
 No conocemos exactamente de qué manera se va a dar esta remigración ni si es plausible a nivel legal teniendo en cuenta la Constitución Española y los tratados supranacionales que regulan los derechos humanos de las personas.
 
-Es en esta remigración donde encontramos el mayor punto de choque entre las dos fuerzas políticas que conformarán el gobierno a lo largo de estas legislaturas. VOX propone deportaciones y remigraciones masivas de aquellos inmigrantes que permanezcan en España en situación ilegal, que no contribuyan o vivan de subsidios públicos (facilitándoles la devolución a su país), quienes cometan delitos graves o reiteren delitos leves, y quienes «traten de imponer costumbres ajenas a nuestro modo de vida» o incompatibles con la dignidad de las mujeres. Finalmente, proponen la expulsión inmediata de los «invasores» de Ceuta. (Fuente: Programa Electoral de VOX)
+Es en esta remigración donde encontramos **el mayor punto de choque entre las dos fuerzas políticas** que conformarán el gobierno a lo largo de estas legislaturas. VOX propone deportaciones y remigraciones masivas de aquellos inmigrantes que permanezcan en España en situación ilegal, que no contribuyan o vivan de subsidios públicos (facilitándoles la devolución a su país), quienes cometan delitos graves o reiteren delitos leves, y quienes «traten de imponer costumbres ajenas a nuestro modo de vida» o incompatibles con la dignidad de las mujeres. Finalmente, proponen la expulsión inmediata de los «invasores» de Ceuta. (Fuente: Programa Electoral de VOX)
 
 La Ley Orgánica 4/2000 ya permite expulsar por estancia irregular y por condena por delito doloso castigado con más de un año de prisión. Los residentes de larga duración tienen protección reforzada. Lo más novedoso sería, por tanto, usar como criterio la falta de contribución o la conducta cultural, lo que exigiría cambios legales. La expulsión sólo se aplica a extranjeros, y el art. 11.2 de la Constitución impide privar de su nacionalidad a los españoles de origen.
 

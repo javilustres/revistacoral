@@ -13,7 +13,7 @@ imagenPie: "Vincent van Gogh, Trigal con cuervos (1890). Museo Van Gogh, Ámster
 
 El calor de la noche de verano interrumpió mi sueño.
 
-Al abrir los ojos, me di un susto tremendo: vi que había alguien sentado en el borde de mi cama. Era una mujer de aspecto elegante, aunque algo desaliñado, que leía con el ceño fruncido el libro que yo había dejado sobre la mesita de noche: *El peligro de estar cuerda*, de Rosa Montero. No parecía una amenaza, de hecho parecía confundida.
+Al abrir los ojos, me di un susto tremendo: **vi que había alguien sentado en el borde de mi cama**. Era una mujer de aspecto elegante, aunque algo desaliñado, que leía con el ceño fruncido el libro que yo había dejado sobre la mesita de noche: *El peligro de estar cuerda*, de Rosa Montero. No parecía una amenaza, de hecho parecía confundida.
 
 —¿Estás buscando algo? —pregunté, todavía medio dormida.
 
@@ -33,6 +33,8 @@ Miré alrededor. No estaba segura de que mi habitación pudiera considerarse un 
 
 No supe si se refería a sus pensamientos o a las personas que, de vez en cuando, debían de aparecer por allí. Cerró el libro, pero dejó un dedo entre las páginas para no perder el sitio.
 
+## Una habitación propia
+
 —¿Lees mucho?
 
 —Cuando tengo tiempo. —Pensé que cada vez leía menos, apenas tenía tiempo y aunque siempre intentaba cultivar mi intelecto o imaginación antes de dormir, en la mayoría de casos Morfeo acababa ganando.
@@ -41,7 +43,7 @@ No supe si se refería a sus pensamientos o a las personas que, de vez en cuando
 
 —¿Y ese qué tal? —pregunté, señalando el libro.
 
-—Dice que estar cuerda es peligroso. Lo difícil es saber quién decide qué es estar cuerda.
+—Dice que estar cuerda es peligroso. **Lo difícil es saber quién decide qué es estar cuerda.**
 
 —Supongo que la gente normal.
 
@@ -52,6 +54,8 @@ Se puso el libro bajo el brazo y se acercó a la ventana. Me habló de lo difíc
 Mientras pensaba en ello, Vir (a esas alturas ya había decidido llamarla así, y no pareció importarle) se dirigió hacia la puerta.
 
 —¿No vienes? Creo que hay alguien discutiendo abajo.
+
+## Newton y Tesla, frente a la cafetera
 
 Bajamos juntas. En la cocina había dos hombres frente a la cafetera. Uno gesticulaba con tanta energía que estuvo a punto de tirar una taza. El otro permanecía sentado, con una expresión de paciencia agotada.
 
@@ -87,7 +91,9 @@ Un golpe seco sobre la mesa me hizo dar un respingo. Newton había conseguido qu
 
 Newton cogió la servilleta, tachó una flecha y dibujó otra en sentido contrario. Tesla la miró durante un buen rato. Luego, sin decir nada, abrió la cafetera, movió algo por dentro y apretó el botón. Las dos lucecitas se quedaron fijas y la cocina se llenó de olor a café.
 
-Ninguno de los dos lo habría conseguido solo. Eso no significa que cualquier pensamiento extravagante sea una genialidad. Ni que la razón sea un obstáculo para crear. De hecho, Newton parecía bastante necesario en aquella cocina, aunque Tesla no estuviera dispuesto a reconocerlo.
+**Ninguno de los dos lo habría conseguido solo.** Eso no significa que cualquier pensamiento extravagante sea una genialidad. Ni que la razón sea un obstáculo para crear. De hecho, Newton parecía bastante necesario en aquella cocina, aunque Tesla no estuviera dispuesto a reconocerlo.
+
+## Van Gogh en el jardín
 
 Decidí que ya había tenido suficiente ciencia y salí al jardín con Vir. Pensé que el aire fresco lo devolvería todo a la normalidad. No fue así. Culpé, como siempre, a mi vecino y al olor extraño de sus plantas. Según él, eran exóticas. Según yo, llevaba demasiados meses cultivándolas.
 
@@ -111,11 +117,13 @@ Vir sonrió sin decir nada. Yo me quedé mirando el cuadro. No supe qué respond
 
 Aquel cielo no se parecía al mío, pero me gustaba más. Luego pensé en lo que sabía de él: la oreja, el sanatorio, los cuadros que casi nadie quiso comprarle en vida. Me dio vergüenza admirar tanto aquel amarillo y acordarme tan poco del resto.
 
-—No te pongas romántica —me dijo Vir en voz baja—. Sufrir no convierte a nadie en artista. Y ser artista tampoco hace que el sufrimiento resulte menos doloroso. Créeme.
+—No te pongas romántica —me dijo Vir en voz baja—. **Sufrir no convierte a nadie en artista.** Y ser artista tampoco hace que el sufrimiento resulte menos doloroso. Créeme.
 
 Lo dijo mirando a Van Gogh, pero creo que hablaba de ella misma.
 
 Van Gogh volvió a su cuadro. Yo me quedé un rato observándolo, hasta que un ruido ensordecedor que venía del interior de la casa me hizo dar un salto.
+
+## Beethoven en la buhardilla
 
 Subimos las escaleras siguiendo el estruendo. Venía de la buhardilla. Al abrir la puerta encontré a un hombre sentado ante el viejo piano, se lo iban a llevar por la mañana. Había apartado la sábana y tocaba con una fuerza que parecía impropia de aquel instrumento. Era Beethoven. Lo supe antes de verle la cara: nadie más le habría sacado aquel sonido a un piano tan desafinado.
 
@@ -135,7 +143,7 @@ Sonrió ligeramente y volvió a colocar las manos sobre el teclado.
 
 Me pregunté qué debía de suceder dentro de una persona capaz de seguir escuchando música cuando el mundo exterior empezaba a apagarse.
 
-—Ahí tienes su habitación propia —dijo Ginny—. Cuando la realidad no resulta suficiente, uno se construye un espacio propio. No para escapar de ella, sino para encontrar una manera de habitarla.
+—Ahí tienes su habitación propia —dijo Ginny—. Cuando la realidad no resulta suficiente, **uno se construye un espacio propio**. **No para escapar de ella, sino para encontrar una manera de habitarla.**
 
 Beethoven comenzó a tocar otra vez. La música llenó la buhardilla y se extendió por toda la casa. Por un momento me pareció escuchar también las voces de Newton y Tesla y los silbidos cantores de Van Gogh al pintar. Todos seguían allí, cada uno ocupado en su propio mundo. Me senté en el suelo, con la espalda contra la pared. Vir se sentó a mi lado y volvió a abrir el libro. No sé en qué momento me quedé dormida.
 

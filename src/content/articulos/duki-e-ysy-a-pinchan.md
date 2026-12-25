@@ -20,13 +20,13 @@ Las expectativas no eran las mismas. Con Duki había más *hype*: había contado
 
 ## Duki: *A Veces Solo Me Divierto*
 
-El 5 de noviembre salió el mixtape de Duki. Del rock prometido, nada: es un recopilatorio de canciones de trap de este año.
+El 5 de noviembre salió el mixtape de Duki. **Del rock prometido, nada**: es un recopilatorio de canciones de trap de este año.
 
 Arranca fuerte. *Sudaca* abre con un beat pesado de trompetas, la fórmula de la casa; ya la usó en *5202* y en *Ameri*. Con Pablo Chill-e y Lucho SSJ, que volverán a salir más adelante, es una canción cumplidora que anuncia un mixtape cumplidor: algo para dar de comer a los fans.
 
 Pasada la intro, el nivel se desploma y el entretenimiento con él. La vuelta de los «hitboys» decepciona. Lucho SSJ y Salastkbron juntos en la misma canción, una y otra vez, cansan. Duki está muy lejos de su mejor forma. Y los experimentos con bachata y corridos tumbados no casan del todo.
 
-Lo que sostiene el disco es el Salas. Aparece en casi la mitad de las canciones y en la mayoría rescata a Duki. Eso sí: hay momentos en que no sabes si canta él o Lucho.
+**Lo que sostiene el disco es el Salas.** Aparece en casi la mitad de las canciones y en la mayoría rescata a Duki. Eso sí: hay momentos en que no sabes si canta él o Lucho.
 
 La infravalorada es *Diabla Soy Tu Fanático*. Neo no está a la altura de su leyenda (tampoco lo estará luego en *Fumo y Espero*), pero Duki recupera con nostalgia el «ricardo» y a mí me gustó. Como punto más bajo encontramos *Madara*: una canción sin sustancia en el beat, un flow aburrido y unas letras que, con todo lo anterior, no hay manera de disfrutar.
 
@@ -45,7 +45,7 @@ En la otra cara de la moneda está el gran Alejo, Ysy A. Leyenda viva de la esce
 
 Tenía pocas expectativas con los dos proyectos. Aun así, escuchar este nada más salir, a primera hora de la mañana, fue una tortura.
 
-Un álbum con once canciones y ni una memorable. Ni una. No son horribles; solo son del montón, y muy aburridas. De este disco se puede salvar algún beat suelto (pero que si me preguntan, no recuerdo) y *PARA MÍ NO ES*, la mejor del disco. La colaboración con Duki es mala: Mauro sorprende para mal, tambaleándose por el beat.
+**Un álbum con once canciones y ni una memorable.** Ni una. No son horribles; solo son del montón, y muy aburridas. De este disco se puede salvar algún beat suelto (pero que si me preguntan, no recuerdo) y *PARA MÍ NO ES*, la mejor del disco. La colaboración con Duki es mala: Mauro sorprende para mal, tambaleándose por el beat.
 
 La segunda escucha, días después, mejoró algo. Pero siguió siendo plano. Parece como si hubiese querido sacar un deluxe de *TRAP DE VERDAD* pero mal.
 
@@ -62,7 +62,7 @@ Poco más que decir. Para mí es el peor disco de la carrera de Ysy A, por debaj
 
 ## Horas bajas
 
-El mainstream argentino está en horas bajas. Los artistas que en su momento estaban en la cima hoy o están desaparecidos o sacando muy malos temas.
+**El mainstream argentino está en horas bajas.** Los artistas que en su momento estaban en la cima hoy o están desaparecidos o sacando muy malos temas.
 
 No solo hablo de las leyendas del Quinto como Modo Diablo u otros, sino que también incluyo a Los Del Espacio como Tiago PZK, Rusherking, Lit Killah, etc. Sus números no son los que eran, el hype se ha esfumado y ellos, también.
 

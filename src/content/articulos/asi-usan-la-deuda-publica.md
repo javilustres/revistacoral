@@ -21,9 +21,9 @@ Ahora, con todo esto planteado, la pregunta es la siguiente: ¿existe algún má
 
 El límite no solo existe, sino que además está fijado para toda la Unión Europea. Un 7 de febrero de 1992, los máximos dirigentes de Europa se juntaron en Maastricht, Países Bajos, para firmar un tratado que cambiaría la historia: el Tratado de Maastricht o Tratado de la Unión Europea. Fue en este tratado en el cual se estableció un límite máximo en la deuda que las administraciones públicas podían acumular en total para un Estado miembro de la UE. Este límite era del 60 % del PIB.
 
-No obstante, lo más curioso de este dato no es ni cuándo se fija ni quién lo fija ni de cuándo es. Lo más curioso de este dato es quién en la UE lo cumple. Según los datos más recientes de Eurostat, solo 14 de 27 países cumplen con este criterio, situándose la media de deuda pública en un 82,9 % del PIB.
+No obstante, lo más curioso de este dato no es ni cuándo se fija ni quién lo fija ni de cuándo es. Lo más curioso de este dato es quién en la UE lo cumple. Según los datos más recientes de Eurostat, **solo 14 de 27 países cumplen con este criterio**, situándose la media de deuda pública en un 82,9 % del PIB.
 
-No son pocos los países alrededor del globo cuya deuda supera este baremo de la UE. Estados Unidos, por ejemplo, cuenta con una deuda del 124,38 % de su PIB y España, un 100,26 % de su PIB (fuente de ambos datos: datosmacro.com).
+No son pocos los países alrededor del globo cuya deuda supera este baremo de la UE. Estados Unidos, por ejemplo, cuenta con una deuda del 124,38 % de su PIB y **España, un 100,26 % de su PIB** (fuente de ambos datos: datosmacro.com).
 
 Viendo que son economías importantes y endeudadas, podemos entender que una deuda bien usada no tiene por qué impedir ser una economía grande. Cuando la deuda pública se usa bien en innovación, en bienestar, en educación… puede convertir las economías con potencial en economías reales y actuales. De hecho, tanto es así que, de las diez mayores economías del mundo según el FMI, solo Rusia (16,6 %) cumple con este baremo.
 
@@ -49,7 +49,7 @@ Es de este procedimiento del que nace la conocida frase «los bancos centrales t
 
 Hyman Minsky (1919-1996) era un economista estadounidense, graduado en Chicago y doctorado en Harvard, que define la hipótesis de la inestabilidad financiera. Antes de entrar en materia, deberemos entender que los bancos y empresas financieras no son meros intermediarios entre partes de un contrato, sino entidades creadoras de crédito. Al poder crear crédito, cambian las normas del juego completamente, dado que no se limitan a trasladar un ahorro preexistente de un prestamista a un prestatario, sino que generan simultáneamente un activo (el préstamo) y un pasivo (el depósito) en su balance al poder conceder financiación.
 
-Esto, que sobre el papel es muy interesante, nos deja una situación preocupante: el crédito puede crecer mucho más rápido que la economía que tiene que devolverlo. Es aquí donde aparece el momento de Minsky, el punto álgido de la economía minskyana: aquel en el que familias, empresas y bancos se han endeudado tanto que ya no pueden pagar y tienen que vender a toda prisa. Cuando el crédito llega a este punto, la economía se vuelve inestable (lo que conocemos como una burbuja) y, por lo tanto, el riesgo de crisis aumenta exponencialmente. Basta una subida de tipos de interés, un frenazo en los ingresos o una pequeña caída en el precio de los activos para que refinanciar o pagar resulte difícil.
+Esto, que sobre el papel es muy interesante, nos deja una situación preocupante: **el crédito puede crecer mucho más rápido que la economía que tiene que devolverlo**. Es aquí donde aparece el momento de Minsky, el punto álgido de la economía minskyana: aquel en el que familias, empresas y bancos se han endeudado tanto que ya no pueden pagar y tienen que vender a toda prisa. Cuando el crédito llega a este punto, la economía se vuelve inestable (lo que conocemos como una burbuja) y, por lo tanto, el riesgo de crisis aumenta exponencialmente. Basta una subida de tipos de interés, un frenazo en los ingresos o una pequeña caída en el precio de los activos para que refinanciar o pagar resulte difícil.
 
 Un ejemplo claro de esto fue la crisis de 2008, donde la financiarización del sistema (creciente peso del sector financiero en la economía), los apalancamientos inasumibles y el crecimiento de la deuda hicieron que los impagos y otros detonantes se extendiesen significativamente por todo el mundo.
 
@@ -57,6 +57,6 @@ Un ejemplo claro de esto fue la crisis de 2008, donde la financiarización del s
 
 La deuda puede ser la mejor arma de un Estado. Gracias a ella, los avances se pueden dar de una manera mucho más rápida y el presupuesto de los Estados para mantener y desarrollar el estado del bienestar aumenta. No obstante, una deuda excesiva y mal utilizada puede convertir un sistema próspero en uno inestable y peligroso.
 
-En conclusión, la deuda es lo más parecido en la economía a un martillo. Puede arreglar un país, o machacarlo.
+En conclusión, la deuda es lo más parecido en la economía a un martillo. **Puede arreglar un país, o machacarlo.**
 
 **Fuentes:** datosmacro.com (deuda de España y Estados Unidos); Eurostat (deuda de los países de la UE); FMI, *World Economic Outlook*, 2025 (deuda de Rusia y lista de las mayores economías).

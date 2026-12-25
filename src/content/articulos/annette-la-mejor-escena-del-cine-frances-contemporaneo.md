@@ -11,7 +11,7 @@ imagenAlt: "Fotograma de Annette: el reparto, de rodillas en una calle de noche.
 imagenPie: "Annette (Leos Carax, 2021)."
 ---
 
-Imagine usted que, un verano de 2021, decide ir al cine, observa la cartelera y se decanta por la película francesa con el cartel que le evoca el sentimiento de lo sublime. Ha entrado en la sala y, sin saberlo, está a punto de presenciar la *Annette* de Leos Carax. Se sienta y lo primero que le escupen aquellos altavoces tridimensionales Dolby Atmos es que debe prepararse para «la función»: ya es consciente de que la experiencia que vivirá durante las próximas dos horas y veinte minutos no es una al uso. Más bien se trata de un teatrillo, un cuento de hadas que se toma con mucho cachondeo el asunto; sin embargo, nada de lo que haya sido capaz de imaginar lo habrá preparado para los dos minutos y cuarenta y dos segundos que dura la mejor escena del cine francés contemporáneo.
+Imagine usted que, un verano de 2021, decide ir al cine, observa la cartelera y se decanta por la película francesa con el cartel que le evoca el sentimiento de lo sublime. Ha entrado en la sala y, sin saberlo, está a punto de presenciar la *Annette* de Leos Carax. Se sienta y lo primero que le escupen aquellos altavoces tridimensionales Dolby Atmos es que debe prepararse para «la función»: ya es consciente de que la experiencia que vivirá durante las próximas dos horas y veinte minutos no es una al uso. Más bien se trata de un teatrillo, un cuento de hadas que se toma con mucho cachondeo el asunto; sin embargo, nada de lo que haya sido capaz de imaginar lo habrá preparado para los **dos minutos y cuarenta y dos segundos** que dura la mejor escena del cine francés contemporáneo.
 
 > El musical es una cosa y *Annette* es otra. Obviamente, *Annette* es una prima extraña del musical. Sabía desde el principio que Leos Carax no quería pensar en *Annette* como un musical, en la idea clásica que tenemos del género, sino más bien como una comedia dramática musical. Se puede pensar que la película es mucho más dura en comparación con musicales recientes como *La La Land*, hay un gran contraste entre esos dos.
 >
@@ -46,7 +46,7 @@ La narración simultánea es quizá el elemento más evidente y, por ello, el m�
 
 Mi sección favorita del análisis se trata de la musicalidad del diálogo: sus intervenciones se sienten condicionadas por la composición musical. Cuando la orquesta adquiere protagonismo, el director interrumpe sus palabras para dar prioridad a esta.
 
-La música no funciona como mero acompañamiento, sino como un elemento que condiciona la propia estructura narrativa. La secuencia invierte la relación habitual entre imagen y sonido a la que estamos acostumbrados: la imagen se ve obligada a coreografiarse alrededor de la música, y no al revés, es un acto bellísimo.
+La música no funciona como mero acompañamiento, sino como un elemento que condiciona la propia estructura narrativa. La secuencia invierte la relación habitual entre imagen y sonido a la que estamos acostumbrados: **la imagen se ve obligada a coreografiarse alrededor de la música, y no al revés**, es un acto bellísimo.
 
 ## «¡Motor, Raoul!»
 
@@ -54,10 +54,10 @@ La música no funciona como mero acompañamiento, sino como un elemento que cond
 >
 > — Simon Helberg, para *Slashfilm*
 
-La secuencia está constituida por un plano secuencia en el que la cámara baila alrededor del director de orquesta, construyendo una triangulación entre el propio conductor, la orquesta y el espectador. Desde una perspectiva técnica, el movimiento de la cámara es un bellísimo milagro: se desplaza con rebosante elegancia, siguiendo el ritmo de la música y dando pie a una danza con el director.
+La secuencia está constituida por un plano secuencia en el que **la cámara baila alrededor del director de orquesta**, construyendo una triangulación entre el propio conductor, la orquesta y el espectador. Desde una perspectiva técnica, el movimiento de la cámara es un bellísimo milagro: se desplaza con rebosante elegancia, siguiendo el ritmo de la música y dando pie a una danza con el director.
 
 Por instantes, piensas que el dispositivo ha cobrado conciencia propia y la está aprovechando para retratar los sentimientos del anónimo director de orquesta. Responde a los cambios en la partitura y al monólogo que este recita; sin embargo, cuando el director calla para centrarse en la música, el silencio no actúa como una interrupción, sino como una extensión de su lenguaje cuando siente que lo que debe expresar escapa a su capacidad de articular palabra.
 
-Tal fue el titánico esfuerzo, que el propio diseñador de sonido explicó que la toma costó 24 intentos para realmente convencer a Carax.
+Tal fue el titánico esfuerzo, que el propio diseñador de sonido explicó que **la toma costó 24 intentos** para realmente convencer a Carax.
 
 *Annette* es el sexto y último largometraje del visionario autor francés Leos Carax. Inauguró la 74.ª edición del Festival de Cannes el 6 de julio de 2021 y ganó el premio a la Mejor Dirección. La historia original y la música del filme provienen de la banda de pop Sparks. Está protagonizada por el nominado al Óscar Adam Driver, la ganadora del Óscar Marion Cotillard y el nominado a los Globos de Oro Simon Helberg.

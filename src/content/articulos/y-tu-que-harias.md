@@ -12,7 +12,7 @@ imagenFoco: "55% 45%"
 
 Debo reconocerlo, cada año me gustan menos estas fechas. Con el tiempo siento que la Navidad ha ido perdiendo su encanto, cosas que pasan cuando uno crece, supongo. Sin embargo, hay algo que a mí, como a mucha gente, me devuelve la ilusión cada año. El día de la Lotería de Navidad.
 
-Tampoco me toméis por un idealista, sé perfectamente cómo acaba la historia. He comprado varios décimos, he compartido alguno, quizá he regalado otro y, si todo sigue su curso natural, al terminar el sorteo habré perdido buena parte del dinero que he invertido. No pasa nada. El día de la Lotería nunca ha necesitado que toque para ser un buen día.
+Tampoco me toméis por un idealista, sé perfectamente cómo acaba la historia. He comprado varios décimos, he compartido alguno, quizá he regalado otro y, si todo sigue su curso natural, al terminar el sorteo habré perdido buena parte del dinero que he invertido. No pasa nada. **El día de la Lotería nunca ha necesitado que toque para ser un buen día.**
 
 ## La banda sonora de cada diciembre
 
@@ -24,7 +24,7 @@ A veces ni siquiera sabemos qué número están cantando, pero levantamos la cab
 
 ## El número de siempre
 
-Y luego está la cuestión de los números. Porque hay décimos que se compran y otros que, de alguna manera, se heredan.
+Y luego está la cuestión de los números. Porque **hay décimos que se compran y otros que, de alguna manera, se heredan**.
 
 En muchas familias existe un número que se repite cada año. El que compraba tu padre en aquel bar de siempre, el que tu abuelo llevaba guardando en la cartera desde que tienes memoria o el que alguien decidió comprar una vez y que, sin saber muy bien cómo, terminó convirtiéndose en una tradición. Puede que no haya tocado nunca. Puede que lleve décadas sin dar más alegría que la de comprobar que, efectivamente, tampoco este año. Pero nadie se plantea cambiarlo.
 
@@ -34,7 +34,7 @@ Quizá lo compras porque lo compraba tu padre. Porque recuerdas acompañarlo al 
 
 ## Décimos que se regalan, se comparten y se traen de viaje
 
-También están los décimos que llegan de algún viaje y se convierten en un pequeño recuerdo de aquel lugar; los que se comparten con amigos, compañeros o familiares, y los que se regalan. Porque regalar un décimo es una manera bastante particular de regalar ilusión. No estás regalando dinero, ni siquiera una posibilidad demasiado probable de conseguirlo. Estás regalando un «imagínate que toca». Una pequeña oportunidad de que, por una vez, las cosas salgan extraordinariamente bien.
+También están los décimos que llegan de algún viaje y se convierten en un pequeño recuerdo de aquel lugar; los que se comparten con amigos, compañeros o familiares, y los que se regalan. Porque **regalar un décimo es una manera bastante particular de regalar ilusión**. No estás regalando dinero, ni siquiera una posibilidad demasiado probable de conseguirlo. Estás regalando un «imagínate que toca». Una pequeña oportunidad de que, por una vez, las cosas salgan extraordinariamente bien.
 
 Me gusta especialmente esa costumbre de comprar lotería cuando viajas. Entrar en una administración de una ciudad que quizá no volverás a visitar y llevarte un número que terminará guardado en un cajón junto a las entradas de algún museo, los billetes de tren y las fotografías de aquel viaje. Y luego, el día del sorteo, comprobarlo con la esperanza de que aquel lugar te haya traído algo más que buenos recuerdos.
 
@@ -42,7 +42,7 @@ Y luego están los décimos compartidos. Porque parece que la ilusión, cuando s
 
 ## El anuncio que nos hace llorar
 
-Luego están los anuncios. Cada año aparece una historia nueva, con sus protagonistas, sus casualidades, sus encuentros y, casi siempre, alguna situación capaz de arrancarnos una lágrima. Parece que en España tenemos un acuerdo tácito: el anuncio de la Lotería de Navidad tiene que hacernos llorar, aunque sea un poquito. Y nosotros aceptamos el trato. Nos sentamos a verlo, comentamos si nos ha gustado más o menos que el del año anterior y, en algún momento, acabamos emocionándonos.
+Luego están los anuncios. Cada año aparece una historia nueva, con sus protagonistas, sus casualidades, sus encuentros y, casi siempre, alguna situación capaz de arrancarnos una lágrima. Parece que en España tenemos un acuerdo tácito: **el anuncio de la Lotería de Navidad tiene que hacernos llorar**, aunque sea un poquito. Y nosotros aceptamos el trato. Nos sentamos a verlo, comentamos si nos ha gustado más o menos que el del año anterior y, en algún momento, acabamos emocionándonos.
 
 Esos anuncios no hablan realmente de décimos, sino de personas. De las que están y de las que ya no, de las que vuelven, de las que hacen un esfuerzo por los demás y de las que, sin grandes gestos, consiguen hacernos un poco más felices.
 
@@ -66,7 +66,7 @@ Quizá esa sea la verdadera gracia de la pregunta. Durante unos minutos, el dine
 
 Y qué bien sienta poder decirlas.
 
-Porque hacerse adulto consiste, en buena medida, en aprender a aplazar deseos. Uno empieza a entender que casi todo cuesta dinero, tiempo o esfuerzo. Que hay que ahorrar, organizarse, renunciar a unas cosas para conseguir otras y que no siempre se puede hacer lo que uno quiere cuando quiere. Por eso resulta tan liberador imaginar que, por una vez, no habría que hacer cuentas.
+Porque **hacerse adulto consiste, en buena medida, en aprender a aplazar deseos**. Uno empieza a entender que casi todo cuesta dinero, tiempo o esfuerzo. Que hay que ahorrar, organizarse, renunciar a unas cosas para conseguir otras y que no siempre se puede hacer lo que uno quiere cuando quiere. Por eso resulta tan liberador imaginar que, por una vez, no habría que hacer cuentas.
 
 Hay algo especialmente bonito en ver a nuestros padres, tíos o abuelos participar de esas fantasías. Personas que normalmente hablan de trabajo, de facturas, de lo que hay que arreglar en casa o de las próximas vacaciones y que, de repente, empiezan a hacer planes con un décimo entre las manos. Por unas horas dejan de ser únicamente quienes se preocupan por nosotros o quienes parecen tenerlo todo bajo control. También son personas que esperan, que desean y que todavía tienen ganas de que la vida les sorprenda.
 
@@ -82,7 +82,7 @@ Quizá nos lamentamos un poco, hacemos alguna broma sobre el dinero perdido y em
 
 Y es entonces cuando uno se da cuenta de que tampoco estaba tan mal antes de que salieran los números.
 
-No quiero convertir esto en una de esas reflexiones que terminan diciendo que el dinero no importa, porque claro que importa. A nadie le amarga la posibilidad de que le toque la lotería, y sería bastante hipócrita fingir lo contrario. Pero hay una diferencia entre desear que te toque y necesitar que te toque para ser feliz. Creo que el día de la Lotería tiene precisamente esa gracia: nos deja desear lo primero sin olvidar lo segundo.
+No quiero convertir esto en una de esas reflexiones que terminan diciendo que el dinero no importa, porque claro que importa. A nadie le amarga la posibilidad de que le toque la lotería, y sería bastante hipócrita fingir lo contrario. Pero **hay una diferencia entre desear que te toque y necesitar que te toque para ser feliz**. Creo que el día de la Lotería tiene precisamente esa gracia: nos deja desear lo primero sin olvidar lo segundo.
 
 Porque puedes no haber ganado el Gordo y haber tenido una mañana estupenda. Puedes haber perdido los veinte, cincuenta o cien euros del décimo y seguir teniendo una mesa alrededor de la que sentarte, una abuela que prepara chocolate, un padre que sabes que el año que viene comprará el mismo número, una madre con la que comentar el sorteo y personas a las que llamar para preguntarles si les ha tocado algo.
 

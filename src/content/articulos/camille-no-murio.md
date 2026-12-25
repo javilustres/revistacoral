@@ -11,7 +11,7 @@ imagenPie: "Claude Monet, «Camille en su lecho de muerte» (1879), óleo sobre 
 imagenFoco: "40% 22%"
 ---
 
-Claude Monet se levantó la mañana del 5 de septiembre de 1879 y encontró a Camille Doncieux, su mujer, sin vida en la cama. Como si el alma se le estuviese escapando por la punta de los dedos, cogió un lienzo y pintó. Pintó a su difunta esposa.
+Claude Monet se levantó la mañana del 5 de septiembre de 1879 y encontró a Camille Doncieux, su mujer, sin vida en la cama. Como si el alma se le estuviese escapando por la punta de los dedos, cogió un lienzo y pintó. **Pintó a su difunta esposa.**
 
 Camille tenía solo 32 años. Dejó tras de sí dos hijos pequeños y un marido sin musa: representada entre íntimos jardines y mares color pastel, «la mujer del vestido verde» se había convertido en un símbolo del impresionismo francés.
 
@@ -33,7 +33,7 @@ Pero cuando todo parecía sonreírles, cuando disfrutaban de jardines, fiestas y
 
 ## Mientras hubiera luz
 
-Al amanecer, Monet presenció la escena: su mujer muerta en la cama. Su primera reacción fue coger uno de sus lienzos y sus colores. Comenzó a observar cómo los rayos del sol descansaban en el lecho y la iluminaban con un aura divina, como si alguna deidad se compadeciese por la pérdida. Ni aun muerta, perdía el color que lo enamoró. Mientras hubiera luz, Camille todavía estaba allí.
+Al amanecer, Monet presenció la escena: su mujer muerta en la cama. Su primera reacción fue coger uno de sus lienzos y sus colores. Comenzó a observar cómo los rayos del sol descansaban en el lecho y la iluminaban con un aura divina, como si alguna deidad se compadeciese por la pérdida. Ni aun muerta, perdía el color que lo enamoró. **Mientras hubiera luz, Camille todavía estaba allí.**
 
 Empezó a esbozar los azules y morados que los tímidos destellos del alba proyectaban sobre la fina piel de la mujer. ¿Comenzó el retrato como un modo de iniciar el duelo o como una manera de postergar la aceptación de la muerte?
 
@@ -43,7 +43,7 @@ Quien ha perdido a alguien conoce ese gesto necesario: oler una camisa, repetir 
 
 Pero, ¿no hay violencia en convertir el cadáver del ser más querido en un cuadro inerte?
 
-Monet no se ríe. No satiriza. Sigue con su técnica el rostro de una mujer que descansará para siempre. Lo sigue como siempre lo ha hecho: con especial atención y detalle. Y con mucho sentimiento. La naturalidad de la acción, casi como un reflejo, impulsó el inicio de su duelo. No está negando la muerte en su lienzo: la está haciendo real.
+Monet no se ríe. No satiriza. Sigue con su técnica el rostro de una mujer que descansará para siempre. Lo sigue como siempre lo ha hecho: con especial atención y detalle. Y con mucho sentimiento. La naturalidad de la acción, casi como un reflejo, impulsó el inicio de su duelo. **No está negando la muerte en su lienzo: la está haciendo real.**
 
 Camille nació en brazos de su madre, pero se fue en soledad, sin compañía para el viaje. Y ahora era Monet quien, con su pincel, la despedía póstumamente.
 
@@ -51,7 +51,7 @@ Sin embargo, ya no es el Monet de siempre quien pinta. Es otro Monet.
 
 ## Los tres símbolos del cuadro
 
-Su impresión ha cambiado. Su trato de la luz, también. Las leyes de la física lo dictan: la vida no se quita, se cambia. Y eso es precisamente lo que Monet está haciendo, testimoniar que Camille murió viva: el artista transforma la vitalidad en colores y formas.
+Su impresión ha cambiado. Su trato de la luz, también. Las leyes de la física lo dictan: **la vida no se quita, se cambia**. Y eso es precisamente lo que Monet está haciendo, testimoniar que Camille murió viva: el artista transforma la vitalidad en colores y formas.
 
 Monet está haciendo vivir a Camille. Y Camille está haciendo que Monet viva. Un «amor constante más allá de la muerte» que carece de grandilocuencias, que carece de aspectos magníficos. Es una escena cotidiana. Una escena hogareña. Una escena que, aunque cruda, habla de amor, miedo y duelo.
 
@@ -85,10 +85,10 @@ Pero Monet no piensa en todo lo que tiene por delante. Está acabando el cuadro.
 
 Monet dibujó una mujer tumbada sobre el lecho conyugal. Su rostro aparece ligeramente de lado, cansado. Unos pobres haces de luz sirven de iluminación para la pintura: está amaneciendo. Hay tonos malvas y celestes.
 
-No es un cuadro para mostrar, sino para guardar. Para recordar. Como la fotografía que se guarda en la cartera. Son unos versos que recuerdan al amado. Es una canción que transporta a una época de feliz recuerdo. Es la canción que te devuelve a tiempos pasados.
+**No es un cuadro para mostrar, sino para guardar.** Para recordar. Como la fotografía que se guarda en la cartera. Son unos versos que recuerdan al amado. Es una canción que transporta a una época de feliz recuerdo. Es la canción que te devuelve a tiempos pasados.
 
 «Camille en su lecho de muerte» trae ante la vista el inicio del duelo. Pero no todo el duelo cabe en una pintura.
 
 Camille se había vuelto eterna. Como él mismo dijo: «Una mañana, al alba, me encontré junto al cabezal del lecho de una persona que me era muy querida y que siempre lo seguirá siendo».
 
-Camille vivió en cada pincelada de Monet.
+**Camille vivió en cada pincelada de Monet.**

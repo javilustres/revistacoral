@@ -14,7 +14,7 @@ imagenPie: "Amedeo Modigliani, Desnudo acostado sobre cojín blanco (1917). Staa
 
 Debía de ser primavera. Mis análisis de alergia a las gramíneas lo sugerían.
 
-El altavoz del vecino tenía el aria *Casta diva* a todo volumen. Eran las siete y algo de la mañana del domingo y me estaba arreglando para ir al psiquiatra.
+El altavoz del vecino tenía el aria *Casta diva* a todo volumen. Eran las siete y algo de la mañana del domingo y **me estaba arreglando para ir al psiquiatra**.
 
 Vivo en el barrio italiano de la ciudad y comparto piso con un barista canadiense: Doug. Es muy buen tío, aunque los italianos del barrio la tienen tomada con él por hacer unos cafés que parecen aguachirle y por no saberse la alineación del Nápoles del 85.
 
@@ -24,11 +24,13 @@ Llegué a eso de las siete y media. No tenía cita hasta las ocho. Me gusta lleg
 
 Ahora estoy leyendo *Hamlet 2: lo que no te contaron de las joyas de Zapatero*. El tema es interesante, pero se nota que el editor es *novel*. Le envié una carta al autor para recomendarle que se buscase uno mejor. Pero me respondió la editorial y me dijo que me «buscara un psiquiatra urgentemente». Ja. Les dije que ya tengo uno y que leo las obras desde su sala de espera. Luego les pregunté si era verdad que Shakespeare y Anne Hathaway estaban liados.
 
+## Una voz en la sala de espera
+
 —Shakespeare es basura —dijo una voz femenina a mi derecha.
 
 —Eso lo dirás tú —le contesté.
 
-Estoy acostumbrado a oír voces. Tampoco muchas: la de Doug por las mañanas, la de mi madre por teléfono… y la del general de tropas acorazadas Friedrich «Fritz» Wilhelm von Falkenhayn. Se suelen comportar bien. Bueno, Fritz se vuelve un poco nazi cuando el hijo pequeño de la señora Puzo finge apuntarle con un calibre 38.
+**Estoy acostumbrado a oír voces.** Tampoco muchas: la de Doug por las mañanas, la de mi madre por teléfono… y la del general de tropas acorazadas Friedrich «Fritz» Wilhelm von Falkenhayn. Se suelen comportar bien. Bueno, Fritz se vuelve un poco nazi cuando el hijo pequeño de la señora Puzo finge apuntarle con un calibre 38.
 
 —Molière es mejor. ¿Has leído *El enfermo imaginario*? —insistió la voz.
 
@@ -36,7 +38,7 @@ Estoy acostumbrado a oír voces. Tampoco muchas: la de Doug por las mañanas, la
 
 —Eres un idealista. No tienes ni puñetera idea.
 
-Eso me tocó la fibra. ¿Había alguien de verdad? ¿Era una radio escondida? ¿Era una nueva voz? Esto último lo descarté enseguida: mis voces no son tan inteligentes. Fritz, por ejemplo, todavía cree que va ganando la guerra y habla de nuevas estrategias militares con los italianos del bar de debajo de casa.
+Eso me tocó la fibra. ¿Había alguien de verdad? ¿Era una radio escondida? ¿Era una nueva voz? Esto último lo descarté enseguida: mis voces no son tan inteligentes. **Fritz, por ejemplo, todavía cree que va ganando la guerra** y habla de nuevas estrategias militares con los italianos del bar de debajo de casa.
 
 Cerré el libro, me levanté y busqué a esa mujer.
 
@@ -46,7 +48,9 @@ Ese insulto me quedó especialmente bien. Lo tenía preparado desde hacía unos 
 
 —La existencia precede a la esencia, *mon chéri*. Primero las cosas existen y luego son algo. No al contrario. Por eso lees a Shakespeare y no a Molière: amas la idea de las cosas, no las cosas. Como los hombres que se compran una bicicleta estática o camisetas apretadas.
 
-Eso fue un buen revés, he de reconocerlo. Y más viniendo de una mujer desnuda. O sea, quiero decir, del cuadro de una mujer desnuda. De un Modigliani colgado en la pared: *Mujer desnuda convenientemente apoyada sobre sofá*, 1917. De ahí venía la voz.
+Eso fue un buen revés, he de reconocerlo. **Y más viniendo de una mujer desnuda.** O sea, quiero decir, del cuadro de una mujer desnuda. De un Modigliani colgado en la pared: *Mujer desnuda convenientemente apoyada sobre sofá*, 1917. De ahí venía la voz.
+
+## Un Modigliani que habla
 
 —No sabía que los cuadros hablaban.
 
@@ -88,6 +92,8 @@ No sé si has visto nunca un Modigliani, pero oír decir «teorías freudianas»
 
 —Por eso me encanta. Los hombres sin acento son muy misteriosos.
 
+## Once años de terapia
+
 Hacía once años que nadie usaba la palabra «misterio» conmigo. Desde que mi exmujer me dijo que era un misterio que siguiera vivo después de haber estado confundiendo el azúcar y la sal durante veintiocho años. Entonces me apunté a la consulta de psicoanálisis con el doctor Dupont. Quería saber por qué me había casado con una mujer tan desagradable.
 
 Con el tiempo, el doctor Dupont y yo nos hicimos muy buenos amigos. Le podía contar de todo en las citas y él me escuchaba: de cómo Doug estuvo una semana bajo amenaza de muerte por llamar *prochuto* al *prosciutto*, de cómo mi exmujer estaba loca, de cómo el asedio de Nabucodonosor a Jerusalén fue fundamental para la creación de las películas de *Indiana Jones*…
@@ -112,7 +118,7 @@ Vivo en el barrio italiano. Sé cómo acaban los dramas a la italiana.
 
 —Nada más.
 
-Los dos sabíamos que mentíamos. Pero ella era francesa y yo llevaba once años de terapia: mentir con elegancia se nos daba genial. Sin embargo, había una pregunta que me rondaba la cabeza.
+**Los dos sabíamos que mentíamos.** Pero ella era francesa y yo llevaba once años de terapia: **mentir con elegancia se nos daba genial**. Sin embargo, había una pregunta que me rondaba la cabeza.
 
 —¿Por qué yo?
 
@@ -120,7 +126,7 @@ Los dos sabíamos que mentíamos. Pero ella era francesa y yo llevaba once años
 
 Fue la primera vez en once años que no supe qué contestar. No tenía nada apuntado en mi libreta así que decidí actuar.
 
-Me quité los zapatos y me subí al sofá para darnos nuestro primer beso, pero oí los pasos de mi psiquiatra: si me veía besando un cuadro iba a pensar que estaba loco.
+Me quité los zapatos y me subí al sofá para darnos nuestro primer beso, pero oí los pasos de mi psiquiatra: **si me veía besando un cuadro iba a pensar que estaba loco**.
 
 —Hombre, tú ya por aquí. ¿Qué tal va tu lectura de Shakespeare? ¿Y qué haces sin zapatos?
 
@@ -139,6 +145,8 @@ No quería que sospechase.
 —Bueno, será mejor que entremos en la consulta.
 
 Dupont estaba abriendo la puerta de su consulta y yo, detrás de él, le guiñé un ojo a mi amada para que supiera que seguía pensando en ella.
+
+## En la consulta del doctor Dupont
 
 —Cuéntame, ¿cómo te sientes hoy?
 
@@ -207,9 +215,11 @@ Dupont cerró su libreta.
 
 —...
 
+## Pegatinas de Justin Bieber
+
 Dupont se quitó las gafas. Lo hace cuando va a darme una mala noticia. Hizo lo mismo para decirme que no me habían seleccionado para las Olimpiadas de Invierno de Casablanca.
 
-—Ese cuadro lo pintó mi sobrina.
+—**Ese cuadro lo pintó mi sobrina.**
 
 —Imposible.
 
@@ -245,7 +255,7 @@ Vi que Fritz estaba en el salón. Estaba hablando por la radio con el Führer.
 
 —Warum, Soldat?
 
-—Me enamoré de una francesa que no existía.
+—**Me enamoré de una francesa que no existía.**
 
 —Ich auch, Soldat. Paris, 1940… Alle Französinnen sind Spioninnen, bis das Gegenteil bewiesen ist, Soldat. Was man nicht anfassen kann, soll man nicht glauben.
 

@@ -15,10 +15,12 @@ El pasado viernes 27 de noviembre, el Club de Mar acogió el evento Europa en Cl
 
 En esta, no solo se les preguntó por medidas, problemas y congresos: se les preguntó por ellos. ¿Cómo es compaginar la política con la jornada laboral normal? ¿Qué le dirían ellos a un joven que quiera entrar en política? Son algunas de las muchas preguntas de carácter personal que se les hicieron.
 
-No obstante, también se les preguntó por Europa. Aquellas instituciones que están en Bruselas y parecen no llegar hasta donde estamos fueron el viernes uno de los principales temas de conversación. En estas conversaciones descubrimos la vital importancia que tienen las instituciones europeas no solo en nuestra calidad de vida, sino en nuestra identidad, cultura y democracia.
+## Europa, más cerca de lo que parece
+
+No obstante, también se les preguntó por Europa. Aquellas instituciones que están en Bruselas y parecen no llegar hasta donde estamos fueron el viernes uno de los principales temas de conversación. En estas conversaciones descubrimos **la vital importancia que tienen las instituciones europeas** no solo en nuestra calidad de vida, sino en nuestra identidad, cultura y democracia.
 
 Son la democracia y la pluralidad política las virtudes que nos acompañaban entonces. Teníamos delante a dos personas que, políticamente, deberían ser opuestas. No obstante, lo que sucedió distaba mucho de las expectativas de aquel público más combativo. La tranquilidad, el compañerismo y la familiaridad llenaron un entorno que, lejos de ser tenso, se había convertido en relajado.
 
 Para acabar, se dio paso al público, que, teniendo enfrente a dos diputados de ideas opuestas, se interesó por las diferentes problemáticas de España y por cómo cada uno de los partidos planteaba su solución.
 
-Europa significa libertad y democracia, y cada cambio en su orden puede ser un cambio para bien, o para mal, en el escenario europeo. Dicho esto, solo queda plantearnos una pregunta: ¿crees que esta nueva legislatura traerá cambios positivos o negativos?
+**Europa significa libertad y democracia**, y cada cambio en su orden puede ser un cambio para bien, o para mal, en el escenario europeo. Dicho esto, solo queda plantearnos una pregunta: ¿crees que esta nueva legislatura traerá cambios positivos o negativos?
