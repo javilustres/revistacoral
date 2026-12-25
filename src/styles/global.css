@@ -1969,8 +1969,16 @@ font[style] { background: none !important; box-shadow: none !important; }
   text-wrap: balance;
 }
 .articulo__figura figcaption {
-  margin-inline: auto;
-  text-align: center;
+  max-width: none;
+  text-align: left;
+}
+@media (min-width: 64rem) {
+  .articulo__figura figcaption {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 /* Cabecera más abierta: el titular toma como medida el ancho de la foto (25 dic 2026) */
 .articulo .articulo__cab h1,
