@@ -5,10 +5,10 @@ fecha: 2026-12-25T20:00:00+01:00
 seccion: ensayo
 autor: cafe
 etiquetas: [memoria, nostalgia, fotografía]
-imagen: /imagenes/navidad-familia-1989-ia.webp
-imagenAlt: "Una familia ríe en el salón la noche de Navidad, junto a un árbol con luces de colores y regalos envueltos en el suelo; uno de los niños, en pijama, mira a cámara."
-imagenPie: "Una Nochebuena de finales de los ochenta. Imagen generada con IA para CORAL."
-imagenFoco: "50% 35%"
+imagen: /imagenes/navidad-1976-ninos.webp
+imagenAlt: "Cuatro niños abrazados y riendo, sentados en la alfombra delante de un árbol de Navidad con espumillón y regalos envueltos; uno saca la lengua a la cámara."
+imagenPie: "Navidad de 1976. Foto: Jill Carlson, CC BY 2.0, vía Flickr (recortada)."
+imagenFoco: "50% 45%"
 ---
 
 Hay fotografías que no sabemos por qué conservamos. No son especialmente bonitas, no tienen una composición extraordinaria ni retratan ningún acontecimiento importante. En ellas aparecemos haciendo cualquier cosa, en un lugar cualquiera, junto a personas que ya no forman parte de nuestra vida. Sin embargo, somos incapaces de deshacernos de ellas. Las guardamos en cajas, carpetas olvidadas o álbumes que apenas abrimos, como si tirar una fotografía significara aceptar que aquello que representa ha desaparecido definitivamente.
@@ -56,6 +56,11 @@ Las fotografías tienen algo de milagroso y de cruel. Nos permiten contemplar a 
 A veces miramos una fotografía y no recordamos el momento en que fue tomada. Otras veces basta una imagen para recuperar el olor de una habitación, el calor de una tarde de verano o una conversación que creíamos olvidada. **La fotografía funciona entonces como una llave. No contiene el recuerdo completo, pero consigue abrir la puerta que conduce hasta él.**
 
 Las fotografías antiguas nos producen una sensación muy particular: nos permiten contemplar una felicidad que, en aquel momento, no sabíamos que estábamos viviendo.
+
+<figure class="prosa__figura">
+  <img src="/imagenes/navidad-80s-regalo.webp" alt="Un hombre con camisa blanca se agacha riendo para abrir un regalo envuelto en papel metalizado, junto a un sofá verde y una cortina dorada." width="1024" height="692" loading="lazy" />
+  <figcaption>Navidad, principios de los ochenta. Foto: Jill Carlson, CC BY 2.0, vía Flickr.</figcaption>
+</figure>
 
 Hay algo profundamente humano en querer detener el tiempo. Guardamos entradas de conciertos, billetes de tren, cartas, flores secas y objetos que para cualquier otra persona carecerían de valor. No conservamos esos objetos por lo que son, sino por lo que representan. Son pequeñas pruebas materiales de una existencia que ya no podemos visitar.
 

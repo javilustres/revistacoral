@@ -5,9 +5,9 @@
   "rotulo": "Ensayo · un ensayo de Café",
   "firma": "Un ensayo de Café",
   "entradilla": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.",
-  "imagen": "/imagenes/navidad-familia-1989-ia.webp",
-  "foco": "50% 50%",
-  "pie": "Una Nochebuena de finales de los 80<br>Imagen generada con IA",
+  "imagen": "/imagenes/navidad-1976-ninos.webp",
+  "foco": "52% 40%",
+  "pie": "Navidad de 1976<br>Foto: Jill Carlson, CC BY 2.0",
   "textos": [
     [
       "Hay fotografías que no sabemos por qué conservamos.",
@@ -27,7 +27,7 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien sale contigo en esa foto que nunca borras.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.\n\n«Cada vez que recuerdas algo, lo cambias», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen generada con IA para CORAL.",
-  "velo": "linear-gradient(#16120f77 0,#16120f00 13%,#16120f00 52%,#16120fa8 63%,#16120fe6 75%,#16120f 92%)",
-  "cuerpo": 128
+  "texto": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.\n\n«Cada vez que recuerdas algo, lo cambias», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Navidad de 1976. Foto de Jill Carlson, CC BY 2.0, vía Flickr (recortada).",
+  "velo": "linear-gradient(#16120f88 0,#16120f00 12%,#16120f00 50%,#16120fb8 62%,#16120fea 74%,#16120f 90%)",
+  "cuerpo": 124
 }

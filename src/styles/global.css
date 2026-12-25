@@ -1995,3 +1995,8 @@ font[style] { background: none !important; box-shadow: none !important; }
   .aviso-ca .boton:hover { background: #fff; border-color: #fff; color: var(--negro); }
   .aviso-ca .boton--claro:hover { background: transparent; border-color: #fff; color: #fff; }
 }
+
+/* Imágenes dentro del texto de un artículo */
+.prosa__figura { margin: 2.5em 0; }
+.prosa__figura img { display: block; width: 100%; height: auto; }
+.prosa__figura figcaption { text-align: left; }
