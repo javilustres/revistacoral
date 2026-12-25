@@ -5,11 +5,10 @@
 <div class="aviso-ca" role="region" aria-label="Traducció automàtica" lang="ca" translate="no" hidden data-aviso-ca>
   <p>
     Estàs llegint CORAL en català amb <strong>traducció automàtica</strong>: pot tenir errors.
-    Per desar el català com a preferència, accepta les galetes i subscriu-te; la newsletter també t'arribarà en català.
+    Per desar-lo, subscriu-te: acceptaràs les galetes i la newsletter també t'arribarà en català.
   </p>
   <div class="aviso-ca__botones">
-    <button type="button" class="boton boton--claro" data-aceptar-cookies>Acceptar galetes</button>
-    <a class="boton boton--claro" href="#correo" data-ir-alta>Subscriure'm</a>
+    <a class="boton boton--claro" href="#correo" data-desar-ca>Desar en català</a>
     <button type="button" class="boton" data-lengua="es">Tornar al castellà</button>
     <button type="button" class="aviso-ca__cerrar" aria-label="Tancar l'avís" data-cerrar-aviso>×</button>
   </div>
@@ -43,7 +42,9 @@
     var guardar = function () {
       if (enCatalan() && consiente() && suscrito()) poner('googtrans', '/es/ca', true);
     };
+    // Al suscribirse leyendo en catalán se aceptan a la vez las galetes y el correo.
     window.coralGuardarIdioma = function () {
+      if (enCatalan()) poner('coral-cookies', 'si', true);
       try { if (consiente()) localStorage.setItem('coral-suscrito', '1'); } catch (e) {}
       guardar(); pintar();
     };
@@ -67,8 +68,7 @@
       if (!aviso) return;
       var guardado = consiente() && suscrito();
       aviso.hidden = !ca || sessionCerrado();
-      aviso.querySelector('[data-aceptar-cookies]').hidden = consiente();
-      aviso.querySelector('[data-ir-alta]').hidden = suscrito();
+      aviso.querySelector('[data-desar-ca]').hidden = guardado;
       aviso.classList.toggle('aviso-ca--guardado', guardado);
     };
     var cerrado = false;
@@ -86,7 +86,14 @@
         }
         return;
       }
-      if (e.target.closest('[data-aceptar-cookies]')) { poner('coral-cookies', 'si', true); guardar(); pintar(); }
+      var d = e.target.closest('[data-desar-ca]');
+      if (d) {
+        if (suscrito()) { e.preventDefault(); poner('coral-cookies', 'si', true); guardar(); pintar(); return; }
+        // Lleva al formulario de alta y deja el cursor en el correo.
+        e.preventDefault();
+        var campo = document.querySelector('#correo input[type="email"]') || document.querySelector('input[name="correo"]');
+        if (campo) { campo.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { campo.focus({ preventScroll: true }); }, 400); }
+      }
       if (e.target.closest('[data-cerrar-aviso]')) { cerrado = true; pintar(); }
     });
 
