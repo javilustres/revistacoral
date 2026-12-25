@@ -81,6 +81,8 @@
           poner('googtrans', '/es/ca', consiente() && suscrito());
           location.reload();
         } else if (b.dataset.lengua === 'es' && enCatalan()) {
+          // Elección explícita del castellano: no volver a traducir sola en esta sesión.
+          try { sessionStorage.setItem('coral-es', '1'); } catch (e) {}
           borrar('googtrans');
           location.reload();
         }
@@ -97,7 +99,18 @@
       if (e.target.closest('[data-cerrar-aviso]')) { cerrado = true; pintar(); }
     });
 
-    var iniciar = function () { pintar(); if (enCatalan()) cargar(); };
+    // Por defecto, castellano. Si el móvil o el navegador está en catalán, la web se abre en catalán
+    // (salvo que el lector haya pulsado ES en esta sesión). Sin cookies aceptadas, solo dura la sesión.
+    var dispositivoEnCatalan = function () {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      return /^ca\b/i.test(l);
+    };
+    var eligioCastellano = function () { try { return sessionStorage.getItem('coral-es') === '1'; } catch (e) { return false; } };
+    var iniciar = function () {
+      if (!leer('googtrans') && !eligioCastellano() && dispositivoEnCatalan()) poner('googtrans', '/es/ca', false);
+      pintar();
+      if (enCatalan()) cargar();
+    };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
     else iniciar();
   })();
