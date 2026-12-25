@@ -1,0 +1,96 @@
+---
+// Barra que aparece mientras se lee en catalán. Va con el selector de Idioma.astro.
+---
+<div class="aviso-ca" role="region" aria-label="Traducción automática" hidden data-aviso-ca>
+  <p>
+    Estás leyendo CORAL en catalán con <strong>traducción automática</strong>: puede tener errores.
+    Para guardar el catalán como ajuste, acepta las cookies y suscríbete; la newsletter también te llegará en catalán.
+  </p>
+  <div class="aviso-ca__botones">
+    <button type="button" class="boton boton--claro" data-aceptar-cookies>Aceptar cookies</button>
+    <a class="boton boton--claro" href="#correo" data-ir-alta>Suscribirme</a>
+    <button type="button" class="boton" data-lengua="es">Volver al castellano</button>
+    <button type="button" class="aviso-ca__cerrar" aria-label="Cerrar el aviso" data-cerrar-aviso>×</button>
+  </div>
+</div>
+
+<div id="google_translate_element" hidden></div>
+
+<script is:inline>
+  (function () {
+    var AÑO = 31536000;
+    var leer = function (n) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    };
+    var poner = function (n, v, persistente) {
+      var base = n + '=' + v + '; path=/; SameSite=Lax' + (persistente ? '; max-age=' + AÑO : '');
+      document.cookie = base;
+      document.cookie = base + '; domain=' + location.hostname;
+    };
+    var borrar = function (n) {
+      document.cookie = n + '=; path=/; max-age=0';
+      document.cookie = n + '=; path=/; max-age=0; domain=' + location.hostname;
+      document.cookie = n + '=; path=/; max-age=0; domain=.' + location.hostname;
+    };
+    var consiente = function () { return leer('coral-cookies') === 'si'; };
+    var suscrito = function () { try { return localStorage.getItem('coral-suscrito') === '1'; } catch (e) { return false; } };
+    var enCatalan = function () { return /\/ca$/.test(leer('googtrans')); };
+    window.coralIdioma = { enCatalan: enCatalan, consiente: consiente, suscrito: suscrito };
+
+    // Guarda el catalán como ajuste solo si hay permiso y suscripción.
+    var guardar = function () {
+      if (enCatalan() && consiente() && suscrito()) poner('googtrans', '/es/ca', true);
+    };
+    window.coralGuardarIdioma = function () {
+      try { if (consiente()) localStorage.setItem('coral-suscrito', '1'); } catch (e) {}
+      guardar(); pintar();
+    };
+
+    var cargar = function () {
+      if (window.google && window.google.translate) return;
+      window.coralTraductor = function () {
+        new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'ca', autoDisplay: false }, 'google_translate_element');
+      };
+      var s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=coralTraductor';
+      document.head.appendChild(s);
+    };
+
+    var pintar = function () {
+      var ca = enCatalan();
+      document.querySelectorAll('[data-idioma] [data-lengua]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String((b.dataset.lengua === 'ca') === ca));
+      });
+      var aviso = document.querySelector('[data-aviso-ca]');
+      if (!aviso) return;
+      var guardado = consiente() && suscrito();
+      aviso.hidden = !ca || sessionCerrado();
+      aviso.querySelector('[data-aceptar-cookies]').hidden = consiente();
+      aviso.querySelector('[data-ir-alta]').hidden = suscrito();
+      aviso.classList.toggle('aviso-ca--guardado', guardado);
+    };
+    var cerrado = false;
+    var sessionCerrado = function () { return cerrado; };
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lengua]');
+      if (b) {
+        if (b.dataset.lengua === 'ca' && !enCatalan()) {
+          poner('googtrans', '/es/ca', consiente() && suscrito());
+          location.reload();
+        } else if (b.dataset.lengua === 'es' && enCatalan()) {
+          borrar('googtrans');
+          location.reload();
+        }
+        return;
+      }
+      if (e.target.closest('[data-aceptar-cookies]')) { poner('coral-cookies', 'si', true); guardar(); pintar(); }
+      if (e.target.closest('[data-cerrar-aviso]')) { cerrado = true; pintar(); }
+    });
+
+    var iniciar = function () { pintar(); if (enCatalan()) cargar(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+    else iniciar();
+  })();
+</script>

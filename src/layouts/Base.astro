@@ -30,6 +30,7 @@ const tituloCompleto = esPortada
 const canonica = new URL(Astro.url.pathname, Astro.site);
 // Al compartir un enlace sin foto propia sale la tarjeta de la marca.
 const imagenAbsoluta = new URL(imagen ?? '/marca/coral-compartir.png', Astro.site);
+import AvisoCatalan from '../components/AvisoCatalan.astro';
 ---
 
 <!doctype html>
@@ -67,5 +68,6 @@ const imagenAbsoluta = new URL(imagen ?? '/marca/coral-compartir.png', Astro.sit
       <slot />
     </main>
     <Pie />
+    <AvisoCatalan />
   </body>
 </html>

@@ -7,7 +7,7 @@ const FORMATO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Almacén: Upstash Redis por su API REST. Guarda correo → fecha del consentimiento.
 // HSETNX no pisa la fecha si el correo ya estaba, así que apuntarse dos veces no duplica.
-async function guardar(correo) {
+async function guardar(correo, idioma = 'es') {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return 'sin-configurar';
@@ -18,7 +18,14 @@ async function guardar(correo) {
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(['HSETNX', CLAVE, correo, new Date().toISOString()]),
     });
-    return r.ok ? 'ok' : 'error';
+    if (!r.ok) return 'error';
+    // Idioma de la newsletter de cada correo (es o ca). Si se vuelve a apuntar, se actualiza.
+    await fetch(url, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(['HSET', 'coral:idiomas', correo, idioma]),
+    }).catch(() => {});
+    return 'ok';
   } catch {
     return 'error';
   }
@@ -54,7 +61,8 @@ export async function POST(request) {
     return responder(400, 'Para guardar tu correo necesitamos que aceptes la política de privacidad.');
   }
 
-  const resultado = await guardar(correo);
+  const idioma = datos.get('idioma') === 'ca' ? 'ca' : 'es';
+  const resultado = await guardar(correo, idioma);
   if (resultado === 'ok') return responder(200, 'Hecho. Te escribiremos cuando haya novedades.');
   if (resultado === 'sin-configurar') {
     return responder(503, 'Todavía no podemos guardar correos. Vuelve a intentarlo dentro de unos días.');

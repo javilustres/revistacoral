@@ -1940,3 +1940,19 @@ figcaption {
   pointer-events: none;
   background: linear-gradient(rgb(22 18 15 / 0.55), transparent);
 }
+
+/* Selector ES / CAT y aviso de traducción automática (25 dic 2026) */
+.idioma { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--f-etiqueta, sans-serif); font-size: 0.85rem; }
+.idioma button { background: none; border: 0; padding: 0.25rem 0.15rem; color: inherit; cursor: pointer; opacity: 0.6; font: inherit; }
+.idioma button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 0.2em; }
+.aviso-ca { position: fixed; inset: auto 0 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between; padding: 1rem var(--margen); background: var(--negro); color: #fff; font-size: 0.95rem; }
+.aviso-ca p { max-width: 52rem; margin: 0; }
+.aviso-ca__botones { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.aviso-ca .boton { color: #fff; border-color: #fff; }
+.aviso-ca .boton--claro { color: var(--negro); }
+.aviso-ca__cerrar { background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.aviso-ca--guardado p::after { content: ' Guardado como ajuste.'; }
+/* Google Traductor: sin su barra superior ni sus globos */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; }
+body { top: 0 !important; }
+font[style] { background: none !important; box-shadow: none !important; }

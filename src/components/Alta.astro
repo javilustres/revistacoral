@@ -36,11 +36,18 @@ const { id } = Astro.props;
         const r = await fetch(form.action, {
           method: 'POST',
           headers: { Accept: 'application/json' },
-          body: new FormData(form),
+          body: (() => {
+            const fd = new FormData(form);
+            fd.set('idioma', (window as any).coralIdioma?.enCatalan() ? 'ca' : 'es');
+            return fd;
+          })(),
         });
         const datos = await r.json();
         estado.textContent = datos.mensaje;
-        if (r.ok) form.reset();
+        if (r.ok) {
+          form.reset();
+          (window as any).coralGuardarIdioma?.();
+        }
       } catch {
         estado.textContent = 'No hemos podido guardar tu correo. Inténtalo de nuevo en un rato.';
       } finally {
