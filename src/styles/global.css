@@ -1972,3 +1972,11 @@ font[style] { background: none !important; box-shadow: none !important; }
   margin-inline: auto;
   text-align: center;
 }
+/* Cabecera más abierta: el titular toma como medida el ancho de la foto (25 dic 2026) */
+.articulo .articulo__cab h1,
+.articulo[data-largo] .articulo__cab h1 {
+  max-width: 100%;
+}
+.articulo__extracto {
+  max-width: min(100%, 62rem);
+}
