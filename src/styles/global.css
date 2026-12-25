@@ -1956,3 +1956,19 @@ figcaption {
 .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip { display: none !important; }
 body { top: 0 !important; }
 font[style] { background: none !important; box-shadow: none !important; }
+
+/* Cabecera del artículo centrada: titular, entradilla y firma sobre el eje del texto (25 dic 2026) */
+.articulo__cab {
+  justify-items: center;
+  text-align: center;
+}
+.articulo__cab h1,
+.articulo__extracto,
+.articulo__datos {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.articulo__figura figcaption {
+  margin-inline: auto;
+  text-align: center;
+}
