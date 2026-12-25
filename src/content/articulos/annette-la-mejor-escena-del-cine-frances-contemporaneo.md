@@ -5,7 +5,6 @@ fecha: 2026-12-10T08:59:00+01:00
 seccion: cine
 autor: jorge-fernandez
 etiquetas: [leos carax, musical, plano secuencia]
-portada: true
 imagen: /imagenes/annette-1.webp
 imagenAlt: "Fotograma de Annette: el reparto, de rodillas en una calle de noche."
 imagenPie: "Annette (Leos Carax, 2021)."

@@ -5,7 +5,6 @@ fecha: 2026-12-10T09:00:00+01:00
 seccion: literatura
 autor: javi-lustres
 etiquetas: [relato]
-portada: true
 imagen: /imagenes/modigliani-desnudo-cojin-blanco-1917.webp
 imagenAlt: "Cuadro de Modigliani: una mujer desnuda tumbada sobre un cojín blanco y una colcha roja, con un brazo detrás de la cabeza."
 imagenFoco: "18% 30%"

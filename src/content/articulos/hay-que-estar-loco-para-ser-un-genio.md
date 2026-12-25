@@ -5,7 +5,6 @@ fecha: 2026-12-16T21:08:00+01:00
 seccion: ensayo
 autor: cafe
 etiquetas: [relato, genio, locura]
-portada: true
 imagen: /imagenes/van-gogh-trigal-cuervos.webp
 imagenAlt: "Cuadro de Van Gogh: un trigal amarillo bajo un cielo azul revuelto, con una bandada de cuervos negros y un camino de tierra que se pierde en el campo."
 imagenPie: "Vincent van Gogh, Trigal con cuervos (1890). Museo Van Gogh, Ámsterdam."

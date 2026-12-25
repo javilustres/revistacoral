@@ -9,6 +9,7 @@ import Cubierta from '../components/Cubierta.astro';
 import { getArticulos, fechaLarga } from '../lib/articulos';
 import { SECCIONES, SITIO } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
+import sharp from 'sharp';
 
 type Edicion = { numero: number; titulo: string; fecha: string; pdf: string; portada?: string };
 const ultimaEdicion = (datosEdiciones as Edicion[])[0];
@@ -22,9 +23,22 @@ const usar = <T extends { slug: string } | undefined>(a: T) => {
 };
 const libres = () => todos.filter((a) => !usados.has(a.slug));
 
-// 1. Carrusel: los artículos con `portada: true` (máximo 5) o, si no hay, los más recientes.
-const marcados = todos.filter((a) => a.portada);
-const enPortada = (marcados.length ? marcados : todos).slice(0, 5);
+// 1. Carrusel: los cinco artículos más recientes cuya imagen sea de calidad alta
+// (horizontal y de al menos 1500 px de ancho), porque aquí la foto ocupa toda la
+// pantalla. Un artículo con `portada: true` se fija delante, si su imagen cumple.
+const ANCHO_MINIMO = 1500;
+const calidadAlta = async (src?: string) => {
+  if (!src || !src.startsWith('/')) return false;
+  try {
+    const { width = 0, height = 0 } = await sharp(`${process.cwd()}/public${src}`).metadata();
+    return width >= ANCHO_MINIMO && width >= height;
+  } catch {
+    return false;
+  }
+};
+const aptos = [];
+for (const a of todos) if (await calidadAlta(a.imagen)) aptos.push(a);
+const enPortada = [...aptos.filter((a) => a.portada), ...aptos.filter((a) => !a.portada)].slice(0, 5);
 enPortada.forEach(usar);
 
 // 2. Lo último: los cuatro más recientes que no estén en el carrusel: uno grande y tres en columna.
