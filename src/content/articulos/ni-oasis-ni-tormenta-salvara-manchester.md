@@ -8,7 +8,7 @@ etiquetas: [premier league, manchester city, manchester united, fútbol]
 imagen: /imagenes/bruno-fernandes-old-trafford-2025.webp
 imagenAlt: "Bruno Fernandes, con la camiseta roja del Manchester United, mira serio durante un partido en Old Trafford."
 imagenPie: "Bruno Fernandes en el Manchester United 4-4 Bournemouth (Old Trafford, diciembre de 2025). Fotograma del vídeo del AFC Bournemouth, CC BY 3.0, vía Wikimedia Commons."
-imagenFoco: "35% 38%"
+imagenFoco: "35% 26%"
 ---
 
 Diciembre de 2026, **ya es Navidad y parece que el regalo de los dos equipos de Manchester a su ciudad es la incertidumbre y el pesimismo.** Tanto Manchester City como Manchester United están hundidos, de diferentes maneras, pero lo están. A unos les han pillado pasándose por el forro las normas y los otros se pasan por el forro sus conocimientos sobre fútbol.
