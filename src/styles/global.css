@@ -1916,3 +1916,27 @@ figcaption {
     white-space: nowrap;
   }
 }
+
+/* Portada: dos líneas si el titular tiene dos partes, y más contraste para leer (25 dic 2026) */
+.portada__texto {
+  padding: 5rem var(--margen) 3.5rem;
+  background: linear-gradient(to top, rgb(22 18 15 / 0.92) 0, rgb(22 18 15 / 0.74) 40%, rgb(22 18 15 / 0.3) 75%, transparent);
+}
+.portada__titulo, .portada__extracto { text-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 18px rgb(0 0 0 / 0.45); }
+.portada__linea { display: block; }
+@media (min-width: 60rem) {
+  .portada__titulo { font-size: min(4.75rem, calc(88vw / (var(--largo, 30) * 0.5))); }
+}
+.portada__texto {
+  padding-top: 9rem;
+  background: linear-gradient(to top, rgb(22 18 15 / 0.92) 0, rgb(22 18 15 / 0.84) 50%, rgb(22 18 15 / 0.5) 78%, transparent);
+}
+.portada__pieza::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(rgb(22 18 15 / 0.55), transparent);
+}
