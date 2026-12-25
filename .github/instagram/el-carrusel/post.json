@@ -5,9 +5,9 @@
   "rotulo": "Ensayo · un ensayo de Café",
   "firma": "Un ensayo de Café",
   "entradilla": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.",
-  "imagen": "/imagenes/carrusel-montmartre-1989.webp",
-  "foco": "45% 50%",
-  "pie": "El carrusel del Sacré-Cœur<br>Montmartre (París), 1989",
+  "imagen": "/imagenes/navidad-familia-1989-ia.webp",
+  "foco": "50% 50%",
+  "pie": "Una Nochebuena de finales de los 80<br>Imagen generada con IA",
   "textos": [
     [
       "Hay fotografías que no sabemos por qué conservamos.",
@@ -27,5 +27,7 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien sale contigo en esa foto que nunca borras.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.\n\n«Cada vez que recuerdas algo, lo cambias», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: el carrusel al pie del Sacré-Cœur, en Montmartre (París), en 1989. Foto de Jan Kranendonk, CC BY-SA 4.0, vía Wikimedia Commons (recortada)."
+  "texto": "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia.\n\n«Cada vez que recuerdas algo, lo cambias», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen generada con IA para CORAL.",
+  "velo": "linear-gradient(#16120f77 0,#16120f00 13%,#16120f00 52%,#16120fa8 63%,#16120fe6 75%,#16120f 92%)",
+  "cuerpo": 128
 }

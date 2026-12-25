@@ -5,10 +5,10 @@ fecha: 2026-12-25T20:00:00+01:00
 seccion: ensayo
 autor: cafe
 etiquetas: [memoria, nostalgia, fotografía]
-imagen: /imagenes/carrusel-montmartre-1989.webp
-imagenAlt: "Turistas con ropa de verano de los años ochenta junto al carrusel de Montmartre; detrás, la basílica del Sacré-Cœur bajo un cielo azul con nubes."
-imagenPie: "El carrusel al pie del Sacré-Cœur, en Montmartre (París), en 1989. Foto: Jan Kranendonk, CC BY-SA 4.0, vía Wikimedia Commons (recortada)."
-imagenFoco: "45% 50%"
+imagen: /imagenes/navidad-familia-1989-ia.webp
+imagenAlt: "Una familia ríe en el salón la noche de Navidad, junto a un árbol con luces de colores y regalos envueltos en el suelo; uno de los niños, en pijama, mira a cámara."
+imagenPie: "Una Nochebuena de finales de los ochenta. Imagen generada con IA para CORAL."
+imagenFoco: "50% 35%"
 ---
 
 Hay fotografías que no sabemos por qué conservamos. No son especialmente bonitas, no tienen una composición extraordinaria ni retratan ningún acontecimiento importante. En ellas aparecemos haciendo cualquier cosa, en un lugar cualquiera, junto a personas que ya no forman parte de nuestra vida. Sin embargo, somos incapaces de deshacernos de ellas. Las guardamos en cajas, carpetas olvidadas o álbumes que apenas abrimos, como si tirar una fotografía significara aceptar que aquello que representa ha desaparecido definitivamente.
