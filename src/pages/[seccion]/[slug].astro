@@ -10,7 +10,7 @@ import Alta from '../../components/Alta.astro';
 import Anuncio from '../../components/Anuncio.astro';
 import Compartir from '../../components/Compartir.astro';
 import { getArticulos, fechaLarga } from '../../lib/articulos';
-import { SITIO } from '../../data/sitio';
+import { SITIO, SECCIONES_CASA } from '../../data/sitio';
 
 export async function getStaticPaths() {
   const todos = await getArticulos();
@@ -106,12 +106,14 @@ const datos = {
           <Content />
         </div>
 
-        {/* Va a mitad del texto; sin JavaScript se queda al final. */}
-        <aside class="invitacion" lang="es" aria-labelledby="invitacion-titulo" data-invitacion>
-          <h2 id="invitacion-titulo">¿Te está gustando?</h2>
-          <p>Suscríbete gratis y te escribimos cuando salga algo que merezca la pena leer. Nada más.</p>
-          <Alta id="articulo" />
-        </aside>
+        {/* Va a mitad del texto; sin JavaScript se queda al final. Los avisos de la casa no la llevan. */}
+        {!SECCIONES_CASA.includes(a.seccion) && (
+          <aside class="invitacion" lang="es" aria-labelledby="invitacion-titulo" data-invitacion>
+            <h2 id="invitacion-titulo">¿Te está gustando?</h2>
+            <p>Suscríbete gratis y te escribimos cuando salga algo que merezca la pena leer. Nada más.</p>
+            <Alta id="articulo" />
+          </aside>
+        )}
 
         <div class="articulo__final" lang="es">
           <Firma autor={a.autorInfo} />

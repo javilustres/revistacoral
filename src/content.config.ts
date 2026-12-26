@@ -20,10 +20,8 @@ const articulos = defineCollection({
     idioma: z.enum(['es', 'ca']).default('es'),
     formato: z.enum(['articulo', 'entrevista']).default('articulo'),
     portada: z.boolean().default(false),
-    // Fijado: abre la portada en grande, bajo el carrusel, y no se repite en ningún otro bloque.
+    // Fijado: abre la portada en una tira bajo el carrusel, y no se repite en ningún otro bloque.
     fijado: z.boolean().default(false),
-    // Puestos que se listan en el bloque fijado de la portada.
-    puestos: z.array(z.string()).default([]),
     imagen: z.string().optional(),
     imagenAlt: z.string().default(''),
     // Pie de foto: el Manual Florey pide que toda fotografía lo lleve.

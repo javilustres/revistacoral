@@ -174,25 +174,13 @@ const datos = {
     fijado && (
       <section class="fijado" aria-labelledby="fijado-titulo">
         <div class="ancho fijado__interior">
-          <div class="fijado__texto">
-            <p class="fijado__seccion"><a href={`/${fijado.seccion}/`}>{fijado.seccionInfo.nombre}</a></p>
-            <h2 class="fijado__titulo" id="fijado-titulo" lang={ca(fijado)}>
-              <a href={fijado.url}><TextoTitular texto={fijado.tituloMarcado} /></a>
-            </h2>
-            <p class="fijado__extracto" lang={ca(fijado)}>{fijado.extracto}</p>
-            <p class="acciones">
-              <a class="boton boton--fuerte" href={fijado.url}>Ver los puestos</a>
-              <a class="enlace" href="/anunciate/">Anúnciate en CORAL</a>
-            </p>
-          </div>
-          {fijado.puestos.length > 0 && (
-            <div class="fijado__lista">
-              <h3>Buscamos</h3>
-              <ul class="fijado__puestos">
-                {fijado.puestos.map((p) => <li><a href={fijado.url}>{p}</a></li>)}
-              </ul>
-            </div>
-          )}
+          <h2 class="fijado__titulo" id="fijado-titulo" lang={ca(fijado)}>
+            <a href={fijado.url}><TextoTitular texto={fijado.tituloMarcado} /></a>
+          </h2>
+          <p class="acciones">
+            <a class="boton boton--fuerte" href={fijado.url}>Ver los puestos</a>
+            <a class="enlace" href="/anunciate/">Anúnciate en CORAL</a>
+          </p>
         </div>
       </section>
     )

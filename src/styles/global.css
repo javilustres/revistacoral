@@ -2002,45 +2002,25 @@ font[style] { background: none !important; box-shadow: none !important; }
 .prosa__figura figcaption { text-align: left; }
 
 /* ───────── Fijado: el artículo de la casa (sección Coral) bajo el carrusel ─────────
-   Campo coral a todo el ancho, como la suscripción: es una llamada a la acción.
-   Titular grande a la izquierda; a la derecha, los puestos separados por filetes finos. */
+   Una tira coral a todo el ancho: titular y las dos acciones en una sola línea. */
 
 .fijado {
   background: var(--coral);
   color: var(--negro);
-  padding-block: var(--e-24);
+  padding-block: var(--e-6);
 }
 
 .fijado__interior {
-  display: grid;
-  gap: var(--e-12) var(--canal);
-}
-
-.fijado__interior::before {
-  content: '';
-  display: block;
-  height: 7px;
-  border-top: 4px solid;
-  border-bottom: 1px solid;
-}
-
-.fijado__seccion a {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 2.75rem;
-  font-family: var(--f-rotulo);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  text-decoration: none;
+  justify-content: space-between;
+  gap: var(--e-4) var(--e-8);
 }
 
 .fijado__titulo {
-  max-width: 22ch;
-  margin-block: var(--e-2) var(--e-6);
-  font-size: clamp(2.375rem, 1.4rem + 3.6vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  font-size: var(--t-3);
+  line-height: 1.1;
 }
 
 .fijado__titulo a {
@@ -2049,77 +2029,12 @@ font[style] { background: none !important; box-shadow: none !important; }
 
 .fijado__titulo a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.12em;
-}
-
-.fijado__extracto {
-  max-width: 38rem;
-  margin-bottom: var(--e-8);
-  font-size: var(--t-lectura);
 }
 
 .fijado .enlace {
   color: var(--negro);
-}
-
-.fijado__lista h3 {
-  margin-bottom: var(--e-2);
-  font-family: var(--f-rotulo);
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.fijado__puestos {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid;
-}
-
-.fijado__puestos li {
-  border-bottom: 1px solid;
-}
-
-.fijado__puestos a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e-4);
-  min-height: 3.25rem;
-  padding-block: var(--e-2);
-  font-family: var(--f-titular);
-  font-size: var(--t-4);
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-.fijado__puestos a::after {
-  content: '→';
-  font-family: var(--f-rotulo);
-  transition: transform 160ms var(--salida);
-}
-
-.fijado__puestos a:hover::after {
-  transform: translateX(4px);
-}
-
-@media (min-width: 60rem) {
-  .fijado__interior {
-    grid-template-columns: 7fr 5fr;
-    align-items: end;
-  }
-
-  .fijado__interior::before {
-    grid-column: 1 / -1;
-    margin-bottom: calc(var(--e-12) * -0.5);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fijado__puestos a::after {
-    transition: none;
-  }
 }
 
 /* Pie: el aviso de la convocatoria cuelga de «Redacción». */
