@@ -1,6 +1,13 @@
-// Guarda los correos que la gente deja en el pie de página.
+// Guarda los correos que la gente deja en los formularios de suscripción y avisa por correo.
 // Es la única pieza del sitio que se ejecuta en el servidor: una función de Vercel
 // (carpeta /api). El resto de la web es estática.
+//
+// Envío de correos con Resend (resend.com), por su API. Variables en Vercel:
+//   RESEND_API_KEY     clave de Resend. Sin ella no se envía nada, pero el correo se guarda igual.
+//   CORREO_AVISOS      dónde llega el aviso de cada alta (por defecto, el de Javi).
+//   CORREO_REMITENTE   remitente de la bienvenida, p. ej. «CORAL <hola@revistacoral.com>».
+//                      Solo funciona con un dominio verificado en Resend; mientras no lo haya,
+//                      no se manda bienvenida y el aviso sale de onboarding@resend.dev.
 
 const CLAVE = 'coral:correos';
 const FORMATO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -19,16 +26,57 @@ async function guardar(correo, idioma = 'es') {
       body: JSON.stringify(['HSETNX', CLAVE, correo, new Date().toISOString()]),
     });
     if (!r.ok) return 'error';
+    // HSETNX devuelve 1 si el correo es nuevo y 0 si ya estaba.
+    const nuevo = (await r.json().catch(() => ({})))?.result === 1;
     // Idioma de la newsletter de cada correo (es o ca). Si se vuelve a apuntar, se actualiza.
     await fetch(url, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(['HSET', 'coral:idiomas', correo, idioma]),
     }).catch(() => {});
-    return 'ok';
+    return nuevo ? 'nuevo' : 'repetido';
   } catch {
     return 'error';
   }
+}
+
+async function enviar({ from, to, subject, text }) {
+  const clave = process.env.RESEND_API_KEY;
+  if (!clave) return;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to, subject, text }),
+    });
+    if (!r.ok) console.error('Resend', r.status, await r.text());
+  } catch (e) {
+    console.error('Resend', e);
+  }
+}
+
+// Aviso a la redacción y bienvenida al suscriptor. Si falla, el alta ya está guardada.
+async function avisar(correo, idioma) {
+  const remitente = process.env.CORREO_REMITENTE;
+  const avisos = process.env.CORREO_AVISOS || 'javiernavarrolustres@gmail.com';
+  await Promise.all([
+    enviar({
+      from: remitente || 'CORAL <onboarding@resend.dev>',
+      to: avisos,
+      subject: `Nuevo suscriptor en CORAL: ${correo}`,
+      text: `${correo} se ha suscrito a CORAL (newsletter en ${idioma === 'ca' ? 'catalán' : 'castellano'}).\n\nLa lista completa está en Vercel → Storage → revistacoral-database → Data Browser, clave coral:correos.`,
+    }),
+    remitente &&
+      enviar({
+        from: remitente,
+        to: correo,
+        subject: idioma === 'ca' ? 'Ja ets a CORAL' : 'Ya estás en CORAL',
+        text:
+          idioma === 'ca'
+            ? 'Gràcies per subscriure’t a CORAL. T’escriurem quan publiquem articles nous.\n\nPensar és la forma més gran de plaer.\n\nhttps://revistacoral.vercel.app\n\nSi no t’hi vols quedar, respon a aquest correu i et donarem de baixa.'
+            : 'Gracias por suscribirte a CORAL. Te escribiremos cuando publiquemos artículos nuevos.\n\nPensar es la mayor forma de placer.\n\nhttps://revistacoral.vercel.app\n\nSi no quieres seguir, responde a este correo y te damos de baja.',
+      }),
+  ]);
 }
 
 export async function POST(request) {
@@ -63,7 +111,10 @@ export async function POST(request) {
 
   const idioma = datos.get('idioma') === 'ca' ? 'ca' : 'es';
   const resultado = await guardar(correo, idioma);
-  if (resultado === 'ok') return responder(200, 'Hecho. Te escribiremos cuando haya novedades.');
+  if (resultado === 'nuevo') await avisar(correo, idioma);
+  if (resultado === 'nuevo' || resultado === 'repetido') {
+    return responder(200, 'Hecho. Te escribiremos cuando haya novedades.');
+  }
   if (resultado === 'sin-configurar') {
     return responder(503, 'Todavía no podemos guardar correos. Vuelve a intentarlo dentro de unos días.');
   }
