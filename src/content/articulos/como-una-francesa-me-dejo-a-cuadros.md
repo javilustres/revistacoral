@@ -234,13 +234,17 @@ El mundo se me vino encima. Era imposible.
 
 Dupont se levantó e intentó quitarme el cuadro. Yo no lo solté. Forcejeamos un rato, como dos hombres que se disputan la misma mujer. Que era exactamente lo que éramos.
 
-Gracias a mi físico atlético, le gané el pulso al doctor Dupont. Pero con el impulso Beausemblant salió volando y el pomo rasgó el lienzo. Justo por el cuello. Ahora que lo pienso, no es tan mal final para una existencialista. A ver si ahora tiene las narices de citar a Sartre delante de Camus.
+Gracias a mi físico atlético, le gané el pulso al doctor Dupont. Pero con el impulso Beausemblant salió volando y el pomo rasgó el lienzo. Justo por el cuello. Ahora que lo pienso, no es tan mal final para una existencialista francesa.
 
 —Debe de tratarse de un error epistemológico. Beausemblant es real. Yo la vi. Yo la escuchaba. ¡Estábamos enamorados, caray!
 
 —Te apunto el cuadro en la factura.
 
-Volví a casa. La señora Puzo me vio con mala cara y me dijo que si quería comer con ellos, que iban a cocinar pasta y vendría toda la familia. Le dije que no, no hacía falta. Quería tumbarme en la cama y leer a Goethe. Ha quedado demostrado que el teatro francés no es para mí.
+Volví a casa. La señora Puzo me vio con mala cara y me dijo que si quería comer con ellos, que ya tenía la pasta al fuego y estaba toda la familia.
+
+—Le gustarás a mi *sorella*, la pequeña —dijo entre risas.
+
+Le dije que no, no hacía falta. Quería tumbarme en la cama y leer a Goethe.
 
 —Ya estoy en casa.
 
@@ -258,7 +262,7 @@ Vi que Fritz estaba en el salón. Estaba hablando por la radio con el Führer.
 
 —Ich auch, Soldat. Paris, 1940… Alle Französinnen sind Spioninnen, bis das Gegenteil bewiesen ist, Soldat. Was man nicht anfassen kann, soll man nicht glauben.
 
-Fritz ya me lo dijo cuando intenté ligar con una camarera en Marsella: todas las francesas son espías hasta que se demuestre lo contrario… cree solo lo que puedas tocar. Fritz es un tío muy racional. Qué agradable. Le regalaré algo de Wagner por su cumpleaños.
+Fritz ya me lo dijo cuando intenté ligar con una camarera en Marsella: todas las francesas son espías hasta que se demuestre lo contrario… cree solo lo que puedas tocar. Fritz es un tío muy racional. Bueno, solo en el amor. Los conflictos bélicos le quedan un poco grandes.
 
 —Da spricht jemand Französisch im Radio! —gritó de repente.
 
