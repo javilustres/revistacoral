@@ -29,13 +29,9 @@ Un artículo cada dos semanas, de 1.000 a 1.250 palabras, en castellano o en cat
 
 Una persona en cada facultad que mueva la revista, pegue carteles y nos traiga temas.
 
-## Anunciantes
+<h2 class="subrayado">Anunciantes</h2>
 
 Tu marca, en la web y en la revista impresa, ante universitarios de 18 a 25 años. Toda la información, en [Anúnciate en CORAL](/anunciate/).
-
-## Qué te llevas
-
-Tu firma publicada y un portafolio real. CORAL es una revista universitaria sin ánimo de lucro.
 
 ## Cómo apuntarte
 
