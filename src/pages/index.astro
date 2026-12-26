@@ -125,6 +125,7 @@ const datos = {
                 etiqueta={a.seccionInfo.nombre}
                 seccion={a.seccion}
                 foco={a.imagenFoco}
+                focoMovil={a.imagenFocoMovil}
                 carga={i === 0 ? 'eager' : 'lazy'}
                 tamanos="(min-width: 60rem) 100vw, 240vw"
               />
@@ -213,7 +214,7 @@ const datos = {
   {
     destacado && (
       <article class="destacado" data-largo={largo(destacado.titulo)}>
-        <Imagen src={destacado.imagen} alt="" ratio="auto" etiqueta={destacado.seccionInfo.nombre} seccion={destacado.seccion} foco={destacado.imagenFoco} tamanos="(min-width: 60rem) 100vw, 240vw" />
+        <Imagen src={destacado.imagen} alt="" ratio="auto" etiqueta={destacado.seccionInfo.nombre} seccion={destacado.seccion} foco={destacado.imagenFoco} focoMovil={destacado.imagenFocoMovil} tamanos="(min-width: 60rem) 100vw, 240vw" />
         <div class="destacado__texto">
           <div class="ancho">
             <h2 lang={ca(destacado)}><a href={destacado.url}><TextoTitular texto={destacado.tituloMarcado} /></a></h2>

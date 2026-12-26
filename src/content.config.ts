@@ -28,6 +28,8 @@ const articulos = defineCollection({
     imagenPie: z.string().optional(),
     // Punto de la imagen que debe verse siempre al recortarla (p. ej. «20% 30%»).
     imagenFoco: z.string().optional(),
+    // Encuadre en móvil (pantalla vertical), si el de escritorio deja fuera lo importante.
+    imagenFocoMovil: z.string().optional(),
     borrador: z.boolean().default(false),
   }),
 });

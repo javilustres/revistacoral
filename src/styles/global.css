@@ -2106,3 +2106,8 @@ font[style] { background: none !important; box-shadow: none !important; }
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.15em;
 }
+
+/* Encuadre propio para pantallas verticales (imagenFocoMovil). */
+@media (max-width: 60rem) {
+  .imagen[style*='--foco-movil'] { object-position: var(--foco-movil) !important; }
+}

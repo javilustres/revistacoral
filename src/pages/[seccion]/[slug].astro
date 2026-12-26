@@ -90,7 +90,7 @@ const datos = {
     {
       a.imagen && (
         <figure class="articulo__figura ancho">
-          <Imagen src={a.imagen} alt={a.imagenAlt} ratio="auto" etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} carga="eager" tamanos="(min-width: 80rem) 80rem, 100vw" />
+          <Imagen src={a.imagen} alt={a.imagenAlt} ratio="auto" etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} focoMovil={a.imagenFocoMovil} carga="eager" tamanos="(min-width: 80rem) 80rem, 100vw" />
           {a.imagenPie && <figcaption>{a.imagenPie}</figcaption>}
         </figure>
       )

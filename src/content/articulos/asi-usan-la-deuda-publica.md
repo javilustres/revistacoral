@@ -8,6 +8,7 @@ imagen: /imagenes/sanchez-feijoo-moncloa-cerca.webp
 imagenAlt: "Pedro Sánchez y Alberto Núñez Feijóo de pie, uno junto al otro, a las puertas del Palacio de la Moncloa."
 imagenPie: "Pedro Sánchez y Alberto Núñez Feijóo, el 14 de diciembre de 2026 en la Moncloa, en la reunión para el traspaso de poderes. Foto: Pool Moncloa/Carlos Herrero y Jorge Villar (lamoncloa.gob.es)."
 imagenFoco: "50% 40%"
+imagenFocoMovil: "87% 30%"
 etiquetas: [deuda pública, economía, unión europea]
 ---
 

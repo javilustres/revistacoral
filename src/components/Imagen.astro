@@ -15,10 +15,11 @@ const {
   carga = 'lazy',
   seccion,
   foco,
+  focoMovil,
   tamanos = '(min-width: 60rem) 33vw, 100vw',
 } = Astro.props;
 const tono = tonoDe(seccion);
-const estilo = `aspect-ratio:${ratio}${tono ? `;--tono:${tono}` : ''}${foco ? `;object-position:${foco}` : ''}`;
+const estilo = `aspect-ratio:${ratio}${tono ? `;--tono:${tono}` : ''}${foco ? `;object-position:${foco}` : ''}${focoMovil ? `;--foco-movil:${focoMovil}` : ''}`;
 
 const mini = (ancho: number) => `/imagenes/mini/${path.parse(src ?? '').name}-${ancho}.webp`;
 const copias =
