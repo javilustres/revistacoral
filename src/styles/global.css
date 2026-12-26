@@ -2063,3 +2063,10 @@ font[style] { background: none !important; box-shadow: none !important; }
   max-width: 38rem;
   margin-bottom: var(--e-4);
 }
+
+/* Ladillos subrayados (puestos de «CORAL te busca»). */
+.prosa .subrayado {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.15em;
+}

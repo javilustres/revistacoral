@@ -10,27 +10,24 @@ etiquetas: [coral, redacción, únete, anunciantes]
 
 CORAL crece y necesita gente. Estos son los puestos.
 
-## Jefes de sección
+<h2 class="subrayado">Jefes de sección</h2>
 
 - **Ciencia:** física, biología, tecnología, medio ambiente.
 - **Salud:** sueño, alimentación, deporte, salud mental.
 
 Escribes un artículo cada dos semanas y coordinas a los redactores de tu sección.
 
-## Fotógrafos
+<h2 class="subrayado">Fotógrafos</h2>
 
 Retratos, facultades, Palma y actos. Fotos reales, con tu nombre en el pie. Sin inteligencia artificial.
 
-## Redactores
+<h2 class="subrayado">Redactores</h2>
 
 Un artículo cada dos semanas, de 1.000 a 1.250 palabras, en castellano o en catalán. Para cualquier sección: Literatura, Diseño, Filosofía, Economía, Política, Publicidad, Ensayo, Deportes, Música o Cine.
 
-## Otros puestos
+<h2 class="subrayado">Representantes en cada facultad</h2>
 
-- Corrección, en castellano y en catalán.
-- Ilustración.
-- Vídeo y redes.
-- Representantes en cada universidad.
+Una persona en cada facultad que mueva la revista, pegue carteles y nos traiga temas.
 
 ## Anunciantes
 
