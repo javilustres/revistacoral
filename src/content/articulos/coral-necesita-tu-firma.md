@@ -1,5 +1,5 @@
 ---
-titulo: "CORAL te busca"
+titulo: "CORAL necesita tu firma"
 extracto: "Redactores, fotógrafos, dos jefes de sección y anunciantes. Los puestos y cómo apuntarte."
 fecha: 2026-12-26T10:00:00+01:00
 seccion: coral

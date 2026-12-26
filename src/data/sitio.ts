@@ -11,7 +11,7 @@ export const SITIO = {
   // Correo al que escriben los anunciantes. Cambiarlo aquí cuando haya correo con dominio propio.
   correoAnunciantes: 'javiernavarrolustres@gmail.com',
   // Artículo fijado con los puestos que busca la revista (pie, menú y Redacción).
-  convocatoria: '/coral/coral-te-busca/',
+  convocatoria: '/coral/coral-necesita-tu-firma/',
   agencia: 'Florey',
   urlAgencia: 'https://florey.es',
 };

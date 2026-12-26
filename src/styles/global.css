@@ -2002,25 +2002,38 @@ font[style] { background: none !important; box-shadow: none !important; }
 .prosa__figura figcaption { text-align: left; }
 
 /* ───────── Fijado: el artículo de la casa (sección Coral) bajo el carrusel ─────────
-   Una tira coral a todo el ancho: titular y las dos acciones en una sola línea. */
+   Tira coral a todo el ancho: símbolo, titular con una línea que explica de qué va y las
+   dos acciones. En el móvil se apila. */
 
 .fijado {
+  --punto: var(--crema);
   background: var(--coral);
   color: var(--negro);
-  padding-block: var(--e-6);
+  padding-block: var(--e-12);
 }
 
 .fijado__interior {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--e-4) var(--e-8);
+  gap: var(--e-6) var(--e-8);
+}
+
+.fijado__simbolo {
+  display: block;
+  color: var(--negro);
+}
+
+.fijado__simbolo .simbolo {
+  display: block;
+  width: clamp(3.5rem, 2rem + 6vw, 9.5rem);
+  height: auto;
 }
 
 .fijado__titulo {
-  font-size: var(--t-3);
-  line-height: 1.1;
+  font-size: var(--t-1);
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 
 .fijado__titulo a {
@@ -2029,12 +2042,35 @@ font[style] { background: none !important; box-shadow: none !important; }
 
 .fijado__titulo a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.1em;
+}
+
+.fijado__extracto {
+  max-width: 40rem;
+  margin-top: var(--e-3);
+  font-size: var(--t-lectura);
+}
+
+.fijado .acciones {
+  grid-column: 1 / -1;
 }
 
 .fijado .enlace {
   color: var(--negro);
+}
+
+@media (min-width: 60rem) {
+  .fijado__interior {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--e-8) var(--e-12);
+  }
+
+  .fijado .acciones {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* Pie: el aviso de la convocatoria cuelga de «Redacción». */

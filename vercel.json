@@ -1,13 +1,23 @@
 {
   "redirects": [
     {
+      "source": "/coral/coral-te-busca/",
+      "destination": "/coral/coral-necesita-tu-firma/",
+      "permanent": true
+    },
+    {
+      "source": "/coral/coral-te-busca",
+      "destination": "/coral/coral-necesita-tu-firma/",
+      "permanent": true
+    },
+    {
       "source": "/coral/quieres-firmar-en-coral/",
-      "destination": "/coral/coral-te-busca/",
+      "destination": "/coral/coral-necesita-tu-firma/",
       "permanent": true
     },
     {
       "source": "/coral/quieres-firmar-en-coral",
-      "destination": "/coral/coral-te-busca/",
+      "destination": "/coral/coral-necesita-tu-firma/",
       "permanent": true
     },
     {

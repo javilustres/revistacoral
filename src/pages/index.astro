@@ -6,6 +6,7 @@ import Tarjeta from '../components/Tarjeta.astro';
 import Imagen from '../components/Imagen.astro';
 import Anuncio from '../components/Anuncio.astro';
 import Cubierta from '../components/Cubierta.astro';
+import Simbolo from '../components/Simbolo.astro';
 import { getArticulos, fechaLarga } from '../lib/articulos';
 import { SECCIONES, SECCIONES_CASA, SITIO } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
@@ -174,9 +175,13 @@ const datos = {
     fijado && (
       <section class="fijado" aria-labelledby="fijado-titulo">
         <div class="ancho fijado__interior">
-          <h2 class="fijado__titulo" id="fijado-titulo" lang={ca(fijado)}>
-            <a href={fijado.url}><TextoTitular texto={fijado.tituloMarcado} /></a>
-          </h2>
+          <a class="fijado__simbolo" href={fijado.url} tabindex="-1" aria-hidden="true"><Simbolo /></a>
+          <div class="fijado__texto">
+            <h2 class="fijado__titulo" id="fijado-titulo" lang={ca(fijado)}>
+              <a href={fijado.url}><TextoTitular texto={fijado.tituloMarcado} /></a>
+            </h2>
+            <p class="fijado__extracto">¿Escribes, haces fotos o tienes una marca? Buscamos jefes de sección de Ciencia y Salud, fotógrafos, redactores, representantes en cada facultad y anunciantes. No hace falta experiencia.</p>
+          </div>
           <p class="acciones">
             <a class="boton boton--fuerte" href={fijado.url}>Ver los puestos</a>
             <a class="enlace" href="/anunciate/">Anúnciate en CORAL</a>
