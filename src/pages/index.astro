@@ -7,7 +7,7 @@ import Imagen from '../components/Imagen.astro';
 import Anuncio from '../components/Anuncio.astro';
 import Cubierta from '../components/Cubierta.astro';
 import { getArticulos, fechaLarga } from '../lib/articulos';
-import { SECCIONES, SITIO } from '../data/sitio';
+import { SECCIONES, SECCIONES_CASA, SITIO } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
 import sharp from 'sharp';
 
@@ -23,6 +23,11 @@ const usar = <T extends { slug: string } | undefined>(a: T) => {
 };
 const libres = () => todos.filter((a) => !usados.has(a.slug));
 
+// 0. Fijado: el artículo de la casa que abre la portada en grande, bajo el carrusel.
+// Se aparta antes que nada para que no salga en ningún otro bloque.
+const fijado = usar(todos.find((a) => a.fijado));
+const deLaCasa = (a: { seccion: string }) => SECCIONES_CASA.includes(a.seccion);
+
 // 1. Carrusel: los cinco artículos más recientes cuya imagen sea de calidad alta
 // (horizontal y de al menos 1500 px de ancho), porque aquí la foto ocupa toda la
 // pantalla. Un artículo con `portada: true` se fija delante, si su imagen cumple.
@@ -37,7 +42,7 @@ const calidadAlta = async (src?: string) => {
   }
 };
 const aptos = [];
-for (const a of todos) if (await calidadAlta(a.imagen)) aptos.push(a);
+for (const a of libres()) if (!deLaCasa(a) && (await calidadAlta(a.imagen))) aptos.push(a);
 
 // Titular del carrusel: va en una sola línea. Si tiene dos partes (dos puntos, punto y
 // coma, raya, interrogación, coma o una «y» con al menos tres palabras a cada lado),
@@ -56,7 +61,7 @@ const enPortada = [...aptos.filter((a) => a.portada), ...aptos.filter((a) => !a.
 enPortada.forEach(usar);
 
 // 2. Lo último: los cuatro más recientes que no estén en el carrusel: uno grande y tres en columna.
-const ultimas = libres().slice(0, 4);
+const ultimas = libres().filter((a) => !deLaCasa(a)).slice(0, 4);
 ultimas.forEach(usar);
 
 // 3. Destacado a sangre: la entrevista más reciente, si no está ya en el carrusel.
@@ -65,7 +70,7 @@ const destacado = usar(libres().find((a) => a.formato === 'entrevista'));
 // 4. Por secciones: todas las secciones con artículos y hasta cuatro piezas de cada una.
 // Aquí sí se repiten: abre cada bloque la pieza más reciente que no haya salido arriba, si la hay.
 const vistosArriba = new Set(usados);
-const bloques = SECCIONES.map((s) => {
+const bloques = SECCIONES.filter((s) => !SECCIONES_CASA.includes(s.slug)).map((s) => {
   const piezas = todos.filter((a) => a.seccion === s.slug);
   const principal = piezas.find((a) => !vistosArriba.has(a.slug)) ?? piezas[0];
   return { seccion: s, principal, resto: piezas.filter((a) => a !== principal).slice(0, 3) };
@@ -81,7 +86,7 @@ const anchoBloque = (i: number, n: number) => {
 
 // 5. Del archivo: la pieza más antigua, solo si no ha salido ya más arriba.
 const ultima = todos[todos.length - 1];
-const delArchivo = todos.length > 8 && ultima && !vistosArriba.has(ultima.slug) ? ultima : undefined;
+const delArchivo = todos.length > 8 && ultima && !vistosArriba.has(ultima.slug) && !deLaCasa(ultima) ? ultima : undefined;
 
 const largo = (t: string) => (t.length > 85 ? 'largo' : t.length > 48 ? 'medio' : 'corto');
 const ca = (a: { idioma: string }) => (a.idioma === 'ca' ? 'ca' : undefined);
@@ -162,6 +167,34 @@ const datos = {
       </section>
     ) : (
       <p class="sin-articulos ancho">{SITIO.frase}.</p>
+    )
+  }
+
+  {
+    fijado && (
+      <section class="fijado" aria-labelledby="fijado-titulo">
+        <div class="ancho fijado__interior">
+          <div class="fijado__texto">
+            <p class="fijado__seccion"><a href={`/${fijado.seccion}/`}>{fijado.seccionInfo.nombre}</a></p>
+            <h2 class="fijado__titulo" id="fijado-titulo" lang={ca(fijado)}>
+              <a href={fijado.url}><TextoTitular texto={fijado.tituloMarcado} /></a>
+            </h2>
+            <p class="fijado__extracto" lang={ca(fijado)}>{fijado.extracto}</p>
+            <p class="acciones">
+              <a class="boton boton--fuerte" href={fijado.url}>Ver los puestos</a>
+              <a class="enlace" href="/anunciate/">Anúnciate en CORAL</a>
+            </p>
+          </div>
+          {fijado.puestos.length > 0 && (
+            <div class="fijado__lista">
+              <h3>Buscamos</h3>
+              <ul class="fijado__puestos">
+                {fijado.puestos.map((p) => <li><a href={fijado.url}>{p}</a></li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
     )
   }
 

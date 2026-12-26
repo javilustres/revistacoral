@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { AUTORES, SECCIONES } from '../data/sitio';
+import { AUTORES, SECCIONES, SECCIONES_CASA } from '../data/sitio';
 
 // Un artículo con `fecha` futura está programado: no se publica hasta que llega su
 // hora. La web es estática, así que lo saca la siguiente compilación (ver
@@ -45,5 +45,5 @@ export const jsonld = (datos: unknown) => JSON.stringify(datos).replace(/</g, '\
 // ni en la portada hasta que estrenan la primera pieza.
 export async function getSeccionesVivas() {
   const vivas = new Set((await getArticulos()).map((a) => a.seccion));
-  return SECCIONES.filter((s) => vivas.has(s.slug));
+  return SECCIONES.filter((s) => vivas.has(s.slug) && !SECCIONES_CASA.includes(s.slug));
 }

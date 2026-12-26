@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getArticulos } from '../lib/articulos';
-import { AUTORES } from '../data/sitio';
+import { AUTORES, SITIO } from '../data/sitio';
 import Retrato from '../components/Retrato.astro';
 
 const articulos = await getArticulos();
@@ -32,5 +32,11 @@ const cuenta = (slug: string) => articulos.filter((a) => a.autor === slug).lengt
         ))
       }
     </ul>
+
+    <aside class="unete" aria-labelledby="unete-titulo">
+      <h2 id="unete-titulo">¿Quieres estar en esta página?</h2>
+      <p>Buscamos jefes de sección de Ciencia y Salud, fotógrafos, redactores para todas las secciones y anunciantes.</p>
+      <p><a class="boton boton--fuerte" href={SITIO.convocatoria}>Ver los puestos</a></p>
+    </aside>
   </div>
 </Base>
