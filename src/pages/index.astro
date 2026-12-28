@@ -85,9 +85,12 @@ const anchoBloque = (i: number, n: number) => {
   return sobran === 1 ? 12 : 6;
 };
 
-// 5. Del archivo: la pieza más antigua, solo si no ha salido ya más arriba.
-const ultima = todos[todos.length - 1];
-const delArchivo = todos.length > 8 && ultima && !vistosArriba.has(ultima.slug) && !deLaCasa(ultima) ? ultima : undefined;
+// 5. Del archivo: cambia cada día. Candidatas: las piezas con imagen que no han salido más arriba
+// (ni carrusel, ni «Lo último», ni destacado). La web es estática, así que se pintan todas ocultas
+// y un pequeño script enseña la del día; sin JavaScript sale la del día en que se publicó la web.
+const candidatasArchivo = todos.length > 8 ? todos.filter((a) => a.imagen && !vistosArriba.has(a.slug) && !deLaCasa(a)) : [];
+const diaDe = (t: number) => Math.floor((t + 3600000) / 86400000); // día de Madrid, aprox. (UTC+1)
+const archivoHoy = candidatasArchivo.length ? diaDe(Date.now()) % candidatasArchivo.length : -1;
 
 const largo = (t: string) => (t.length > 85 ? 'largo' : t.length > 48 ? 'medio' : 'corto');
 const ca = (a: { idioma: string }) => (a.idioma === 'ca' ? 'ca' : undefined);
@@ -269,23 +272,30 @@ const datos = {
   </section>
 
   {
-    delArchivo && (
-      <section class="archivo ancho" aria-labelledby="archivo-titulo">
+    candidatasArchivo.map((a, i) => (
+      <section class="archivo ancho" aria-labelledby={`archivo-titulo-${i}`} data-archivo hidden={i !== archivoHoy}>
         <div class="archivo__interior">
-          <Imagen src={delArchivo.imagen} alt="" ratio="auto" etiqueta={delArchivo.seccionInfo.nombre} seccion={delArchivo.seccion} foco={delArchivo.imagenFoco} tamanos="(min-width: 60rem) 50vw, 100vw" />
+          <Imagen src={a.imagen} alt="" ratio="auto" etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} tamanos="(min-width: 60rem) 50vw, 100vw" />
           <div class="archivo__texto">
-            <h2 id="archivo-titulo">Del archivo</h2>
-            <p><time datetime={delArchivo.fecha.toISOString()}>{fechaLarga(delArchivo.fecha)}</time></p>
-            <p class="archivo__titulo" lang={ca(delArchivo)}><a href={delArchivo.url}><TextoTitular texto={delArchivo.tituloMarcado} /></a></p>
-            <p lang={ca(delArchivo)}>{delArchivo.extracto}</p>
+            <h2 id={`archivo-titulo-${i}`}>Del archivo</h2>
+            <p><time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time></p>
+            <p class="archivo__titulo" lang={ca(a)}><a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a></p>
+            <p lang={ca(a)}>{a.extracto}</p>
           </div>
         </div>
       </section>
-    )
+    ))
   }
 </Base>
 
 <script>
+  // Del archivo: una pieza distinta cada día (misma cuenta que en el servidor).
+  const piezasArchivo = document.querySelectorAll<HTMLElement>('[data-archivo]');
+  if (piezasArchivo.length) {
+    const hoy = Math.floor((Date.now() + 3600000) / 86400000) % piezasArchivo.length;
+    piezasArchivo.forEach((el, i) => (el.hidden = i !== hoy));
+  }
+
   // Carrusel de portada: desplazamiento nativo con anclaje, puntos y avance automático
   // que se detiene con el botón, con el ratón encima, con el foco dentro o si la persona
   // ha pedido menos movimiento en su sistema.
