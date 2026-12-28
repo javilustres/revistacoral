@@ -1,5 +1,5 @@
 ---
-titulo: "Los 3 pilares de oratoria: Ethos, Pathos y Logos"
+titulo: "Descubre los 3 pilares de la oratoria"
 extracto: "Quien te escucha se está haciendo tres preguntas, y quizá tú no estés contestando ninguna."
 fecha: 2026-12-28T20:00:00+01:00
 seccion: oratoria
