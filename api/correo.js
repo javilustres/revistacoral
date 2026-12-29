@@ -14,7 +14,7 @@ const FORMATO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Almacén: Upstash Redis por su API REST. Guarda correo → fecha del consentimiento.
 // HSETNX no pisa la fecha si el correo ya estaba, así que apuntarse dos veces no duplica.
-async function guardar(correo, idioma = 'es') {
+async function guardar(correo, idioma = 'es', nombre = '') {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return 'sin-configurar';
@@ -34,6 +34,14 @@ async function guardar(correo, idioma = 'es') {
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(['HSET', 'coral:idiomas', correo, idioma]),
     }).catch(() => {});
+    // Nombre, si lo ha dejado (opcional). Si se vuelve a apuntar con otro nombre, se actualiza.
+    if (nombre) {
+      await fetch(url, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(['HSET', 'coral:nombres', correo, nombre]),
+      }).catch(() => {});
+    }
     return nuevo ? 'nuevo' : 'repetido';
   } catch {
     return 'error';
@@ -56,15 +64,15 @@ async function enviar({ from, to, subject, text }) {
 }
 
 // Aviso a la redacción y bienvenida al suscriptor. Si falla, el alta ya está guardada.
-async function avisar(correo, idioma) {
+async function avisar(correo, idioma, nombre = '') {
   const remitente = process.env.CORREO_REMITENTE;
   const avisos = process.env.CORREO_AVISOS || 'javiernavarrolustres@gmail.com';
   await Promise.all([
     enviar({
       from: remitente || 'CORAL <onboarding@resend.dev>',
       to: avisos,
-      subject: `Nuevo suscriptor en CORAL: ${correo}`,
-      text: `${correo} se ha suscrito a CORAL (newsletter en ${idioma === 'ca' ? 'catalán' : 'castellano'}).\n\nLa lista completa está en Vercel → Storage → revistacoral-database → Data Browser, clave coral:correos.`,
+      subject: `Nuevo suscriptor en CORAL: ${nombre ? `${nombre} (${correo})` : correo}`,
+      text: `${nombre ? `${nombre} (${correo})` : correo} se ha suscrito a CORAL (newsletter en ${idioma === 'ca' ? 'catalán' : 'castellano'}).\n\nLa lista completa está en Vercel → Storage → revistacoral-database → Data Browser, clave coral:correos (nombres en coral:nombres).`,
     }),
     remitente &&
       enviar({
@@ -73,8 +81,8 @@ async function avisar(correo, idioma) {
         subject: idioma === 'ca' ? 'Ja ets a CORAL' : 'Ya estás en CORAL',
         text:
           idioma === 'ca'
-            ? 'Gràcies per subscriure’t a CORAL. T’escriurem quan publiquem articles nous.\n\nPensar és la forma més gran de plaer.\n\nhttps://revistacoral.vercel.app\n\nSi no t’hi vols quedar, respon a aquest correu i et donarem de baixa.'
-            : 'Gracias por suscribirte a CORAL. Te escribiremos cuando publiquemos artículos nuevos.\n\nPensar es la mayor forma de placer.\n\nhttps://revistacoral.vercel.app\n\nSi no quieres seguir, responde a este correo y te damos de baja.',
+            ? (nombre ? `Hola, ${nombre}:\n\n` : '') + 'Gràcies per subscriure’t a CORAL. T’escriurem quan publiquem articles nous.\n\nPensar és la forma més gran de plaer.\n\nhttps://revistacoral.vercel.app\n\nSi no t’hi vols quedar, respon a aquest correu i et donarem de baixa.'
+            : (nombre ? `Hola, ${nombre}:\n\n` : '') + 'Gracias por suscribirte a CORAL. Te escribiremos cuando publiquemos artículos nuevos.\n\nPensar es la mayor forma de placer.\n\nhttps://revistacoral.vercel.app\n\nSi no quieres seguir, responde a este correo y te damos de baja.',
       }),
   ]);
 }
@@ -110,8 +118,10 @@ export async function POST(request) {
   }
 
   const idioma = datos.get('idioma') === 'ca' ? 'ca' : 'es';
-  const resultado = await guardar(correo, idioma);
-  if (resultado === 'nuevo') await avisar(correo, idioma);
+  // Nombre opcional: sin saltos de línea ni caracteres de control, y como mucho 80 caracteres.
+  const nombre = String(datos.get('nombre') ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const resultado = await guardar(correo, idioma, nombre);
+  if (resultado === 'nuevo') await avisar(correo, idioma, nombre);
   if (resultado === 'nuevo' || resultado === 'repetido') {
     return responder(200, 'Hecho. Te escribiremos cuando haya novedades.');
   }

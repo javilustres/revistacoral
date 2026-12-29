@@ -1,10 +1,13 @@
 ---
 // Formulario de suscripción. Lo usan el pie, la portada y la mitad de cada artículo:
 // `id` tiene que ser distinto en cada uno de ellos dentro de la misma página.
+// El nombre es opcional; el correo y la casilla, obligatorios.
 const { id } = Astro.props;
 ---
 
 <form class="alta" action="/api/correo" method="post" data-alta>
+  <label for={`${id}-nombre`}>Tu nombre</label>
+  <input class="alta__nombre" id={`${id}-nombre`} name="nombre" type="text" autocomplete="given-name" maxlength="80" />
   <label for={`${id}-correo`}>Tu correo</label>
   <div class="campo-fila">
     <input id={`${id}-correo`} name="correo" type="email" required autocomplete="email" maxlength="254" />

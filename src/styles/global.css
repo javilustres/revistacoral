@@ -2111,3 +2111,8 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (max-width: 60rem) {
   .imagen[style*='--foco-movil'] { object-position: var(--foco-movil) !important; }
 }
+
+/* Campo de nombre en los formularios de suscripción (opcional). */
+.alta__nombre {
+  margin-bottom: var(--e-3);
+}

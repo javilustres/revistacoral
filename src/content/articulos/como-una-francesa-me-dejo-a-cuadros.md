@@ -186,15 +186,15 @@ Volví a la consulta con el cuadro entre mis brazos.
 
 —Espera.
 
-El doctor Dupont puso una cara de póker y apuntó algo en su libreta. Me enfadé. Seguramente estaba apuntando el poema que le dije antes porque vio que me consiguió una mujer atractiva.
+El doctor Dupont puso una cara de póker y anotó algo en su libreta. Me enfadé. Seguramente estaba apuntando el poema que le dije antes porque vio que me consiguió una mujer atractiva.
 
 —Doctor, no me robe usted el poema o tendremos problemas.
 
-—No, no se preocupe.
+—No, no te preocupes.
 
 Volvió a apuntar algo en su libreta.
 
-—Doctor, usted me preocupa. ¿Se encuentra bien?
+—Doctor, ¿se encuentra bien?
 
 —Perfectamente.
 
