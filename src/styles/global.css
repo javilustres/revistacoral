@@ -524,7 +524,7 @@ input[type='text'] {
   justify-self: end;
 }
 
-/* Secciones agrupadas por bloques (Poder, Ideas, Cultura, Vida). */
+/* Secciones agrupadas por bloques (Poder, Pensamiento, Arte, Vida). */
 .menu__bloques {
   display: grid;
   gap: var(--e-6);

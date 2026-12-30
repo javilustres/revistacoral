@@ -5,7 +5,7 @@ export const SITIO = {
   nombre: 'CORAL',
   lema: 'Revista de pensamiento crítico',
   descripcion:
-    'CORAL es una revista de pensamiento crítico para jóvenes universitarios: política, economía, derecho, filosofía, psicología, sociedad, oratoria, literatura, relato, arte, diseño, cine, música y deportes.',
+    'CORAL es una revista de pensamiento crítico para jóvenes universitarios: política, economía, derecho, filosofía, psicología, sociedad, oratoria, literatura, pintura, cine, música y deportes.',
   frase: 'Pensar es la mayor forma de placer',
   instagram: 'https://www.instagram.com/revistacoral.ib/',
   // Correo al que escriben los anunciantes. Cambiarlo aquí cuando haya correo con dominio propio.
@@ -22,8 +22,8 @@ export const SITIO = {
 // siguen este orden.
 export const BLOQUES = [
   { slug: 'poder', nombre: 'Poder' },
-  { slug: 'ideas', nombre: 'Ideas' },
-  { slug: 'cultura', nombre: 'Cultura' },
+  { slug: 'pensamiento', nombre: 'Pensamiento' },
+  { slug: 'arte', nombre: 'Arte' },
   { slug: 'vida', nombre: 'Vida' },
 ] as const;
 
@@ -33,18 +33,16 @@ export const SECCIONES = [
   { slug: 'politica', nombre: 'Política', bloque: 'poder', tono: 'oklch(0.36 0.05 250)' },
   { slug: 'economia', nombre: 'Economía', bloque: 'poder', tono: 'oklch(0.40 0.05 210)' },
   { slug: 'derecho', nombre: 'Derecho', bloque: 'poder', tono: 'oklch(0.34 0.04 230)' },
-  { slug: 'filosofia', nombre: 'Filosofía', bloque: 'ideas', tono: 'oklch(0.40 0.05 110)' },
-  { slug: 'psicologia', nombre: 'Psicología', bloque: 'ideas', tono: 'oklch(0.42 0.05 160)' },
-  { slug: 'sociedad', nombre: 'Sociedad', bloque: 'ideas', tono: 'oklch(0.42 0.06 95)' },
+  { slug: 'filosofia', nombre: 'Filosofía', bloque: 'pensamiento', tono: 'oklch(0.40 0.05 110)' },
+  { slug: 'psicologia', nombre: 'Psicología', bloque: 'pensamiento', tono: 'oklch(0.42 0.05 160)' },
+  { slug: 'sociedad', nombre: 'Sociedad', bloque: 'pensamiento', tono: 'oklch(0.42 0.06 95)' },
   // Oratoria: sin jefe de sección definitivo por ahora (dic 2026); la estrena Antoni Pons.
-  { slug: 'oratoria', nombre: 'Oratoria', bloque: 'ideas', tono: 'oklch(0.40 0.06 275)' },
-  // Literatura: lo que se escribe sobre libros y autores. La ficción va en Relato.
-  { slug: 'literatura', nombre: 'Literatura', bloque: 'cultura', tono: 'oklch(0.42 0.07 25)' },
-  { slug: 'relato', nombre: 'Relato', bloque: 'cultura', tono: 'oklch(0.40 0.08 10)' },
-  // La dirección sigue siendo /diseno/; el nombre incluye la pintura y las demás artes.
-  { slug: 'diseno', nombre: 'Arte y diseño', bloque: 'cultura', tono: 'oklch(0.45 0.06 70)' },
-  { slug: 'cine', nombre: 'Cine', bloque: 'cultura', tono: 'oklch(0.34 0.03 60)' },
-  { slug: 'musica', nombre: 'Música', bloque: 'cultura', tono: 'oklch(0.38 0.06 300)' },
+  { slug: 'oratoria', nombre: 'Oratoria', bloque: 'pensamiento', tono: 'oklch(0.40 0.06 275)' },
+  // Literatura: sobre libros y autores, y también los relatos (formato «relato»).
+  { slug: 'literatura', nombre: 'Literatura', bloque: 'arte', tono: 'oklch(0.42 0.07 25)' },
+  { slug: 'pintura', nombre: 'Pintura', bloque: 'arte', tono: 'oklch(0.45 0.06 70)' },
+  { slug: 'cine', nombre: 'Cine', bloque: 'arte', tono: 'oklch(0.34 0.03 60)' },
+  { slug: 'musica', nombre: 'Música', bloque: 'arte', tono: 'oklch(0.38 0.06 300)' },
   { slug: 'deportes', nombre: 'Deportes', bloque: 'vida', tono: 'oklch(0.44 0.08 45)' },
   // Ciencia y Salud esperan a su jefe de sección: no salen hasta su primer artículo.
   { slug: 'ciencia', nombre: 'Ciencia', bloque: 'vida', tono: 'oklch(0.40 0.06 185)' },

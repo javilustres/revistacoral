@@ -48,7 +48,7 @@ export async function getSeccionesVivas() {
   return SECCIONES.filter((s) => vivas.has(s.slug) && !SECCIONES_CASA.includes(s.slug));
 }
 
-// Bloques del menú (Poder, Ideas, Cultura, Vida) con sus secciones vivas; los vacíos no salen.
+// Bloques del menú (Poder, Pensamiento, Arte, Vida) con sus secciones vivas; los vacíos no salen.
 export async function getBloquesVivos() {
   const vivas = await getSeccionesVivas();
   return BLOQUES.map((b) => ({ ...b, secciones: vivas.filter((s) => s.bloque === b.slug) })).filter(

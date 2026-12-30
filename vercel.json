@@ -62,12 +62,12 @@
     },
     {
       "source": "/ensayo/camille-no-murio",
-      "destination": "/diseno/camille-no-murio/",
+      "destination": "/pintura/camille-no-murio/",
       "permanent": true
     },
     {
       "source": "/ensayo/camille-no-murio/",
-      "destination": "/diseno/camille-no-murio/",
+      "destination": "/pintura/camille-no-murio/",
       "permanent": true
     },
     {
@@ -101,16 +101,6 @@
       "permanent": true
     },
     {
-      "source": "/literatura/como-una-francesa-me-dejo-a-cuadros",
-      "destination": "/relato/como-una-francesa-me-dejo-a-cuadros/",
-      "permanent": true
-    },
-    {
-      "source": "/literatura/como-una-francesa-me-dejo-a-cuadros/",
-      "destination": "/relato/como-una-francesa-me-dejo-a-cuadros/",
-      "permanent": true
-    },
-    {
       "source": "/ensayo",
       "destination": "/",
       "permanent": true
@@ -128,6 +118,46 @@
     {
       "source": "/publicidad/",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/relato/como-una-francesa-me-dejo-a-cuadros",
+      "destination": "/literatura/como-una-francesa-me-dejo-a-cuadros/",
+      "permanent": true
+    },
+    {
+      "source": "/relato/como-una-francesa-me-dejo-a-cuadros/",
+      "destination": "/literatura/como-una-francesa-me-dejo-a-cuadros/",
+      "permanent": true
+    },
+    {
+      "source": "/diseno/camille-no-murio",
+      "destination": "/pintura/camille-no-murio/",
+      "permanent": true
+    },
+    {
+      "source": "/diseno/camille-no-murio/",
+      "destination": "/pintura/camille-no-murio/",
+      "permanent": true
+    },
+    {
+      "source": "/relato",
+      "destination": "/literatura/",
+      "permanent": true
+    },
+    {
+      "source": "/relato/",
+      "destination": "/literatura/",
+      "permanent": true
+    },
+    {
+      "source": "/diseno",
+      "destination": "/pintura/",
+      "permanent": true
+    },
+    {
+      "source": "/diseno/",
+      "destination": "/pintura/",
       "permanent": true
     }
   ]
