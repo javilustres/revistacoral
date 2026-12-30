@@ -49,6 +49,8 @@ with sync_playwright() as w:
         g.goto(f'file://{f.resolve()}'); g.evaluate('document.fonts.ready')
         if n==1: print('cuerpo del titular:', g.evaluate('''(max)=>{const h=document.querySelector('h1'),t=document.querySelector('.t');if(h.innerHTML.includes('<br>'))h.style.whiteSpace='nowrap';let z=max;
           for(;z>60;z-=2){h.style.fontSize=z+'px';const lines=Math.round(h.offsetHeight/(z*1.04));if(h.scrollWidth<=h.clientWidth&&lines<=4&&t.offsetHeight<=760)break}return z}''',p.get('cuerpo',230)))
+        # Láminas de texto largas: se reduce la letra (de 56 px hasta 40 como mínimo) hasta que quepan.
+        g.evaluate("""()=>{for(const x of document.querySelectorAll('.x')){const ps=x.querySelectorAll('p:not(.s)');for(let z=56;z>=40&&x.scrollHeight>x.clientHeight+2;z-=2)ps.forEach(q=>q.style.fontSize=z+'px')}}""")
         bad=g.evaluate("[...document.querySelectorAll('.x')].some(e=>e.scrollHeight>e.clientHeight+2)")
         assert not bad, f'La diapositiva {n} no cabe'
         g.screenshot(path=str(out/f'{n}.jpg'),type='jpeg',quality=93); f.unlink()
