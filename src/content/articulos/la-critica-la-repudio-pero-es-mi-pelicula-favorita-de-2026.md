@@ -1,5 +1,5 @@
 ---
-titulo: "La crítica la repudió, pero es mi película favorita de 2026"
+titulo: "“La crítica la repudió, pero es mi película favorita de 2026”"
 extracto: "La historia de cómo la última película de Tom Cruise fracasó en taquilla."
 fecha: 2026-12-30T20:00:00+01:00
 seccion: cine

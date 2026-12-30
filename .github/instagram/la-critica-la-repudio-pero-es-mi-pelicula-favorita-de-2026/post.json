@@ -1,6 +1,6 @@
 {
-  "titulo": "La crítica la repudió, pero es mi película favorita de 2026",
-  "portada": "La crítica la <b>repudió</b>,<br>pero es mi película<br><b>favorita</b> de 2026",
+  "titulo": "“La crítica la repudió, pero es mi película favorita de 2026”",
+  "portada": "<span style='font-size:.55em;vertical-align:.55em'>“</span>La crítica la <b>repudió</b>,<br>pero es mi película<br><b>favorita</b> de 2026<span style='font-size:.55em;vertical-align:.55em'>”</span>",
   "autor": "Jorge Fernández",
   "rotulo": "Cine · Jorge Fernández",
   "firma": "Una crítica de Jorge Fernández",
@@ -23,7 +23,7 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien solo conoce al Tom Cruise que se cuelga de los aviones.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "La historia de cómo la última película de Tom Cruise fracasó en taquilla. Costó entre 160 y 180 millones de dólares y recaudó unos 51. ¿La rechazó el público o no supo venderse?\n\n«La crítica la repudió, pero es mi película favorita de 2026», una crítica de Jorge Fernández en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Tom Cruise en «Digger» (2026), de Alejandro González Iñárritu. Foto: Warner Bros. Pictures.",
+  "texto": "La historia de cómo la última película de Tom Cruise fracasó en taquilla. Costó entre 160 y 180 millones de dólares y recaudó unos 51. ¿La rechazó el público o no supo venderse?\n\n“La crítica la repudió, pero es mi película favorita de 2026”, una crítica de Jorge Fernández en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: Tom Cruise en «Digger» (2026), de Alejandro González Iñárritu. Foto: Warner Bros. Pictures.",
   "velo": "linear-gradient(#16120f88 0,#16120f00 12%,#16120f00 52%,#16120fb0 62%,#16120fe8 72%,#16120f 86%)",
   "fondo": "portada.jpg"
 }
