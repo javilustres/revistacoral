@@ -2,7 +2,8 @@
 titulo: "Cómo una francesa me dejó a cuadros"
 extracto: "Un domingo, en la sala de espera del psiquiatra, un Modigliani empieza a hablar. Y dice justo lo que uno quiere oír."
 fecha: 2026-12-10T09:00:00+01:00
-seccion: literatura
+seccion: relato
+formato: relato
 autor: javi-lustres
 etiquetas: [relato]
 imagen: /imagenes/modigliani-desnudo-cojin-blanco-1917.webp

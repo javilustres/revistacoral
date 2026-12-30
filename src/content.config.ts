@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { AUTORES, SECCIONES } from './data/sitio';
+import { AUTORES, FORMATOS, SECCIONES } from './data/sitio';
 
 const slugs = <T extends readonly { slug: string }[]>(lista: T) =>
   lista.map((x) => x.slug) as [string, ...string[]];
@@ -18,7 +18,8 @@ const articulos = defineCollection({
     etiquetas: z.array(z.string()).default([]),
     autor: z.enum(slugs(AUTORES)),
     idioma: z.enum(['es', 'ca']).default('es'),
-    formato: z.enum(['articulo', 'entrevista']).default('articulo'),
+    // Género del texto (ver FORMATOS en sitio.ts): la sección dice el tema; esto, la forma.
+    formato: z.enum(Object.keys(FORMATOS) as [string, ...string[]]).default('articulo'),
     portada: z.boolean().default(false),
     // Fijado: abre la portada en una tira bajo el carrusel, y no se repite en ningún otro bloque.
     fijado: z.boolean().default(false),

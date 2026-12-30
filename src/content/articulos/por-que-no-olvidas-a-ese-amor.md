@@ -2,7 +2,8 @@
 titulo: "¿Por qué no olvidas ese amor?"
 extracto: "Salinas quiere vivir «sintiéndose vivido». ¿Tú no?"
 fecha: 2026-12-17T20:00:00+01:00
-seccion: ensayo
+seccion: literatura
+formato: ensayo
 autor: javi-lustres
 etiquetas: [pedro salinas, la voz a ti debida, poesía]
 imagen: /imagenes/romeo-y-julieta-dicksee-web.webp

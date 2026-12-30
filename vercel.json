@@ -31,32 +31,102 @@
       "permanent": true
     },
     {
-      "source": "/literatura/por-que-no-olvidas-a-ese-amor",
-      "destination": "/ensayo/por-que-no-olvidas-a-ese-amor/",
-      "permanent": true
-    },
-    {
-      "source": "/literatura/por-que-no-olvidas-a-ese-amor/",
-      "destination": "/ensayo/por-que-no-olvidas-a-ese-amor/",
-      "permanent": true
-    },
-    {
-      "source": "/psicologia",
-      "destination": "/ensayo/",
-      "permanent": true
-    },
-    {
-      "source": "/psicologia/:path*",
-      "destination": "/ensayo/:path*",
-      "permanent": true
-    },
-    {
       "source": "/catala",
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/catala/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/por-que-no-olvidas-a-ese-amor",
+      "destination": "/literatura/por-que-no-olvidas-a-ese-amor/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/por-que-no-olvidas-a-ese-amor/",
+      "destination": "/literatura/por-que-no-olvidas-a-ese-amor/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/que-hable-ahora-o-escriba-para-siempre",
+      "destination": "/literatura/que-hable-ahora-o-escriba-para-siempre/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/que-hable-ahora-o-escriba-para-siempre/",
+      "destination": "/literatura/que-hable-ahora-o-escriba-para-siempre/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/camille-no-murio",
+      "destination": "/diseno/camille-no-murio/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/camille-no-murio/",
+      "destination": "/diseno/camille-no-murio/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/el-carrusel",
+      "destination": "/psicologia/el-carrusel/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/el-carrusel/",
+      "destination": "/psicologia/el-carrusel/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/hay-que-estar-loco-para-ser-un-genio",
+      "destination": "/psicologia/hay-que-estar-loco-para-ser-un-genio/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/hay-que-estar-loco-para-ser-un-genio/",
+      "destination": "/psicologia/hay-que-estar-loco-para-ser-un-genio/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/y-tu-que-harias",
+      "destination": "/sociedad/y-tu-que-harias/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/y-tu-que-harias/",
+      "destination": "/sociedad/y-tu-que-harias/",
+      "permanent": true
+    },
+    {
+      "source": "/literatura/como-una-francesa-me-dejo-a-cuadros",
+      "destination": "/relato/como-una-francesa-me-dejo-a-cuadros/",
+      "permanent": true
+    },
+    {
+      "source": "/literatura/como-una-francesa-me-dejo-a-cuadros/",
+      "destination": "/relato/como-una-francesa-me-dejo-a-cuadros/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ensayo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/publicidad",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/publicidad/",
       "destination": "/",
       "permanent": true
     }

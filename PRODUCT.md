@@ -42,6 +42,9 @@ Los temas genéricos de WordPress.
   la venta; el negro, para el pie; el crema, para las secciones.
 - **Sin tiempos de lectura** ni bloque de «Próximamente» (decisión de Javi, 22 dic 2026).
 - **Nada en mayúsculas**, ni titulares ni rótulos. Titulares sin resaltes, cursivas ni colores.
+- **Secciones por tema, géneros aparte** (30 dic 2026): la sección dice de qué trata el texto
+  (Política, Literatura…) y el campo `formato` dice cómo está escrito (ensayo, crítica, relato…).
+  Las secciones se agrupan en cuatro bloques en el menú: Poder, Ideas, Cultura y Vida.
 - **Arriba no se repite nada;** «Por secciones» enseña todo lo de cada sección. Las secciones vacías no salen.
 - **Dos acciones siempre a mano:** suscribirse (cabecera, mitad de artículo, pie) y anunciarse.
 - **Filete doble de imprenta** como único adorno. El punto coral del símbolo cierra cada artículo.

@@ -10,7 +10,7 @@ import Alta from '../../components/Alta.astro';
 import Anuncio from '../../components/Anuncio.astro';
 import Compartir from '../../components/Compartir.astro';
 import { getArticulos, fechaLarga } from '../../lib/articulos';
-import { SITIO, SECCIONES_CASA } from '../../data/sitio';
+import { SITIO, SECCIONES_CASA, FORMATOS } from '../../data/sitio';
 
 export async function getStaticPaths() {
   const todos = await getArticulos();
@@ -81,7 +81,7 @@ const datos = {
       <h1><TextoTitular texto={a.tituloMarcado} /></h1>
       <p class="articulo__extracto">{a.extracto}</p>
       <p class="articulo__datos" lang="es">
-        Por <a href={`/autor/${a.autor}/`}>{a.autorInfo.nombre}</a> en <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>{a.formato === 'entrevista' && ', entrevista'},{' '}
+        Por <a href={`/autor/${a.autor}/`}>{a.autorInfo.nombre}</a> en <a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a>{FORMATOS[a.formato as keyof typeof FORMATOS] && `, ${FORMATOS[a.formato as keyof typeof FORMATOS]}`},{' '}
         <time datetime={a.fecha.toISOString()}>{fechaLarga(a.fecha)}</time>
         {a.actualizado && <>. Actualizado el <time datetime={a.actualizado.toISOString()}>{fechaLarga(a.actualizado)}</time></>}
       </p>

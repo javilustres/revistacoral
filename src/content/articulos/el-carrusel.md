@@ -2,7 +2,8 @@
 titulo: "Cada vez que lo recuerdas, lo cambias"
 extracto: "No recordamos como quien reproduce una película. Recordamos como quien reconstruye una historia."
 fecha: 2026-12-25T20:00:00+01:00
-seccion: ensayo
+seccion: psicologia
+formato: ensayo
 autor: cafe
 etiquetas: [memoria, nostalgia, fotografía]
 imagen: /imagenes/navidad-1976-ninos.webp

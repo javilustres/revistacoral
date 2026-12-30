@@ -3,6 +3,7 @@
 // fecha. `datos` añade debajo quién firma.
 import Imagen from './Imagen.astro';
 import TextoTitular from './TextoTitular.astro';
+import { conFormato } from '../data/sitio';
 
 const { a, nivel = 'h3', ratio = '3 / 2', conSeccion = true, conExtracto = true, datos = false, tamanos } = Astro.props;
 const Titular = nivel;
@@ -10,7 +11,7 @@ const idioma = a.idioma === 'ca' ? 'ca' : undefined;
 ---
 
 <article class="tarjeta">
-  {conSeccion && <p class="tarjeta__seccion"><a href={`/${a.seccion}/`}>{a.seccionInfo.nombre}</a></p>}
+  {conSeccion && <p class="tarjeta__seccion"><a href={`/${a.seccion}/`}>{conFormato(a.seccionInfo.nombre, a.formato)}</a></p>}
   <Imagen src={a.imagen} alt="" ratio={ratio} etiqueta={a.seccionInfo.nombre} seccion={a.seccion} foco={a.imagenFoco} tamanos={tamanos} />
   <Titular class="tarjeta__titulo" lang={idioma}>
     <a href={a.url}><TextoTitular texto={a.tituloMarcado} /></a>

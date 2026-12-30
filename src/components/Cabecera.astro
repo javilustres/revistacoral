@@ -1,13 +1,13 @@
 ---
 import { SITIO } from '../data/sitio';
-import { getSeccionesVivas } from '../lib/articulos';
+import { getBloquesVivos } from '../lib/articulos';
 import Logo from './Logo.astro';
 import Idioma from './Idioma.astro';
 
 const { esPortada = false, seccionActiva } = Astro.props;
 // En la portada el logotipo es el <h1>; en el resto, el titular de cada página.
 const Marca = esPortada ? 'h1' : 'p';
-const secciones = await getSeccionesVivas();
+const bloques = await getBloquesVivos();
 const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
 ---
 
@@ -20,9 +20,22 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
       <a class="cab__logo" href="/" aria-label={`${SITIO.nombre}, portada`}><Logo ajustado /></a>
     </Marca>
 
+    <!-- La barra enseña los bloques; cada uno despliega sus secciones al pasar el ratón o con el
+         tabulador. Un bloque con una sola sección enlaza directamente a ella. -->
     <nav class="cab__nav" aria-label="Secciones">
       <ul>
-        {secciones.map((s) => <li><a href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
+        {bloques.map((b) =>
+          b.secciones.length === 1 ? (
+            <li><a href={`/${b.secciones[0].slug}/`} aria-current={actual(b.secciones[0].slug)}>{b.secciones[0].nombre}</a></li>
+          ) : (
+            <li class="cab__bloque">
+              <span class="cab__bloque-nombre" aria-hidden="true">{b.nombre}</span>
+              <ul class="cab__sub" aria-label={b.nombre}>
+                {b.secciones.map((s) => <li><a href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
+              </ul>
+            </li>
+          ),
+        )}
       </ul>
     </nav>
 
@@ -59,9 +72,16 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
     </form>
 
     <nav aria-label="Menú principal">
-      <ul class="menu__secciones">
-        {secciones.map((s) => <li><a href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
-      </ul>
+      <div class="menu__bloques">
+        {bloques.map((b) => (
+          <section class="menu__bloque" aria-labelledby={`bloque-${b.slug}`}>
+            <h2 class="menu__bloque-nombre" id={`bloque-${b.slug}`}>{b.nombre}</h2>
+            <ul class="menu__secciones">
+              {b.secciones.map((s) => <li><a href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
       <ul class="menu__revista">
         <li><a href="/archivo/">Archivo</a></li>
         <li><a href="/edicion/">Revista impresa</a></li>

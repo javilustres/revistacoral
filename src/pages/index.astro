@@ -8,7 +8,7 @@ import Anuncio from '../components/Anuncio.astro';
 import Cubierta from '../components/Cubierta.astro';
 import Simbolo from '../components/Simbolo.astro';
 import { getArticulos, fechaLarga } from '../lib/articulos';
-import { SECCIONES, SECCIONES_CASA, SITIO } from '../data/sitio';
+import { SECCIONES, SECCIONES_CASA, SITIO, conFormato } from '../data/sitio';
 import datosEdiciones from '../data/ediciones.json';
 import sharp from 'sharp';
 
@@ -135,7 +135,7 @@ const datos = {
               <div class="portada__texto">
                 <div class="portada__interior">
                   <a class="portada__distintivo" href={`/${a.seccion}/`}>
-                    {a.formato === 'entrevista' ? `Entrevista, ${a.seccionInfo.nombre}` : a.seccionInfo.nombre}
+                    {a.formato === 'entrevista' ? `Entrevista, ${a.seccionInfo.nombre}` : conFormato(a.seccionInfo.nombre, a.formato)}
                   </a>
                   <h2 class="portada__titulo" style={`--largo:${Math.max(...partir(a.titulo).map((l) => l.length))}`} lang={a.idioma === 'ca' ? 'ca' : undefined}>
                     <a href={a.url}>{partir(a.titulo).map((l) => <span class="portada__linea"><TextoTitular texto={l} /></span>)}</a>

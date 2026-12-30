@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { AUTORES, SECCIONES, SECCIONES_CASA } from '../data/sitio';
+import { AUTORES, BLOQUES, SECCIONES, SECCIONES_CASA } from '../data/sitio';
 
 // Un artículo con `fecha` futura está programado: no se publica hasta que llega su
 // hora. La web es estática, así que lo saca la siguiente compilación (ver
@@ -46,4 +46,12 @@ export const jsonld = (datos: unknown) => JSON.stringify(datos).replace(/</g, '\
 export async function getSeccionesVivas() {
   const vivas = new Set((await getArticulos()).map((a) => a.seccion));
   return SECCIONES.filter((s) => vivas.has(s.slug) && !SECCIONES_CASA.includes(s.slug));
+}
+
+// Bloques del menú (Poder, Ideas, Cultura, Vida) con sus secciones vivas; los vacíos no salen.
+export async function getBloquesVivos() {
+  const vivas = await getSeccionesVivas();
+  return BLOQUES.map((b) => ({ ...b, secciones: vivas.filter((s) => s.bloque === b.slug) })).filter(
+    (b) => b.secciones.length > 0,
+  );
 }
