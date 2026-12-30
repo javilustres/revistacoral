@@ -23,7 +23,7 @@ Retratos, facultades, Palma y actos. Fotos reales, con tu nombre en el pie. Sin 
 
 <h2 class="subrayado">Redactores</h2>
 
-Un artículo cada dos semanas, de 1.000 a 1.250 palabras, en castellano o en catalán. Para cualquier sección: Literatura, Diseño, Filosofía, Economía, Política, Publicidad, Ensayo, Deportes, Música o Cine.
+Un artículo por semana, de 1.000 a 1.250 palabras, en castellano o en catalán. Para cualquier sección: Literatura, Diseño, Filosofía, Economía, Política, Publicidad, Ensayo, Deportes, Música o Cine.
 
 <h2 class="subrayado">Representantes en cada facultad</h2>
 
