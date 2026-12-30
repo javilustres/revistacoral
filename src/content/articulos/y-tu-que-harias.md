@@ -3,7 +3,7 @@ titulo: "¿Qué harías si te toca EL GORDO?"
 extracto: "El día de la Lotería nunca ha necesitado que toque para ser un buen día."
 fecha: 2026-12-22T14:00:00+01:00
 seccion: sociedad
-formato: columna
+formato: ensayo
 autor: cafe
 etiquetas: [lotería de navidad, navidad, tradiciones]
 imagen: /imagenes/brindis-cava-celebracion.webp
