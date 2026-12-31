@@ -51,7 +51,7 @@ En 1929 publicó *Jacinta la pelirroja*, poemas y dibujos sobre un amor frustrad
 > pintor, filósofo, amante y torero
 >
 > ¡Ay! y cantor negro  
-> de un jazz que siento
+> de un jazz que siento  
 > a través de diez capas del suelo
 
 Con cincuenta años tuvo que exiliarse a México. No volvió. Allí escribió sus memorias, *Vida en claro*. Murió en 1955.
