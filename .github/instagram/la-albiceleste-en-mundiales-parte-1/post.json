@@ -1,0 +1,30 @@
+{
+  "titulo": "La albiceleste en Mundiales (parte 1)",
+  "portada": "La <b>albiceleste</b><br>en Mundiales",
+  "autor": "Unai Agüero",
+  "rotulo": "Fútbol · Unai Agüero",
+  "firma": "Un artículo de Unai Agüero",
+  "entradilla": "La historia de la selección argentina en la competición más importante del mundo. Primera parte.",
+  "imagen": "/imagenes/hector-guidi-seleccion-argentina.webp",
+  "foco": "50% 15%",
+  "pie": "Héctor Guidi, selección argentina, años 50<br>Foto: dominio público (Argentina)",
+  "textos": [
+    [
+      "La primera Copa del Mundo, en 1930, en Uruguay, fue la primera edición de la historia del torneo y la primera en la que Argentina llegó a la final.",
+      "En ese partido, los dos conjuntos querían jugar con su pelota.",
+      "La disputa se solucionó por sorteo, la argentina se usaría en el primer tiempo y la uruguaya en el segundo."
+    ],
+    [
+      "Suecia 58 fue un completo desastre organizativo.",
+      "Tuvieron que pedir prestadas camisetas a un club local, el IFK Malmö, que jugaban de amarillo y no tenían ropa para entrenar ni tampoco un lugar para hacerlo."
+    ],
+    [
+      "En el primer tiempo, una polémica expulsión dejó a los sudamericanos con diez en el campo.",
+      "¿El motivo? El árbitro sintió que el jugador le miró con mala intención y sentía que le había insultado."
+    ]
+  ],
+  "cierre": "<b>Mándaselo</b> a quien cree que Argentina siempre gana.",
+  "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
+  "texto": "Finales, papelones, malos equipos… La historia de la selección argentina en los Mundiales, desde Uruguay 30 hasta España 82.\n\n«La albiceleste en Mundiales (parte 1)», un artículo de Unai Agüero en CORAL. Lo tienes completo en la web: enlace en la bio. La segunda parte, la semana que viene.\n\nImagen: Héctor Guidi con la camiseta de la selección argentina, en los años cincuenta. Foto coloreada, de dominio público en Argentina, vía Wikimedia Commons.",
+  "velo": "linear-gradient(#16120fc0 0,#16120f00 13%,#16120f00 44%,#16120fb0 56%,#16120fe8 66%,#16120f 82%)"
+}
