@@ -12,7 +12,9 @@ imagenFoco: "45% 22%"
 imagenFocoMovil: "45% 20%"
 ---
 
-Argentina en cuanto a fútbol es de los países más destacados de la historia. Ha sido relevante en más de un siglo. Su pasión, sus aficionados, lo que supo ser su liga, sus jugadores, su cultura, sus canciones… todo lo que incluye fútbol en Argentina es vivido con enorme recibimiento. La historia de su combinado nacional a lo largo de los casi 100 años de historia ha estado marcada por altos y bajos muy notorios. Finales, papelones, malos equipos… de todo un poco.
+Argentina es uno de los países más destacados de la historia en cuanto a fútbol.
+
+Ha sido relevante en más de un siglo. Su pasión, sus aficionados, lo que supo ser su liga, sus jugadores, su cultura, sus canciones… todo lo que incluye fútbol en Argentina es vivido con enorme recibimiento. La historia de su combinado nacional a lo largo de los casi 100 años de historia ha estado marcada por altos y bajos muy notorios. Finales, papelones, malos equipos… de todo un poco.
 
 ## De Montevideo al boicot
 
