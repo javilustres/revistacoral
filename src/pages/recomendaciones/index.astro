@@ -68,8 +68,9 @@ const presentes = TIPOS_RECOMENDACION.filter((t) => meses.some((m) => m.recomend
                         <Simbolo />
                       )}
                     </div>
-                    <h3 class="reco__titulo">{r.titulo}</h3>
-                    <p class="reco__autor">
+                    {/* Títulos de obras y nombres propios: que no los toque la traducción automática al catalán. */}
+                    <h3 class="reco__titulo notranslate" translate="no">{r.titulo}</h3>
+                    <p class="reco__autor notranslate" translate="no">
                       {r.autor}
                       {r.anio && `, ${r.anio}`}
                     </p>
