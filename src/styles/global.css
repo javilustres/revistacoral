@@ -1918,7 +1918,7 @@ figcaption {
 
 @media (min-width: 60rem) {
   .pie__columnas {
-    grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2.33fr));
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) repeat(2, minmax(0, 2.5fr));
   }
 
   .pie__marca {
@@ -2375,4 +2375,24 @@ a.cab__bloque-nombre {
   color: var(--negro);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
+}
+
+/* Secciones del pie en dos columnas (31 dic 2026): con Deportes la lista era demasiado larga. */
+.pie__secciones {
+  grid-column: 1 / -1;
+}
+
+.pie__secciones ul {
+  columns: 2;
+  column-gap: var(--canal);
+}
+
+.pie__secciones li {
+  break-inside: avoid;
+}
+
+@media (min-width: 60rem) {
+  .pie__secciones {
+    grid-column: auto;
+  }
 }
