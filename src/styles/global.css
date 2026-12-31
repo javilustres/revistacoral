@@ -2416,6 +2416,7 @@ a.cab__bloque-nombre {
 .reco__imagen--libro img {
   padding: 12%;
   object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgb(22 18 15 / 0.22));
 }
 
 /* Sin imagen todavía: el color del tipo y el símbolo de CORAL en crema. */
