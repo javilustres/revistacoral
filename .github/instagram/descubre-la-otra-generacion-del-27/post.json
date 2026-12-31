@@ -7,7 +7,7 @@
   "entradilla": "Estos poetas no tuvieron la suerte de ser niños de papá, y aun así dedicaron su vida a las letras.",
   "imagen": "/imagenes/imprenta-sur-malaga-1927.webp",
   "foco": "50% 30%",
-  "pie": "Imprenta Sur, Málaga, 1927<br>Foto: Abelardo López-Palacios, CC BY-SA 4.0",
+  "pie": "Imprenta Sur, Málaga, 1927 · Color: CORAL<br>Foto: Abelardo López-Palacios, CC BY-SA 4.0",
   "textos": [
     [
       "Viajemos al Ateneo de Sevilla. Estamos en diciembre de 1927.",
@@ -25,7 +25,7 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien solo se sabe a Lorca.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "Hoy empieza el centenario de la Generación del 27. Pero una generación, como es lógico, no cabe en una foto.\n\n«Descubre la otra Generación del 27», un artículo de Javi Lustres en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: grupo delante de la imprenta Sur, en la calle San Lorenzo de Málaga (1927), con Emilio Prados y Manuel Altolaguirre. Foto de la copia expuesta en la Antigua Imprenta Sur, de Abelardo López-Palacios, CC BY-SA 4.0, vía Wikimedia Commons; enderezada y retocada por CORAL.",
+  "texto": "Hoy empieza el centenario de la Generación del 27. Pero una generación, como es lógico, no cabe en una foto.\n\n«Descubre la otra Generación del 27», un artículo de Javi Lustres en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: grupo delante de la imprenta Sur, en la calle San Lorenzo de Málaga (1927), con Emilio Prados y Manuel Altolaguirre. Foto de la copia expuesta en la Antigua Imprenta Sur, de Abelardo López-Palacios, CC BY-SA 4.0, vía Wikimedia Commons; enderezada, retocada y coloreada por CORAL (los colores son una recreación).",
   "velo": "linear-gradient(#16120fc0 0,#16120f00 13%,#16120f00 44%,#16120fb0 56%,#16120fe8 66%,#16120f 82%)",
   "fondo": "fondo-portada.jpg"
 }
