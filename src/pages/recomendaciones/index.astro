@@ -1,0 +1,101 @@
+---
+// Recomendaciones: lo que la redacción recomienda cada domingo en las historias de Instagram,
+// reunido por meses (lo más reciente, arriba). Firma la Redacción; cada recomendación lleva su
+// redactor. En WordPress: una entrada mensual de tipo «recomendaciones».
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { AUTORES, SITIO, TIPOS_RECOMENDACION } from '../../data/sitio';
+
+const meses = (await getCollection('recomendaciones', ({ data }) => !data.borrador))
+  .map((e) => e.data)
+  .sort((a, b) => b.mes.valueOf() - a.mes.valueOf());
+
+const nombreMes = (d: Date) => {
+  const t = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }).format(d);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+const idMes = (d: Date) => d.toISOString().slice(0, 7);
+const tipo = (slug: string) => TIPOS_RECOMENDACION.find((t) => t.slug === slug)!;
+const autor = (slug: string) => AUTORES.find((a) => a.slug === slug)!;
+// Dentro de cada mes: cine, libros y música, en ese orden.
+const orden = (slug: string) => TIPOS_RECOMENDACION.findIndex((t) => t.slug === slug);
+const presentes = TIPOS_RECOMENDACION.filter((t) => meses.some((m) => m.recomendaciones.some((r) => r.tipo === t.slug)));
+---
+
+<Base
+  titulo="Recomendaciones"
+  descripcion="Películas, libros y canciones que recomienda la redacción de CORAL cada domingo, reunidos por meses."
+  seccionActiva="recomendaciones"
+>
+  <div class="listado ancho recomendaciones">
+    <header class="listado__cab">
+      <h1>Recomendaciones</h1>
+      <p>
+        Cada domingo, en las <a href={SITIO.instagram} rel="noopener">historias de Instagram</a>, cada
+        redactor recomienda una película, un libro o una canción. A final de mes, las reunimos aquí.
+      </p>
+    </header>
+
+    {presentes.length > 1 && (
+      <div class="filtro" role="group" aria-label="Filtrar recomendaciones" data-filtro hidden>
+        <button type="button" aria-pressed="true" data-ver="">Todo</button>
+        {presentes.map((t) => <button type="button" aria-pressed="false" data-ver={t.slug}>{t.grupo}</button>)}
+      </div>
+    )}
+
+    {
+      meses.length > 0 ? (
+        meses.map((m) => (
+          <section class="mes" id={idMes(m.mes)} aria-labelledby={`mes-${idMes(m.mes)}`}>
+            <header class="mes__cab">
+              <h2 id={`mes-${idMes(m.mes)}`}>{nombreMes(m.mes)}</h2>
+              <p>Por la Redacción</p>
+            </header>
+            <ul class="recos">
+              {[...m.recomendaciones]
+                .sort((a, b) => orden(a.tipo) - orden(b.tipo))
+                .map((r) => (
+                  <li class="reco" style={`--tono:${tipo(r.tipo).tono}`} data-tipo={r.tipo}>
+                    <p class="reco__tipo">{tipo(r.tipo).nombre}</p>
+                    <h3 class="reco__titulo">{r.titulo}</h3>
+                    <p class="reco__autor">
+                      {r.autor}
+                      {r.anio && `, ${r.anio}`}
+                    </p>
+                    {r.nota && <p class="reco__nota">{r.nota}</p>}
+                    <p class="reco__por">
+                      Recomienda <a href={`/autor/${r.redactor}/`}>{autor(r.redactor).nombre}</a>
+                    </p>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      ) : (
+        <p class="vacio">Todavía no hay recomendaciones. La primera sale el domingo.</p>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  // Filtro por tipo. Sin JavaScript no se ve y sale todo. Si un mes se queda sin nada, se oculta.
+  const filtro = document.querySelector<HTMLElement>('[data-filtro]');
+  if (filtro) {
+    filtro.hidden = false;
+    filtro.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-ver]');
+      if (!boton) return;
+      const ver = boton.dataset.ver;
+      filtro.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      document.querySelectorAll<HTMLElement>('.mes').forEach((mes) => {
+        let visibles = 0;
+        mes.querySelectorAll<HTMLElement>('.reco').forEach((r) => {
+          r.hidden = !!ver && r.dataset.tipo !== ver;
+          if (!r.hidden) visibles++;
+        });
+        mes.hidden = visibles === 0;
+      });
+    });
+  }
+</script>

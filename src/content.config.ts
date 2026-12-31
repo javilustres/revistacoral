@@ -35,4 +35,28 @@ const articulos = defineCollection({
   }),
 });
 
-export const collections = { articulos };
+// Recomendaciones (31 dic 2026): lo que la redacción recomienda cada domingo en las historias
+// de Instagram, reunido al final de cada mes. Un archivo por mes. Firma la Redacción y cada
+// recomendación lleva el redactor que la hizo. Sin opiniones inventadas: `nota` solo con
+// palabras del propio redactor.
+const recomendaciones = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/recomendaciones' }),
+  schema: z.object({
+    mes: z.coerce.date(),
+    recomendaciones: z.array(
+      z.object({
+        tipo: z.enum(['pelicula', 'libro', 'musica']),
+        titulo: z.string(),
+        autor: z.string(),
+        anio: z.number().int().optional(),
+        redactor: z.enum(slugs(AUTORES)),
+        nota: z.string().optional(),
+        imagen: z.string().optional(),
+        imagenAlt: z.string().default(''),
+      }),
+    ),
+    borrador: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articulos, recomendaciones };

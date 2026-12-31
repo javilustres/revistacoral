@@ -104,4 +104,11 @@ export const tonoDe = (slug?: string) => SECCIONES.find((s) => s.slug === slug)?
 
 export type SlugSeccion = string;
 
+// Tipos de recomendación (Recomendaciones, 31 dic 2026). `grupo` es el nombre del filtro.
+export const TIPOS_RECOMENDACION = [
+  { slug: 'pelicula', nombre: 'Película', grupo: 'Cine', tono: 'oklch(0.34 0.03 60)' },
+  { slug: 'libro', nombre: 'Libro', grupo: 'Libros', tono: 'oklch(0.42 0.07 25)' },
+  { slug: 'musica', nombre: 'Canción', grupo: 'Música', tono: 'oklch(0.38 0.06 300)' },
+] as const;
+
 export type SlugAutor = (typeof AUTORES)[number]['slug'];

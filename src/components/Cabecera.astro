@@ -22,7 +22,8 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
 
     <!-- La barra enseña los bloques; cada uno despliega sus secciones al pasar el ratón o con el
          tabulador. Un bloque con una sola sección enlaza directamente a ella; un bloque con
-         página propia (Deportes) enlaza a ella desde su nombre. -->
+         página propia (Deportes) enlaza a ella desde su nombre. Recomendaciones va aparte, al
+         final: no es una sección de artículos. -->
     <nav class="cab__nav" aria-label="Secciones">
       <ul>
         {bloques.map((b) =>
@@ -41,6 +42,7 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
             </li>
           ),
         )}
+        <li class="cab__aparte"><a href="/recomendaciones/" aria-current={actual('recomendaciones')}>Recomendaciones</a></li>
       </ul>
     </nav>
 
@@ -88,6 +90,7 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
         ))}
       </div>
       <ul class="menu__revista">
+        <li><a href="/recomendaciones/">Recomendaciones</a></li>
         <li><a href="/archivo/">Archivo</a></li>
         <li><a href="/edicion/">Revista impresa</a></li>
         <li><a href="/redaccion/">Redacción</a></li>
