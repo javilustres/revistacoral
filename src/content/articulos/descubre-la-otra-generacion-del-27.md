@@ -44,13 +44,13 @@ Y no solo imprimían: también escribían. Por ejemplo, en «Playa», de *Las is
 
 José Moreno Villa nació en 1887. Vivió tantos años en la Residencia de Estudiantes que aún hoy lo llaman el plusmarquista de la casa. Si hubiera aparecido en la famosa foto, hubiera parecido el tío de todos.
 
-En 1929 publicó *Jacinta la pelirroja*, poemas y dibujos sobre un amor frustrado con una joven estadounidense. Un libro de desamor ilustrado por el propio despechado. ¿Se te ocurre algo más moderno? Aquí alguno de sus versos:
+En 1929 publicó *Jacinta la pelirroja*, poemas y dibujos sobre un amor frustrado con una joven estadounidense. Un libro de desamor ilustrado por el propio despechado. ¿Se te ocurre algo más moderno? Aquí algunos de sus versos:
 
-> Quiero morir habiend
-> sido peota, carpintero
+> Quiero morir habiendo  
+> sido poeta, carpintero  
 > pintor, filósofo, amante y torero
 >
-> ¡Ay! y pintor negro
+> ¡Ay! y pintor negro  
 > de un jazz que siento.
 
 Con cincuenta años tuvo que exiliarse a México. No volvió. Allí escribió sus memorias, *Vida en claro*. Murió en 1955.
