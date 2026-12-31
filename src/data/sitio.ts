@@ -104,14 +104,4 @@ export const tonoDe = (slug?: string) => SECCIONES.find((s) => s.slug === slug)?
 
 export type SlugSeccion = string;
 
-// Proyectos (31 dic 2026): una muestra, sin ánimo de lucro, de proyectos culturales jóvenes de
-// Mallorca, sobre todo de Palma. No son artículos: cada proyecto es una ficha breve.
-export const DISCIPLINAS = [
-  { slug: 'musica', nombre: 'Música', tono: 'oklch(0.38 0.06 300)' },
-  { slug: 'artes-visuales', nombre: 'Artes visuales', tono: 'oklch(0.45 0.06 70)' },
-  { slug: 'escena', nombre: 'Teatro y escena', tono: 'oklch(0.40 0.07 20)' },
-  { slug: 'palabra', nombre: 'Literatura y palabra', tono: 'oklch(0.42 0.07 25)' },
-  { slug: 'cine', nombre: 'Cine y audiovisual', tono: 'oklch(0.34 0.03 60)' },
-  { slug: 'espacios', nombre: 'Espacios y colectivos', tono: 'oklch(0.40 0.05 210)' },
-] as const;
 export type SlugAutor = (typeof AUTORES)[number]['slug'];

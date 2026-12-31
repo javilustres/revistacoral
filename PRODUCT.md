@@ -47,9 +47,6 @@ Los temas genéricos de WordPress.
   Las secciones se agrupan en bloques en el menú: Poder, Pensamiento, Arte, Deportes y Vida.
 - **Deportes** (31 dic 2026) es un bloque propio con página en /deportes/ y cuatro secciones
   (Fútbol, Baloncesto, Fórmula 1 y Tenis) que salen aunque estén vacías; vacías, invitan a escribir.
-- **Proyectos** (31 dic 2026): muestra sin ánimo de lucro de proyectos culturales jóvenes de
-  Mallorca, sobre todo de Palma. Fichas breves sin foto (la disciplina pone el color), filtro por
-  disciplina y formulario para presentarse. Nada se publica sin que lo revise la redacción.
 - **Arriba no se repite nada;** «Por secciones» enseña todo lo de cada sección. Las secciones vacías no salen.
 - **Dos acciones siempre a mano:** suscribirse (cabecera, mitad de artículo, pie) y anunciarse.
 - **Filete doble de imprenta** como único adorno. El punto coral del símbolo cierra cada artículo.
