@@ -41,14 +41,15 @@ export function fechaLarga(fecha: Date, idioma: 'es' | 'ca' = 'es') {
 // JSON-LD seguro para incrustar en <script>.
 export const jsonld = (datos: unknown) => JSON.stringify(datos).replace(/</g, '\\u003c');
 
-// Secciones con al menos un artículo publicado: las vacías no salen en el menú, en el pie
-// ni en la portada hasta que estrenan la primera pieza.
+// Secciones con al menos un artículo publicado: las vacías no salen en el menú ni en el pie
+// hasta que estrenan la primera pieza. Excepción: las secciones `fija` (las de Deportes), que
+// salen siempre. En «Por secciones» de la portada solo salen las que tienen artículos.
 export async function getSeccionesVivas() {
   const vivas = new Set((await getArticulos()).map((a) => a.seccion));
-  return SECCIONES.filter((s) => vivas.has(s.slug) && !SECCIONES_CASA.includes(s.slug));
+  return SECCIONES.filter((s) => (vivas.has(s.slug) || s.fija) && !SECCIONES_CASA.includes(s.slug));
 }
 
-// Bloques del menú (Poder, Pensamiento, Arte, Vida) con sus secciones vivas; los vacíos no salen.
+// Bloques del menú (Poder, Pensamiento, Arte, Deportes, Vida) con sus secciones vivas; los vacíos no salen.
 export async function getBloquesVivos() {
   const vivas = await getSeccionesVivas();
   return BLOQUES.map((b) => ({ ...b, secciones: vivas.filter((s) => s.bloque === b.slug) })).filter(

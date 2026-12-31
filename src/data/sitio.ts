@@ -5,7 +5,7 @@ export const SITIO = {
   nombre: 'CORAL',
   lema: 'Revista de pensamiento crítico',
   descripcion:
-    'CORAL es una revista de pensamiento crítico para jóvenes universitarios: política, economía, derecho, filosofía, psicología, sociedad, oratoria, literatura, pintura, cine, música y deportes.',
+    'CORAL es una revista de pensamiento crítico para jóvenes universitarios: política, economía, derecho, filosofía, psicología, sociedad, oratoria, literatura, pintura, cine, música, fútbol, baloncesto, fórmula 1 y tenis.',
   frase: 'Pensar es la mayor forma de placer',
   instagram: 'https://www.instagram.com/revistacoral.ib/',
   // Correo al que escriben los anunciantes. Cambiarlo aquí cuando haya correo con dominio propio.
@@ -20,16 +20,27 @@ export const SITIO = {
 // (ensayo, crítica, relato…) va aparte, en el campo `formato` de cada artículo.
 // Las secciones se agrupan en bloques, como en los periódicos: el menú y «Por secciones»
 // siguen este orden.
-export const BLOQUES = [
+// `pagina`: el bloque tiene portada propia y su nombre enlaza a ella en la barra.
+export const BLOQUES: readonly { slug: string; nombre: string; pagina?: string }[] = [
   { slug: 'poder', nombre: 'Poder' },
   { slug: 'pensamiento', nombre: 'Pensamiento' },
   { slug: 'arte', nombre: 'Arte' },
+  // Deportes (31 dic 2026, decisión de Javi): bloque propio en la barra, con sus cuatro secciones.
+  { slug: 'deportes', nombre: 'Deportes', pagina: '/deportes/' },
   { slug: 'vida', nombre: 'Vida' },
-] as const;
+];
 
 // Secciones = categorías de WordPress. El orden es el del menú.
 // `tono` es el color de cada sección: tiñe los huecos de imagen y la entrevista del mes.
-export const SECCIONES = [
+// `fija`: sale en el menú y en el pie aunque todavía no tenga artículos; mientras está vacía,
+// su página invita a escribir («CORAL necesita tu firma»).
+export const SECCIONES: readonly {
+  slug: string;
+  nombre: string;
+  bloque: string;
+  tono: string;
+  fija?: boolean;
+}[] = [
   { slug: 'politica', nombre: 'Política', bloque: 'poder', tono: 'oklch(0.36 0.05 250)' },
   { slug: 'economia', nombre: 'Economía', bloque: 'poder', tono: 'oklch(0.40 0.05 210)' },
   { slug: 'derecho', nombre: 'Derecho', bloque: 'poder', tono: 'oklch(0.34 0.04 230)' },
@@ -43,14 +54,18 @@ export const SECCIONES = [
   { slug: 'pintura', nombre: 'Pintura', bloque: 'arte', tono: 'oklch(0.45 0.06 70)' },
   { slug: 'cine', nombre: 'Cine', bloque: 'arte', tono: 'oklch(0.34 0.03 60)' },
   { slug: 'musica', nombre: 'Música', bloque: 'arte', tono: 'oklch(0.38 0.06 300)' },
-  { slug: 'deportes', nombre: 'Deportes', bloque: 'vida', tono: 'oklch(0.44 0.08 45)' },
+  // Deportes: salen las cuatro desde el principio, aunque estén vacías (31 dic 2026).
+  { slug: 'futbol', nombre: 'Fútbol', bloque: 'deportes', tono: 'oklch(0.42 0.08 150)', fija: true },
+  { slug: 'baloncesto', nombre: 'Baloncesto', bloque: 'deportes', tono: 'oklch(0.46 0.09 50)', fija: true },
+  { slug: 'formula-1', nombre: 'Fórmula 1', bloque: 'deportes', tono: 'oklch(0.40 0.10 25)', fija: true },
+  { slug: 'tenis', nombre: 'Tenis', bloque: 'deportes', tono: 'oklch(0.48 0.08 115)', fija: true },
   // Ciencia y Salud esperan a su jefe de sección: no salen hasta su primer artículo.
   { slug: 'ciencia', nombre: 'Ciencia', bloque: 'vida', tono: 'oklch(0.40 0.06 185)' },
   { slug: 'salud', nombre: 'Salud', bloque: 'vida', tono: 'oklch(0.42 0.07 140)' },
   // Coral: la casa. Avisos de la propia revista (qué buscamos, novedades). No sale en el
   // menú ni en «Por secciones»; su artículo fijado abre la portada bajo el carrusel.
   { slug: 'coral', nombre: 'Coral', bloque: 'casa', tono: 'oklch(0.50 0.12 35)' },
-] as const;
+];
 
 // Géneros (campo `formato` de cada artículo). «articulo» es el genérico y no se muestra;
 // los demás salen junto a la sección: «Literatura, ensayo».
@@ -87,5 +102,16 @@ export const AUTORES = [
 
 export const tonoDe = (slug?: string) => SECCIONES.find((s) => s.slug === slug)?.tono;
 
-export type SlugSeccion = (typeof SECCIONES)[number]['slug'];
+export type SlugSeccion = string;
+
+// Proyectos (31 dic 2026): una muestra, sin ánimo de lucro, de proyectos culturales jóvenes de
+// Mallorca, sobre todo de Palma. No son artículos: cada proyecto es una ficha breve.
+export const DISCIPLINAS = [
+  { slug: 'musica', nombre: 'Música', tono: 'oklch(0.38 0.06 300)' },
+  { slug: 'artes-visuales', nombre: 'Artes visuales', tono: 'oklch(0.45 0.06 70)' },
+  { slug: 'escena', nombre: 'Teatro y escena', tono: 'oklch(0.40 0.07 20)' },
+  { slug: 'palabra', nombre: 'Literatura y palabra', tono: 'oklch(0.42 0.07 25)' },
+  { slug: 'cine', nombre: 'Cine y audiovisual', tono: 'oklch(0.34 0.03 60)' },
+  { slug: 'espacios', nombre: 'Espacios y colectivos', tono: 'oklch(0.40 0.05 210)' },
+] as const;
 export type SlugAutor = (typeof AUTORES)[number]['slug'];

@@ -2184,3 +2184,310 @@ font[style] { background: none !important; box-shadow: none !important; }
 .alta__nombre {
   margin-bottom: var(--e-3);
 }
+
+/* ───────── Deportes y Proyectos (31 dic 2026) ───────── */
+
+/* Proyectos va aparte en la barra, tras un filete: no es una sección de artículos. */
+.cab__aparte {
+  display: flex;
+  align-items: center;
+  padding-left: clamp(1rem, 1.7vw, 1.75rem);
+  border-left: 1px solid currentColor;
+}
+
+.cab__nav .cab__aparte a {
+  min-height: 1.5rem;
+}
+
+a.cab__bloque-nombre {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.menu__bloque-nombre a {
+  text-decoration: none;
+}
+
+/* Miga: el bloque al que pertenece una sección (Deportes › Tenis). */
+.listado__miga {
+  font-family: var(--f-rotulo);
+  font-size: var(--t-nota);
+  font-weight: 500;
+}
+
+.listado__miga a {
+  text-decoration: none;
+}
+
+.listado__miga a:hover {
+  text-decoration: underline;
+}
+
+.listado--vacio {
+  padding-bottom: 0;
+}
+
+.listado--vacio .listado__cab {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Las cuatro secciones de Deportes, bajo el titular del bloque. */
+.subsecciones ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-6);
+}
+
+.subsecciones a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding-top: 0.6rem;
+  border-top: 3px solid var(--negro);
+  font-family: var(--f-rotulo);
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.subsecciones a:hover {
+  border-top-color: var(--coral);
+}
+
+.subsecciones__nota {
+  color: var(--texto-2);
+  font-size: var(--t-nota);
+  font-weight: 400;
+}
+
+/* Proyectos: fichas breves, sin foto. La disciplina pone el color del filete superior. */
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-bottom: var(--e-8);
+}
+
+.filtro[hidden] {
+  display: none;
+}
+
+.filtro button {
+  min-height: 2.75rem;
+  padding: 0 var(--e-4);
+  border: 1px solid var(--negro);
+  background: var(--papel);
+  color: var(--negro);
+  font-family: var(--f-rotulo);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filtro button[aria-pressed='true'] {
+  background: var(--negro);
+  color: var(--papel);
+}
+
+.fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--e-12) var(--canal);
+}
+
+.ficha {
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  padding-top: var(--e-4);
+  border-top: 6px solid var(--tono, var(--negro));
+}
+
+.ficha[hidden] {
+  display: none;
+}
+
+.ficha__disciplina,
+.ficha__datos {
+  font-family: var(--f-rotulo);
+  font-size: var(--t-nota);
+  font-weight: 500;
+}
+
+.ficha__datos {
+  color: var(--texto-2);
+  font-weight: 400;
+}
+
+.ficha__nombre {
+  font-size: var(--t-3);
+  line-height: 1.05;
+}
+
+.ficha__nombre a {
+  text-decoration: none;
+}
+
+.ficha__nombre a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.ficha__que {
+  font-size: var(--t-texto);
+}
+
+/* Formulario «¿Tienes un proyecto?», sobre crema. */
+.presenta {
+  padding-block: var(--e-24);
+  background: var(--crema);
+}
+
+.presenta__interior {
+  display: grid;
+  gap: var(--e-8) var(--e-16);
+}
+
+.presenta__texto h2 {
+  font-size: var(--t-1);
+  line-height: 1;
+}
+
+.presenta__texto p {
+  max-width: 30rem;
+  margin-top: var(--e-4);
+  font-size: var(--t-lectura);
+}
+
+.presenta__campos {
+  display: grid;
+  gap: var(--e-4) var(--e-6);
+}
+
+.presenta__campos label {
+  display: grid;
+  gap: var(--e-1);
+  font-family: var(--f-rotulo);
+  font-size: var(--t-nota);
+  font-weight: 500;
+}
+
+.presenta__campos input,
+.presenta__campos select,
+.presenta__campos textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--negro);
+  border-radius: 0;
+  background: var(--papel);
+  color: var(--negro);
+  font: inherit;
+  font-family: var(--f-texto);
+  font-size: var(--t-texto);
+  font-weight: 400;
+}
+
+.presenta__campos textarea {
+  resize: vertical;
+}
+
+.presenta__form .casilla {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 2.75rem;
+  margin-block: var(--e-4) var(--e-2);
+  font-size: var(--t-nota);
+}
+
+.presenta__estado {
+  min-height: 1.55em;
+  margin-top: var(--e-3);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .presenta__campos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .presenta__ancho {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .presenta__interior {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+/* Página de cada proyecto. */
+.proyecto {
+  padding-block: clamp(2rem, 5vw, 4rem) var(--e-16);
+}
+
+.proyecto__nombre {
+  margin-top: var(--e-4);
+  padding-top: var(--e-4);
+  border-top: 8px solid var(--tono, var(--negro));
+  font-size: clamp(3rem, 2rem + 5vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.proyecto__que {
+  margin-top: var(--e-4);
+  font-size: var(--t-3);
+  font-family: var(--f-titular);
+}
+
+.proyecto__cuerpo {
+  display: grid;
+  gap: var(--e-8) var(--canal);
+  margin-top: var(--e-12);
+}
+
+.proyecto__datos {
+  display: grid;
+  gap: var(--e-4);
+  align-content: start;
+}
+
+.proyecto__datos dt {
+  font-family: var(--f-rotulo);
+  font-size: var(--t-nota);
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.proyecto__datos dd {
+  margin: 0;
+  font-size: var(--t-texto);
+}
+
+.proyecto__nota {
+  margin-top: var(--e-8);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--linea);
+  color: var(--texto-2);
+  font-size: var(--t-nota);
+}
+
+.proyecto__otros {
+  padding-bottom: var(--e-24);
+}
+
+@media (min-width: 60rem) {
+  .proyecto__cuerpo {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+.convocatoria--final {
+  margin-bottom: var(--e-24);
+}

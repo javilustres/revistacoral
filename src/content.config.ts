@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { AUTORES, FORMATOS, SECCIONES } from './data/sitio';
+import { AUTORES, DISCIPLINAS, FORMATOS, SECCIONES } from './data/sitio';
 
 const slugs = <T extends readonly { slug: string }[]>(lista: T) =>
   lista.map((x) => x.slug) as [string, ...string[]];
@@ -35,4 +35,33 @@ const articulos = defineCollection({
   }),
 });
 
-export const collections = { articulos };
+// Proyectos (31 dic 2026): fichas breves de proyectos culturales jóvenes de Mallorca, al estilo
+// de un directorio. No son artículos ni se cobra por salir: es una muestra desinteresada.
+// En WordPress serán un tipo de entrada propio («proyecto»).
+const proyectos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/proyectos' }),
+  schema: z.object({
+    nombre: z.string(),
+    // Una línea: qué es, en pocas palabras («Sello discográfico independiente»).
+    que: z.string(),
+    disciplina: z.enum(DISCIPLINAS.map((d) => d.slug) as [string, ...string[]]),
+    // Municipio o barrio: «Palma», «Palma, Santa Catalina», «Inca».
+    lugar: z.string(),
+    desde: z.number().int().optional(),
+    // Quién lo lleva, si lo dicen ellos mismos en público.
+    quien: z.string().optional(),
+    web: z.string().url().optional(),
+    instagram: z.string().url().optional(),
+    otros: z.array(z.object({ nombre: z.string(), url: z.string().url() })).default([]),
+    imagen: z.string().optional(),
+    imagenAlt: z.string().default(''),
+    imagenPie: z.string().optional(),
+    // Fecha en que entra en la muestra (ordena el listado: lo más nuevo, primero).
+    alta: z.coerce.date(),
+    // Fuentes públicas de cada dato (no se publican; sirven para revisar la ficha).
+    fuentes: z.array(z.string()).default([]),
+    borrador: z.boolean().default(false),
+  }),
+});
+
+export const collections = { articulos, proyectos };

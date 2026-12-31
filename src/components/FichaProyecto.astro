@@ -1,0 +1,13 @@
+---
+// Ficha breve de un proyecto en el listado de /proyectos/. Sin foto: la disciplina pone el color.
+import type { Proyecto } from '../lib/proyectos';
+const { p, nivel = 'h2' } = Astro.props as { p: Proyecto; nivel?: 'h2' | 'h3' };
+const Nivel = nivel;
+---
+
+<article class="ficha" style={`--tono:${p.disciplinaInfo.tono}`} data-disciplina={p.disciplina}>
+  <p class="ficha__disciplina">{p.disciplinaInfo.nombre}</p>
+  <Nivel class="ficha__nombre"><a href={p.url}>{p.nombre}</a></Nivel>
+  <p class="ficha__que">{p.que}</p>
+  <p class="ficha__datos">{p.lugar}{p.desde && ` · desde ${p.desde}`}</p>
+</article>

@@ -1,15 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Listado from '../../components/Listado.astro';
+import Convocatoria from '../../components/Convocatoria.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
 import { getArticulos } from '../../lib/articulos';
-import { SECCIONES } from '../../data/sitio';
+import { SECCIONES, BLOQUES } from '../../data/sitio';
 
 export function getStaticPaths() {
   return SECCIONES.map((seccion) => ({ params: { seccion: seccion.slug }, props: { seccion } }));
 }
 
 const { seccion } = Astro.props;
-const articulos = (await getArticulos()).filter((a) => a.seccion === seccion.slug);
+const todos = await getArticulos();
+const articulos = todos.filter((a) => a.seccion === seccion.slug);
+const bloque = BLOQUES.find((b) => b.slug === seccion.bloque);
+
+// Sección fija y vacía (Deportes): titular, tira de «CORAL necesita tu firma» y, debajo,
+// lo último del mismo bloque o, si tampoco hay, lo último de la revista.
+const vaciaFija = articulos.length === 0 && seccion.fija;
+const delBloque = todos.filter((a) => a.seccionInfo.bloque === seccion.bloque);
+const sugeridos = (delBloque.length ? delBloque : todos).slice(0, 3);
 ---
 
 <Base
@@ -18,10 +28,40 @@ const articulos = (await getArticulos()).filter((a) => a.seccion === seccion.slu
   seccionActiva={seccion.slug}
   noindex={articulos.length === 0}
 >
-  <Listado
-    titulo={seccion.nombre}
-    articulos={articulos}
-    conSeccion={false}
-    vacio={`Todavía no hay artículos en ${seccion.nombre}.`}
-  />
+  {
+    vaciaFija ? (
+      <>
+        <div class="listado listado--vacio ancho">
+          <header class="listado__cab">
+            {bloque?.pagina && (
+              <p class="listado__miga">
+                <a href={bloque.pagina}>{bloque.nombre}</a>
+              </p>
+            )}
+            <h1>{seccion.nombre}</h1>
+          </header>
+        </div>
+        <Convocatoria tema={seccion.nombre.toLowerCase()} />
+        {sugeridos.length > 0 && (
+          <div class="listado ancho">
+            <p class="vacio">Mientras tanto, empieza por aquí.</p>
+            <div class="rejilla">{sugeridos.map((a) => <Tarjeta a={a} nivel="h2" datos />)}</div>
+          </div>
+        )}
+      </>
+    ) : (
+      <Listado
+        titulo={seccion.nombre}
+        articulos={articulos}
+        conSeccion={false}
+        vacio={`Todavía no hay artículos en ${seccion.nombre}.`}
+      >
+        {bloque?.pagina && (
+          <p class="listado__miga" slot="cab">
+            <a href={bloque.pagina}>{bloque.nombre}</a>
+          </p>
+        )}
+      </Listado>
+    )
+  }
 </Base>

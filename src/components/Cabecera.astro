@@ -21,7 +21,9 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
     </Marca>
 
     <!-- La barra enseña los bloques; cada uno despliega sus secciones al pasar el ratón o con el
-         tabulador. Un bloque con una sola sección enlaza directamente a ella. -->
+         tabulador. Un bloque con una sola sección enlaza directamente a ella; un bloque con
+         página propia (Deportes) enlaza a ella desde su nombre. Proyectos va aparte, al final:
+         no es una sección de artículos. -->
     <nav class="cab__nav" aria-label="Secciones">
       <ul>
         {bloques.map((b) =>
@@ -29,13 +31,18 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
             <li><a href={`/${b.secciones[0].slug}/`} aria-current={actual(b.secciones[0].slug)}>{b.secciones[0].nombre}</a></li>
           ) : (
             <li class="cab__bloque">
-              <span class="cab__bloque-nombre" aria-hidden="true">{b.nombre}</span>
+              {b.pagina ? (
+                <a class="cab__bloque-nombre" href={b.pagina} aria-current={actual(b.slug)}>{b.nombre}</a>
+              ) : (
+                <span class="cab__bloque-nombre" aria-hidden="true">{b.nombre}</span>
+              )}
               <ul class="cab__sub" aria-label={b.nombre}>
                 {b.secciones.map((s) => <li><a href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
               </ul>
             </li>
           ),
         )}
+        <li class="cab__aparte"><a href="/proyectos/" aria-current={actual('proyectos')}>Proyectos</a></li>
       </ul>
     </nav>
 
@@ -75,7 +82,7 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
       <div class="menu__bloques">
         {bloques.map((b) => (
           <section class="menu__bloque" aria-labelledby={`bloque-${b.slug}`}>
-            <h2 class="menu__bloque-nombre" id={`bloque-${b.slug}`}>{b.nombre}</h2>
+            <h2 class="menu__bloque-nombre" id={`bloque-${b.slug}`}>{b.pagina ? <a href={b.pagina}>{b.nombre}</a> : b.nombre}</h2>
             <ul class="menu__secciones">
               {b.secciones.map((s) => <li><a href={`/${s.slug}/`} aria-current={actual(s.slug)}>{s.nombre}</a></li>)}
             </ul>
@@ -83,6 +90,7 @@ const actual = (slug: string) => (seccionActiva === slug ? 'page' : undefined);
         ))}
       </div>
       <ul class="menu__revista">
+        <li><a href="/proyectos/">Proyectos</a></li>
         <li><a href="/archivo/">Archivo</a></li>
         <li><a href="/edicion/">Revista impresa</a></li>
         <li><a href="/redaccion/">Redacción</a></li>

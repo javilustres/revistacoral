@@ -1,0 +1,67 @@
+---
+// Proyectos: muestra de proyectos culturales jóvenes de Mallorca, sobre todo de Palma.
+// Al estilo de un directorio (referencia de Javi: YouThing). No son artículos y nadie paga por salir.
+import Base from '../../layouts/Base.astro';
+import FichaProyecto from '../../components/FichaProyecto.astro';
+import PresentaProyecto from '../../components/PresentaProyecto.astro';
+import { getProyectos } from '../../lib/proyectos';
+import { DISCIPLINAS } from '../../data/sitio';
+
+const proyectos = await getProyectos();
+const disciplinas = DISCIPLINAS.filter((d) => proyectos.some((p) => p.disciplina === d.slug));
+---
+
+<Base
+  titulo="Proyectos"
+  descripcion="Proyectos culturales jóvenes de Mallorca, sobre todo de Palma: música, teatro, poesía, cine, arte y espacios. Una muestra de CORAL, sin ánimo de lucro."
+  seccionActiva="proyectos"
+>
+  <div class="listado ancho proyectos">
+    <header class="listado__cab">
+      <h1>Proyectos</h1>
+      <p>
+        Gente joven haciendo cultura en Mallorca, sobre todo en Palma. Una muestra, no un escaparate:
+        nadie paga por salir aquí.
+      </p>
+      <p class="acciones"><a class="enlace" href="#presenta">Presenta tu proyecto</a></p>
+    </header>
+
+    {
+      proyectos.length > 0 ? (
+        <>
+          {disciplinas.length > 1 && (
+            <div class="filtro" role="group" aria-label="Filtrar por disciplina" data-filtro hidden>
+              <button type="button" aria-pressed="true" data-ver="">Todos</button>
+              {disciplinas.map((d) => (
+                <button type="button" aria-pressed="false" data-ver={d.slug}>{d.nombre}</button>
+              ))}
+            </div>
+          )}
+          <div class="fichas" data-fichas>
+            {proyectos.map((p) => <FichaProyecto p={p} />)}
+          </div>
+        </>
+      ) : (
+        <p class="vacio">Todavía no hay proyectos en la muestra. El primero puede ser el tuyo.</p>
+      )
+    }
+  </div>
+
+  <PresentaProyecto />
+</Base>
+
+<script>
+  // Filtro por disciplina. Sin JavaScript no se ve y salen todos los proyectos.
+  const filtro = document.querySelector<HTMLElement>('[data-filtro]');
+  const fichas = document.querySelectorAll<HTMLElement>('[data-fichas] .ficha');
+  if (filtro) {
+    filtro.hidden = false;
+    filtro.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-ver]');
+      if (!boton) return;
+      const ver = boton.dataset.ver;
+      filtro.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      fichas.forEach((f) => (f.hidden = !!ver && f.dataset.disciplina !== ver));
+    });
+  }
+</script>

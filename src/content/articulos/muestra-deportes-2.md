@@ -2,7 +2,7 @@
 titulo: "Crónica de muestra de un partido universitario"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-10-31
-seccion: deportes
+seccion: baloncesto
 autor: jorge-fernandez
 etiquetas: [muestra]
 borrador: true

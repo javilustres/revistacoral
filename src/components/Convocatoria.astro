@@ -1,0 +1,29 @@
+---
+// Tira coral de «CORAL necesita tu firma» para las secciones que salen aunque estén vacías
+// (las de Deportes). Usa el mismo diseño que el artículo fijado de la portada.
+import Simbolo from './Simbolo.astro';
+import { SITIO } from '../data/sitio';
+
+// `tema`: de qué no hay todavía nada, en minúscula y tal como iría en la frase («tenis»).
+// `extracto` sustituye la frase por defecto cuando hace falta otra (p. ej. en /deportes/).
+// `final`: la tira va al final de la página; se separa de la banda coral de suscripción.
+const { tema, extracto, final = false } = Astro.props;
+---
+
+<section class:list={['fijado convocatoria', { 'convocatoria--final': final }]} aria-labelledby="convocatoria-titulo">
+  <div class="ancho fijado__interior">
+    <a class="fijado__simbolo" href={SITIO.convocatoria} tabindex="-1" aria-hidden="true"><Simbolo /></a>
+    <div class="fijado__texto">
+      <h2 class="fijado__titulo" id="convocatoria-titulo">
+        <a href={SITIO.convocatoria}>CORAL necesita tu firma</a>
+      </h2>
+      <p class="fijado__extracto">
+        {extracto ??
+          `Aquí todavía no hay nada. Si escribes de ${tema}, puedes estrenarla tú: un artículo a la semana, de unas mil palabras, en castellano o en catalán.`}
+      </p>
+    </div>
+    <p class="acciones">
+      <a class="boton boton--fuerte" href={SITIO.convocatoria}>Ver los puestos</a>
+    </p>
+  </div>
+</section>

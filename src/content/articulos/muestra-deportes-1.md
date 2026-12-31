@@ -2,7 +2,7 @@
 titulo: "Titular de muestra de deportes"
 extracto: "Entradilla de muestra: dos líneas que resumen la pieza y animan a leerla. Se sustituirá por el texto real."
 fecha: 2026-10-28
-seccion: deportes
+seccion: futbol
 autor: unai-aguero
 etiquetas: [muestra]
 portada: true

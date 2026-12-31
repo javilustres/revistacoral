@@ -1,0 +1,43 @@
+---
+// Portada del bloque Deportes: todo lo de Fútbol, Baloncesto, Fórmula 1 y Tenis, con acceso a
+// cada sección. Las cuatro salen aunque estén vacías (decisión de Javi, 31 dic 2026).
+import Base from '../layouts/Base.astro';
+import Listado from '../components/Listado.astro';
+import Convocatoria from '../components/Convocatoria.astro';
+import { getArticulos } from '../lib/articulos';
+import { SECCIONES } from '../data/sitio';
+
+const secciones = SECCIONES.filter((s) => s.bloque === 'deportes');
+const articulos = (await getArticulos()).filter((a) => a.seccionInfo.bloque === 'deportes');
+const cuantos = (slug: string) => articulos.filter((a) => a.seccion === slug).length;
+const vacias = secciones.filter((s) => cuantos(s.slug) === 0);
+const lista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
+---
+
+<Base
+  titulo="Deportes"
+  descripcion="Fútbol, baloncesto, fórmula 1 y tenis en CORAL, revista universitaria."
+  seccionActiva="deportes"
+  noindex={articulos.length === 0}
+>
+  <Listado titulo="Deportes" entradilla="Fútbol, baloncesto, fórmula 1 y tenis." articulos={articulos} vacio="Todavía no hay artículos de deportes.">
+    <nav class="subsecciones" slot="cab" aria-label="Secciones de Deportes">
+      <ul>
+        {secciones.map((s) => (
+          <li>
+            <a href={`/${s.slug}/`}>
+              {s.nombre}
+              {cuantos(s.slug) === 0 && <span class="subsecciones__nota">por estrenar</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </Listado>
+  {vacias.length > 0 && (
+    <Convocatoria
+      final
+      extracto={`${lista(vacias.map((s) => s.nombre))} ${vacias.length === 1 ? 'está' : 'están'} por estrenar. Si escribes de ${vacias.length === 1 ? 'ese deporte' : 'alguno de esos deportes'}, puedes estrenar${vacias.length === 1 ? 'la' : 'las'} tú: un artículo a la semana, de unas mil palabras, en castellano o en catalán.`}
+    />
+  )}
+</Base>
