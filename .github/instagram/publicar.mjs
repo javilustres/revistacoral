@@ -22,21 +22,30 @@ if (!texto || texto.length > 2200) parar('el texto de la publicación falta o pa
 // Reel: post.json con "tipo": "reel", "video" (ruta en la web, p. ej. /reels/x.mp4),
 // "fecha" (no sale antes) y opcional "portada_ms" (fotograma de la portada).
 const esReel = post.tipo === 'reel';
+// Carrusel suelto (sin artículo en la web): post.json con "tipo": "carrusel",
+// "fecha" (no sale antes) y "diapositivas" (de 2 a 10 imágenes, 1.jpg, 2.jpg…).
+const esSuelto = post.tipo === 'carrusel';
+const total = esSuelto ? post.diapositivas : 6;
 let url;
 if (esReel) {
   if (!/^\/reels\/[a-z0-9-]+\.mp4$/.test(post.video ?? '')) parar('ruta de vídeo no válida');
   if (!post.fecha || isNaN(new Date(post.fecha))) parar('falta la fecha del reel');
   url = `${WEB}${post.video}`;
 } else {
-  for (let n = 1; n <= 6; n++) if (!existsSync(`${carpeta}/${n}.jpg`)) parar(`falta la diapositiva ${n}`);
+  if (esSuelto) {
+    if (!Number.isInteger(total) || total < 2 || total > 10) parar('número de diapositivas no válido');
+    if (!post.fecha || isNaN(new Date(post.fecha))) parar('falta la fecha del carrusel');
+    url = WEB;
+  }
+  for (let n = 1; n <= total; n++) if (!existsSync(`${carpeta}/${n}.jpg`)) parar(`falta la diapositiva ${n}`);
 }
-const md = esReel ? '' : readFileSync(`src/content/articulos/${slug}.md`, 'utf8');
+const md = esReel || esSuelto ? '' : readFileSync(`src/content/articulos/${slug}.md`, 'utf8');
 const campo = (c) => md.split('---')[1].split('\n').find((l) => l.startsWith(`${c}:`))?.slice(c.length + 1).trim().replace(/^["']|["']$/g, '');
-if (!esReel) {
+if (!esReel && !esSuelto) {
   if (campo('borrador') === 'true') parar('el artículo está en borrador');
   url = `${WEB}/${campo('seccion')}/${slug}/`;
 }
-console.log(`Modo: ${modo} · ${esReel ? 'reel' : 'carrusel'} · ${url}`);
+console.log(`Modo: ${modo} · ${esReel ? 'reel' : esSuelto ? `carrusel suelto (${total})` : 'carrusel'} · ${url}`);
 
 async function pedir(ruta, datos) {
   const r = await fetch(`${API}/${ruta}`, {
@@ -52,7 +61,7 @@ const limpio = (t) => (t ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
 
 try {
   if (modo === 'publicar') {
-    if (new Date(esReel ? post.fecha : campo('fecha')) > new Date()) parar('la fecha todavía no ha llegado');
+    if (new Date(esReel || esSuelto ? post.fecha : campo('fecha')) > new Date()) parar('la fecha todavía no ha llegado');
     let visible = false;
     for (let i = 0; i < 60 && !visible; i++) {
       visible = (await fetch(url, { method: 'HEAD', redirect: 'manual' })).status === 200;
@@ -73,7 +82,7 @@ try {
   } else {
     const base = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${process.env.GITHUB_SHA}/${carpeta}`;
     const hijos = [];
-    for (let n = 1; n <= 6; n++) hijos.push((await pedir(`${CUENTA}/media`, { image_url: `${base}/${n}.jpg`, is_carousel_item: true })).id);
+    for (let n = 1; n <= total; n++) hijos.push((await pedir(`${CUENTA}/media`, { image_url: `${base}/${n}.jpg`, is_carousel_item: true })).id);
     ({ id } = await pedir(`${CUENTA}/media`, { media_type: 'CAROUSEL', children: hijos.join(','), caption: texto }));
   }
   let estado;
