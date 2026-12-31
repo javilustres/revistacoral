@@ -2396,3 +2396,39 @@ a.cab__bloque-nombre {
     grid-column: auto;
   }
 }
+
+/* Imagen 1:1 de cada recomendación, justo encima del titular. */
+.reco__imagen {
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-block: var(--e-1) var(--e-2);
+  background: var(--crema);
+}
+
+.reco__imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Libros: la portada entera, sin recortar, sobre crema. */
+.reco__imagen--libro img {
+  padding: 12%;
+  object-fit: contain;
+}
+
+/* Sin imagen todavía: el color del tipo y el símbolo de CORAL en crema. */
+.reco__imagen--vacia {
+  --punto: var(--coral);
+  display: grid;
+  place-items: center;
+  background: var(--tono, var(--negro));
+  color: var(--crema);
+}
+
+.reco__imagen--vacia .simbolo {
+  width: 28%;
+  height: auto;
+  opacity: 0.9;
+}

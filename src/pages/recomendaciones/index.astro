@@ -4,6 +4,7 @@
 // redactor. En WordPress: una entrada mensual de tipo «recomendaciones».
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Simbolo from '../../components/Simbolo.astro';
 import { AUTORES, SITIO, TIPOS_RECOMENDACION } from '../../data/sitio';
 
 const meses = (await getCollection('recomendaciones', ({ data }) => !data.borrador))
@@ -57,6 +58,16 @@ const presentes = TIPOS_RECOMENDACION.filter((t) => meses.some((m) => m.recomend
                 .map((r) => (
                   <li class="reco" style={`--tono:${tipo(r.tipo).tono}`} data-tipo={r.tipo}>
                     <p class="reco__tipo">{tipo(r.tipo).nombre}</p>
+                    {/* Imagen 1:1 justo encima del titular (decisión de Javi, 31 dic 2026): portada
+                        del disco, cartel recortado al centro o portada del libro entera sobre crema.
+                        Mientras no hay imagen, el cuadrado lleva el color del tipo y el símbolo. */}
+                    <div class:list={['reco__imagen', `reco__imagen--${r.tipo}`, { 'reco__imagen--vacia': !r.imagen }]}>
+                      {r.imagen ? (
+                        <img src={r.imagen} alt={r.imagenAlt || `${tipo(r.tipo).nombre === 'Libro' ? 'Portada' : tipo(r.tipo).nombre === 'Película' ? 'Cartel' : 'Portada'} de «${r.titulo}»`} width="600" height="600" loading="lazy" decoding="async" />
+                      ) : (
+                        <Simbolo />
+                      )}
+                    </div>
                     <h3 class="reco__titulo">{r.titulo}</h3>
                     <p class="reco__autor">
                       {r.autor}
