@@ -54,6 +54,8 @@ En 1929 publicó *Jacinta la pelirroja*, poemas y dibujos sobre un amor frustrad
 > de un jazz que siento  
 > a través de diez capas del suelo
 
+Es precioso cómo vemos las referencias a la cultura popular en su poesía. El anhelo de todo lo que uno no puede ser en vida, y menos, en muerte. Un golpe de realismo. Un anhelo que muere en su propio nacimiento.
+
 Con cincuenta años tuvo que exiliarse a México. No volvió. Allí escribió sus memorias, *Vida en claro*. Murió en 1955.
 
 Juan Larrea, otro poeta olvidado, fue todavía más lejos: dejó de escribir en español. Se instaló en París, fundó una revista con César Vallejo y escribió casi toda su poesía en francés. Gerardo Diego la traducía. Tenía tan pocos lectores que, según se cuenta, llegaron a pensar que Larrea era un invento de Diego, un pseudónimo para firmar sus poemas más atrevidos.
