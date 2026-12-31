@@ -1,0 +1,45 @@
+# Publica en el perfil personal de LinkedIn de Javi el mismo carrusel que Instagram.
+# - Automático: cuando cambia .github/instagram/publicar-ahora.json en main (a la vez que
+#   Instagram y la web). Solo si existe el secreto LI_TOKEN.
+# - A mano (pestaña Actions): para probar con un artículo concreto, en modo comprobar o publicar.
+name: Publicar en LinkedIn
+on:
+  push:
+    branches: [main]
+    paths: ['.github/instagram/publicar-ahora.json']
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Carpeta del carrusel (p. ej. camille-no-murio)'
+        required: true
+      modo:
+        description: 'comprobar = no publica nada; publicar = sale en LinkedIn'
+        type: choice
+        options: [comprobar, publicar]
+        default: comprobar
+permissions:
+  contents: read
+concurrency:
+  group: linkedin
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobar que hay clave
+        id: clave
+        run: |
+          if [ -z "$LI_TOKEN" ]; then echo "Sin secreto LI_TOKEN: LinkedIn no está activado"; echo "hay=no" >> "$GITHUB_OUTPUT"; else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+        env:
+          LI_TOKEN: ${{ secrets.LI_TOKEN }}
+      - if: steps.clave.outputs.hay == 'si'
+        run: node .github/linkedin/publicar.mjs
+        env:
+          LI_TOKEN: ${{ secrets.LI_TOKEN }}
+          SLUG: ${{ inputs.slug }}
+          MODO: ${{ inputs.modo }}
