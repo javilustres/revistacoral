@@ -3,10 +3,12 @@
 #   Instagram y la web). Solo si existe el secreto LI_TOKEN.
 # - A mano (pestaña Actions): para probar con un artículo concreto, en modo comprobar o publicar.
 name: Publicar en LinkedIn
+# EN PRUEBA: de momento solo se lanza a mano. Para que salga sola a las 20:00, quitar
+# el # de las tres líneas de push.
 on:
-  push:
-    branches: [main]
-    paths: ['.github/instagram/publicar-ahora.json']
+  # push:
+  #   branches: [main]
+  #   paths: ['.github/instagram/publicar-ahora.json']
   workflow_dispatch:
     inputs:
       slug:
