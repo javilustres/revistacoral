@@ -146,10 +146,14 @@ La próxima vez que tengas razón y no te hagan caso, no lo repitas más alto. B
 
 **¿Me fío de ti? *Ethos*. ¿Me importa? *Pathos*. ¿Tiene sentido? *Logos*.**
 
-## Bibliografía
+<div class="anexo">
+
+**Bibliografía**
 
 Wilson, E. J., y Sherrell, D. L. (1993). Source Effects in Communication and Persuasion Research: A Meta-Analysis of Effect Size. *Journal of the Academy of Marketing Science*, 21(2), 101-112. [doi.org/10.1177/009207039302100202](https://doi.org/10.1177/009207039302100202)
 
 Braddock, K., y Dillard, J. P. (2016). Meta-analytic evidence for the persuasive effect of narratives on beliefs, attitudes, intentions, and behaviors. *Communication Monographs*, 83(4), 446-467. [doi.org/10.1080/03637751.2015.1128555](https://doi.org/10.1080/03637751.2015.1128555)
 
 Final del V Torneo Nacional de debate ADUEE: [vídeo en YouTube](https://www.youtube.com/watch?v=fFk54VFMlWA&t=2796s)
+
+</div>

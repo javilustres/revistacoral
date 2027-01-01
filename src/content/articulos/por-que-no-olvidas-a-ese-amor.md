@@ -114,4 +114,8 @@ Ese recuerdo es tu mancha de tinta: la prueba de que exististe. Pero la persona 
 
 La lluvia ha cesado sobre el mar. Las olas de medianoche han borrado de la arena los pasos del poeta. Él descansa con la cabeza sobre la misma almohada celeste. Su camisa, en el armario, guarda la mancha de tinta. Mañana la volverá a vestir. Es su manera de recordar. Tiene miedo de olvidar que alguien, alguna vez, le dijo «tú».
 
+<div class="anexo">
+
 Versos de Pedro Salinas, *La voz a ti debida* (1933). La cita de san Agustín procede de su obra *Confesiones*.
+
+</div>

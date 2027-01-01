@@ -76,4 +76,8 @@ La segunda fase, sin embargo, los enfrentó a dos potencias que mostraron las co
 
 México apareció de la nada para volver a organizar un Mundial, tras la caída de la opción de Colombia. Otra vez se celebraba en tierras aztecas.
 
+<div class="anexo">
+
 *Continuará la semana que viene, en la segunda parte.*
+
+</div>

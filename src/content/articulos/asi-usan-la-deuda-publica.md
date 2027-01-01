@@ -60,4 +60,8 @@ La deuda puede ser la mejor arma de un Estado. Gracias a ella, los avances se pu
 
 En conclusión, la deuda es lo más parecido en la economía a un martillo. **Puede arreglar un país, o machacarlo.**
 
+<div class="anexo">
+
 **Fuentes:** datosmacro.com (deuda de España y Estados Unidos); Eurostat (deuda de los países de la UE); FMI, *World Economic Outlook*, 2025 (deuda de Rusia y lista de las mayores economías).
+
+</div>

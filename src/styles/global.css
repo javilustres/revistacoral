@@ -1453,7 +1453,8 @@ figcaption {
 }
 
 /* El punto coral del símbolo cierra cada artículo, como el cuadratín final de las revistas. */
-.articulo .prosa > p:last-child::after {
+.articulo .prosa > p:last-child::after,
+.articulo .prosa > p:has(+ .anexo)::after {
   content: '';
   display: inline-block;
   width: 0.62em;
@@ -2043,9 +2044,6 @@ font[style] { background: none !important; box-shadow: none !important; }
 @media (min-width: 64rem) {
   .articulo__figura figcaption {
     font-size: 0.9375rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 /* Cabecera más abierta: el titular toma como medida el ancho de la foto (25 dic 2026) */
@@ -2433,3 +2431,17 @@ a.cab__bloque-nombre {
   height: auto;
   opacity: 0.9;
 }
+
+/* Anexo: notas al final que no forman parte del texto (fuentes, créditos de citas, bibliografía,
+   avisos de continuación). Letra pequeña y gris, separada por un filete (1 ene 2027). */
+.prosa > .anexo {
+  margin-top: 3rem;
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--linea);
+  color: var(--texto-2);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.prosa > .anexo > * + * { margin-top: 0.6em; }
+.prosa > .anexo em { font-style: italic; }
+.prosa > .anexo a { color: inherit; }
