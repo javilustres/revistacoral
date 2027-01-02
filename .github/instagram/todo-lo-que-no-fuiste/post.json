@@ -4,7 +4,7 @@
   "autor": "Café",
   "rotulo": "Ensayo · Café",
   "firma": "Un ensayo de Café",
-  "entradilla": "Un ensayo sobre las personas que no seré.",
+  "entradilla": "Un ensayo sobre las personas que no serás.",
   "imagen": "/imagenes/caminante-mar-de-nubes-friedrich.webp",
   "foco": "50% 50%",
   "pie": "C. D. Friedrich, h. 1817<br>Dominio público",
@@ -14,17 +14,16 @@
       "Así nace una comparación injusta."
     ],
     [
-      "Los grandes acontecimientos suelen apoyarse en pequeños detalles que, mientras suceden, apenas reciben nuestra atención.",
-      "Una casualidad nos acerca a alguien; una elección nos aleja de otra persona."
-    ],
-    [
       "El amor multiplica esas vidas y esas son, seguramente, algunas de las más difíciles de despedir.",
       "Se pierde una historia y, con ella, una colección entera de futuros."
+    ],
+    [
+      "Tal vez la reconciliación empiece precisamente ahí: en comprender que una vida no necesita contener todas las vidas para ser una vida completa."
     ]
   ],
   "cierre": "<b>Mándaselo</b> a quien todavía piensa en la vida que no eligió.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "La astronauta, la música, la que se fue a vivir a Nueva York. Todas esas versiones de nosotros que se quedaron en una caja, como el gato de Schrödinger.\n\n«Todo lo que no fuiste», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: «El caminante sobre el mar de nubes», de Caspar David Friedrich (h. 1817), Kunsthalle de Hamburgo. Dominio público, vía Wikimedia Commons.",
+  "texto": "La escritora que nunca publicó una novela, el músico que jamás subió a un escenario, la persona que vive en Nueva York. Todas esas versiones de nosotros que se quedaron en una caja, como el gato de Schrödinger.\n\n«Todo lo que no fuiste», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: «El caminante sobre el mar de nubes», de Caspar David Friedrich (h. 1817), Kunsthalle de Hamburgo. Dominio público, vía Wikimedia Commons.",
   "velo": "linear-gradient(#16120fc0 0,#16120f00 13%,#16120f00 44%,#16120fb0 56%,#16120fe8 66%,#16120f 82%)",
   "fondo": "fondo-portada.jpg"
 }
