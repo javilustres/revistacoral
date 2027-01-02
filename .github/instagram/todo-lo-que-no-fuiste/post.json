@@ -1,6 +1,6 @@
 {
-  "titulo": "Las vidas de Schrödinger",
-  "portada": "Las vidas de<br><b>Schrödinger</b>",
+  "titulo": "Todo lo que no fuiste",
+  "portada": "Todo lo que<br><b>no fuiste</b>",
   "autor": "Café",
   "rotulo": "Ensayo · Café",
   "firma": "Un ensayo de Café",
@@ -24,7 +24,7 @@
   ],
   "cierre": "<b>Mándaselo</b> a quien todavía piensa en la vida que no eligió.",
   "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
-  "texto": "La astronauta, la música, la que se fue a vivir a Nueva York. Todas esas versiones de nosotros que se quedaron en una caja, como el gato de Schrödinger.\n\n«Las vidas de Schrödinger», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: «El caminante sobre el mar de nubes», de Caspar David Friedrich (h. 1817), Kunsthalle de Hamburgo. Dominio público, vía Wikimedia Commons.",
+  "texto": "La astronauta, la música, la que se fue a vivir a Nueva York. Todas esas versiones de nosotros que se quedaron en una caja, como el gato de Schrödinger.\n\n«Todo lo que no fuiste», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: «El caminante sobre el mar de nubes», de Caspar David Friedrich (h. 1817), Kunsthalle de Hamburgo. Dominio público, vía Wikimedia Commons.",
   "velo": "linear-gradient(#16120fc0 0,#16120f00 13%,#16120f00 44%,#16120fb0 56%,#16120fe8 66%,#16120f 82%)",
   "fondo": "fondo-portada.jpg"
 }

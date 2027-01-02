@@ -1,15 +1,15 @@
 ---
-titulo: "Las vidas de Schrödinger"
+titulo: "Todo lo que no fuiste"
 extracto: "Un ensayo sobre las personas que no seré."
 fecha: 2027-01-02T20:00:00+01:00
 seccion: psicologia
 formato: ensayo
 autor: cafe
 etiquetas: [decisiones, nostalgia, la la land, schrödinger]
-imagen: /imagenes/griffith-observatory-anochecer.webp
-imagenAlt: "El Observatorio Griffith de Los Ángeles al anochecer: un edificio blanco con tres cúpulas oscuras, ventanas iluminadas y visitantes paseando por el césped."
-imagenPie: "El Observatorio Griffith de Los Ángeles, donde se rodó la escena del planetario de La La Land. Foto: Prayitno (2014), CC BY 2.0, vía Wikimedia Commons."
-imagenFoco: "50% 60%"
+imagen: /imagenes/caminante-mar-de-nubes-friedrich-completo.webp
+imagenAlt: "Un hombre de espaldas, con levita oscura y bastón, de pie sobre una roca, contempla un mar de niebla del que asoman picos y montañas."
+imagenPie: "El caminante sobre el mar de nubes, de Caspar David Friedrich (h. 1817), Kunsthalle de Hamburgo. Dominio público, vía Wikimedia Commons."
+imagenFoco: "50% 56%"
 ---
 
 Hay una edad en la que uno descubre que la vida tiene un número limitado de páginas. Durante nuestros primeros años en este mundo, el futuro se presenta como un territorio inmenso, una extensión de tiempo en la que caben todas las profesiones, todas las ciudades, todos los amores y todas las versiones de nosotros mismos. Queremos ser astronautas, músicos, escritores, bailarines, médicos, fotógrafos, viajar por el mundo, vivir frente al mar y tener una casa en París. Queremos aprender todos los idiomas, conocer todos los países y enamorarnos de todas las maneras posibles. En nuestra imaginación, el tiempo es infinito y la existencia, una colección de experiencias que esperan pacientemente su turno.
