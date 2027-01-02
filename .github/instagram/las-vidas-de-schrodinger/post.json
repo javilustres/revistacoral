@@ -1,0 +1,29 @@
+{
+  "titulo": "Las vidas de Schrödinger",
+  "portada": "Las vidas de<br><b>Schrödinger</b>",
+  "autor": "Café",
+  "rotulo": "Ensayo · Café",
+  "firma": "Un ensayo de Café",
+  "entradilla": "Un ensayo sobre las personas que no seré.",
+  "imagen": "/imagenes/griffith-observatory-anochecer.webp",
+  "foco": "55% 50%",
+  "pie": "Observatorio Griffith, Los Ángeles<br>Foto: Prayitno, CC BY 2.0",
+  "textos": [
+    [
+      "Lo curioso es que, al imaginar esas vidas, solemos concederles una perfección que rara vez exigimos a la nuestra.",
+      "Así nace una comparación injusta."
+    ],
+    [
+      "Los grandes acontecimientos suelen apoyarse en pequeños detalles que, mientras suceden, apenas reciben nuestra atención.",
+      "Una casualidad nos acerca a alguien; una elección nos aleja de otra persona."
+    ],
+    [
+      "El amor multiplica esas vidas y esas son, seguramente, algunas de las más difíciles de despedir.",
+      "Se pierde una historia y, con ella, una colección entera de futuros."
+    ]
+  ],
+  "cierre": "<b>Mándaselo</b> a quien todavía piensa en la vida que no eligió.",
+  "cierre2": "El artículo completo está en la web de CORAL. Enlace en la bio.",
+  "texto": "La astronauta, la música, la que se fue a vivir a Nueva York. Todas esas versiones de nosotros que se quedaron en una caja, como el gato de Schrödinger.\n\n«Las vidas de Schrödinger», un ensayo de Café en CORAL. Lo tienes completo en la web: enlace en la bio.\n\nImagen: el Observatorio Griffith de Los Ángeles, donde se rodó la escena del planetario de La La Land. Foto de Prayitno (2014), CC BY 2.0, vía Wikimedia Commons.",
+  "velo": "linear-gradient(#16120fc0 0,#16120f00 13%,#16120f00 44%,#16120fb0 56%,#16120fe8 66%,#16120f 82%)"
+}
