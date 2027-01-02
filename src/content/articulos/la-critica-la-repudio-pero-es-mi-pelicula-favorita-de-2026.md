@@ -17,7 +17,7 @@ imagenFocoMovil: "50% 40%"
 
 Primero, si nos atenemos a los datos, nos daremos cuenta de que *Digger* ha sido, sin ningún tipo de miramientos, un fracaso comercial. De hecho, aún tendríamos que triplicar la recaudación global del filme para siquiera llegar al presupuesto inicial de producción. Sin contar el gasto estimado en publicidad, la película costó al estudio entre 160 y 180 millones de dólares y recaudó tan solo unos 51,25 millones. Para que todos nos enteremos: para que un largometraje no sea considerado un fiasco comercial o *flop*, debe recaudar entre el doble y el triple de su presupuesto de producción, lo que en este caso situaría el punto de equilibrio entre 300 y 350 millones de dólares.
 
-No creo que haya mejor forma de describir la empleada por David Mouriquand para la Euronews: «La película más audaz de 2026 y el mayor descalabro del año».
+No creo que haya mejor forma de describir la situación que la empleada por David Mouriquand para la Euronews: «La película más audaz de 2026 y el mayor descalabro del año».
 
 ## Tom Cruise, una cara que vende al público equivocado
 
